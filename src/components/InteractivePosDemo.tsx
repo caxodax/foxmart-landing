@@ -41,31 +41,28 @@ export function InteractivePosDemo() {
       />
 
       <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#11111a]/95 shadow-2xl backdrop-blur-xl">
+        {/* Top bar + Micro-guía (Paradoja del usuario activo) */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
             <span className="ml-2 text-xs font-medium text-slate-300">
-              Simulador en vivo · POS + Tasa BCV + Cocina KDS
+              Pruébalo aquí: toca un producto → elige pago → cobra en Cocina
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-              <RefreshCw className="h-3 w-3" aria-hidden="true" />
-              BCV Auto: Bs. {bcvRate.toFixed(2)}
-            </span>
-            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-slate-300 sm:inline-flex">
-              Sede Principal
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            Tasa BCV: Bs. {bcvRate.toFixed(2)}
+          </span>
         </div>
 
         <div className="grid gap-0 md:grid-cols-12">
+          {/* Región 1: Selección */}
           <div className="border-b border-white/10 p-5 md:col-span-7 md:border-b-0 md:border-r">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#a286ff]">
-              1. Toca un producto para sumarlo a la orden
+              1. Toca un producto para sumarlo
             </p>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
               {DEMO_PRODUCTS.map((item) => {
@@ -75,13 +72,13 @@ export function InteractivePosDemo() {
                     key={item.id}
                     type="button"
                     onClick={() => addItem(item.id)}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 text-left transition hover:border-[#906fff] hover:bg-[#7732f5]/15"
+                    className="group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.03] p-3.5 text-left transition hover:border-[#906fff] hover:bg-[#7732f5]/15"
                   >
                     <div>
-                      <span className="inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                      <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
                         {item.tag}
                       </span>
-                      <p className="mt-2 text-sm font-semibold text-white">
+                      <p className="mt-1.5 text-sm font-semibold text-white">
                         {item.name}
                       </p>
                     </div>
@@ -124,7 +121,7 @@ export function InteractivePosDemo() {
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                       payment === method
                         ? "border-[#906fff] bg-[#7732f5]/25 text-white"
-                        : "border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/25"
+                        : "border-white/15 bg-white/[0.02] text-slate-300 hover:border-white/30"
                     }`}
                   >
                     {method}
@@ -134,7 +131,8 @@ export function InteractivePosDemo() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between bg-black/35 p-5 md:col-span-5">
+          {/* Región 2: Resumen de caja */}
+          <div className="flex flex-col justify-between bg-black/40 p-5 md:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">

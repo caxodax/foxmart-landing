@@ -24,6 +24,13 @@ const DEMO_WHATSAPP_URL = buildWhatsappUrl(
   "Hola, quiero solicitar una demo en vivo de Foxmart para mi negocio.",
 );
 
+const PROOF_METRICS = [
+  { value: "4+ Rubros", label: "Retail, comida, bodegones y distribuidoras" },
+  { value: "BCV Auto", label: "Sincronización automática de tasa" },
+  { value: "0% Comisión", label: "Tu tienda online PWA sin peajes" },
+  { value: "Multi-sede", label: "Stock, caja y transferencias en vivo" },
+];
+
 const CAPABILITY_MARQUEE = [
   "Tasa BCV automática",
   "Pago Móvil integrado",
@@ -40,7 +47,7 @@ const CAPABILITY_MARQUEE = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#0b0b0f] text-slate-100">
-      {/* Floating Frosted Pill Navbar (foxbyte.nz style) */}
+      {/* Floating Frosted Pill Navbar (Posición Serial: Inicio y CTA en los extremos) */}
       <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
         <div className="flex items-center justify-between rounded-full border border-white/10 bg-[#12121a]/80 px-3 py-2 shadow-2xl backdrop-blur-xl sm:px-4">
           <a href="#" className="flex items-center gap-2.5 pl-1">
@@ -59,10 +66,10 @@ export default function HomePage() {
 
           <nav className="hidden items-center gap-1 text-xs font-medium text-slate-300 md:flex">
             <a
-              href="#"
-              className="rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-950"
+              href="#problema"
+              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
             >
-              Inicio
+              Problema
             </a>
             <a
               href="#capturas"
@@ -74,13 +81,7 @@ export default function HomePage() {
               href="#modulos"
               className="rounded-full px-3.5 py-1.5 transition hover:text-white"
             >
-              Módulos
-            </a>
-            <a
-              href="#industrias"
-              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
-            >
-              Industrias
+              Cómo funciona
             </a>
             <a
               href="#cotizar"
@@ -103,23 +104,21 @@ export default function HomePage() {
       </header>
 
       <main>
-        {/* HERO — Deep Obsidian + Violet-to-Peach Aurora + Interactive Simulator */}
-        <section className="relative overflow-hidden bg-[#0b0b0f] pb-24 pt-14 sm:pb-28 sm:pt-20">
+        {/* 1. HERO — Promesa clara + Pico interactivo */}
+        <section className="relative overflow-hidden bg-[#0b0b0f] pb-20 pt-14 sm:pb-24 sm:pt-20">
           <div
             className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#7732f5]/30 via-[#a855f7]/20 to-[#ff8a5b]/25 blur-[130px]"
             aria-hidden="true"
           />
 
           <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a286ff]">
               Sistema Comercial Modular · En producción
-            </div>
+            </p>
 
-            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl sm:leading-[1.06]">
-              Software comercial{" "}
-              <span className="text-gradient-foxbyte">modular</span>{" "}
-              construido para operar sin caos.
+            <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl sm:leading-[1.06]">
+              Vende en tienda y online{" "}
+              <span className="text-gradient-foxbyte">sin Excel ni caos.</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -131,7 +130,6 @@ export default function HomePage() {
               .
             </p>
 
-            {/* Dual crisp white pill CTAs (foxbyte.nz style) */}
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#simulador"
@@ -153,15 +151,79 @@ export default function HomePage() {
 
             <InteractivePosDemo />
           </div>
+        </section>
 
-          {/* Seamless melt from dark hero into #f5f2ff light lilac section */}
+        {/* 2. SOCIAL PROOF — Respaldo operativo en producción */}
+        <section className="relative border-y border-white/10 bg-[#0e0e15] py-12">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+              Plataforma probada en operaciones reales de comercio y gastronomía
+            </p>
+            <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {PROOF_METRICS.map((item) => (
+                <div
+                  key={item.value}
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center"
+                >
+                  <p className="text-gradient-foxbyte text-xl font-extrabold sm:text-2xl">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-xs leading-snug text-slate-400">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. EL PROBLEMA ACTUALMENTE — Empatía antes de la solución */}
+        <section
+          id="problema"
+          className="bg-dots-obsidian relative overflow-hidden pb-28 pt-20 sm:pb-32 sm:pt-24"
+        >
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#f5f2ff]"
+            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#7732f5]/15 blur-[120px]"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#a286ff]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                El problema actualmente
+              </span>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+                Si operas con Excel y chats sueltos,{" "}
+                <span className="text-gradient-foxbyte">
+                  esto te está frenando hoy.
+                </span>
+              </h2>
+            </div>
+
+            <div className="mt-12 grid gap-5 sm:grid-cols-2">
+              {PAIN_POINTS.map((pain) => (
+                <div
+                  key={pain.quote}
+                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#906fff]/45"
+                >
+                  <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                    {pain.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Seamless melt into #f5f2ff */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#f5f2ff]"
             aria-hidden="true"
           />
         </section>
 
-        {/* LIGHT LILAC SECTION 1: Real Product Screenshots ("Qué es Foxmart en la práctica") */}
+        {/* 4. CAPTURAS REALES + BENEFICIOS (Divulgación Progresiva + Pareto) */}
         <section
           id="capturas"
           className="bg-lilac-grid py-20 text-[#282832] sm:py-24"
@@ -173,15 +235,14 @@ export default function HomePage() {
                   Producto real en vivo
                 </span>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-5xl">
-                  Capturas reales de Foxmart operando hoy.
+                  Mira Foxmart operando hoy.
                 </h2>
               </div>
               <div className="md:col-span-6">
                 <p className="text-base leading-relaxed text-[#444656]">
-                  Nada de promesas en diapositivas. Así se ven las vitrinas PWA,
-                  el personalizador de platos para cocina y el rastreador de
-                  pedidos que usan tus clientes todos los días. Haz clic en{" "}
-                  <strong>Ampliar</strong> para inspeccionar cada pantalla.
+                  Toca <strong>Ampliar</strong> en cualquier pantalla para
+                  inspeccionar la vitrina PWA, el personalizador de platos para
+                  cocina y el rastreo de pedidos.
                 </p>
               </div>
             </div>
@@ -190,7 +251,7 @@ export default function HomePage() {
               <RealScreenshotsGallery />
             </div>
 
-            {/* Foxbyte-style Split Feature Card (Gradient Left + Clean Right) */}
+            {/* Beneficios clave en tarjeta dividida */}
             <div className="mt-16 overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_64px_rgba(40,40,50,0.08)] ring-1 ring-[#7732f5]/10 lg:grid lg:grid-cols-12">
               <div className="bg-gradient-foxbyte relative flex items-center justify-center overflow-hidden p-8 sm:p-10 lg:col-span-6">
                 <div className="grid w-full max-w-md grid-cols-3 gap-3">
@@ -216,7 +277,7 @@ export default function HomePage() {
 
               <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
-                  Ventaja local
+                  Beneficios reales
                 </span>
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
                   Diseñado para operar en la realidad local
@@ -252,7 +313,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* LIGHT LILAC SECTION 2: Interactive Modules Explorer */}
+        {/* 5. CÓMO FUNCIONA — Módulos por pestañas + Industrias + Flujo conectado */}
         <section
           id="modulos"
           className="border-t border-[#7732f5]/10 bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
@@ -260,14 +321,13 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
-                Arquitectura modular
+                Cómo funciona nuestro software
               </span>
               <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
                 Empieza con el núcleo y activa módulos cuando crezcas.
               </h2>
               <p className="mt-3 text-base text-[#616379]">
-                Explora cada módulo para ver cómo resuelve la operación diaria
-                sin sistemas parchados.
+                Explora un módulo a la vez para ver cómo resuelve tu día a día.
               </p>
             </div>
 
@@ -275,7 +335,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* LIGHT LILAC SECTION 3: Industries + Steps */}
         <section
           id="industrias"
           className="relative bg-[#ece8ff]/60 pb-28 pt-20 text-[#282832] sm:pb-32 sm:pt-24"
@@ -296,7 +355,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#282832] shadow-[0_12px_32px_rgba(119,50,245,0.14)] transition hover:text-[#7732f5]"
               >
-                Ver caso en vivo
+                Solicitar Demo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -319,42 +378,44 @@ export default function HomePage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-[#616379]">
                     {ind.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
-                    {ind.recommendedModules.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-[#f5f2ff] px-2.5 py-1 text-[11px] font-semibold text-[#7732f5]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 text-[11px] font-medium text-[#616379]">
+                    {ind.recommendedModules.join(" · ")}
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* 3 Steps */}
-            <div className="mt-16 grid gap-5 md:grid-cols-3">
-              {ONBOARDING_STEPS.map((item) => (
+            {/* Flujo de arranque con Conexión Uniforme */}
+            <div className="mt-16">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                Cómo arrancamos contigo
+              </p>
+              <div className="relative mt-6 grid gap-5 md:grid-cols-3">
+                {/* Línea conectora visible en desktop */}
                 <div
-                  key={item.step}
-                  className="rounded-3xl border border-[#7732f5]/10 bg-white/80 p-6 backdrop-blur"
-                >
-                  <span className="text-gradient-foxbyte text-2xl font-extrabold">
-                    {item.step}
-                  </span>
-                  <h4 className="mt-2 text-base font-bold text-[#282832]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#616379]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+                  className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden h-0.5 bg-gradient-to-r from-[#7732f5]/40 via-[#a855f7]/40 to-[#ff8a5b]/40 md:block"
+                  aria-hidden="true"
+                />
+                {ONBOARDING_STEPS.map((item) => (
+                  <div
+                    key={item.step}
+                    className="relative rounded-3xl border border-[#7732f5]/15 bg-white/90 p-6 shadow-sm backdrop-blur"
+                  >
+                    <span className="bg-gradient-foxbyte inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
+                      {item.step}
+                    </span>
+                    <h4 className="mt-3 text-base font-bold text-[#282832]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#616379]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Seamless melt from light lilac into #0b0b0f obsidian */}
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#0b0b0f]"
             aria-hidden="true"
@@ -376,48 +437,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* OBSIDIAN DOT-MATRIX LOWER HALF: Pain Points + Quote Builder */}
-        <section className="bg-dots-obsidian relative overflow-hidden py-20 sm:py-24">
-          <div
-            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#7732f5]/15 blur-[120px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#906fff]/35 bg-[#7732f5]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#c4b5fd]">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                ¿Te suena familiar?
-              </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
-                De Excel y chats sueltos a{" "}
-                <span className="text-gradient-foxbyte">
-                  control total en producción.
-                </span>
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
-              {PAIN_POINTS.map((pain) => (
-                <div
-                  key={pain.quote}
-                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#906fff]/45"
-                >
-                  <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                    {pain.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div id="cotizar" className="mt-20">
-              <ModuleQuoteBuilder />
-            </div>
+        {/* 6. COTIZADOR MODULAR (Regla del Pico y el Final) */}
+        <section id="cotizar" className="bg-dots-obsidian py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <ModuleQuoteBuilder />
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* 7. FAQ */}
         <section
           id="faq"
           className="bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
@@ -438,7 +465,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* CLOSING CTA & AURORA FOOTER (foxbyte.nz style) */}
+      {/* CLOSING CTA & AURORA FOOTER (Posición Serial Final) */}
       <footer className="relative overflow-hidden bg-[#0b0b0f] pb-12 pt-20 text-sm text-slate-400">
         <div
           className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[64rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#7732f5]/35 via-[#c048ff]/25 to-[#ff8a5b]/35 blur-[120px]"
@@ -487,8 +514,11 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+            <a href="#problema" className="hover:text-white">
+              Problema
+            </a>
             <a href="#capturas" className="hover:text-white">
-              Capturas reales
+              Capturas
             </a>
             <a href="#modulos" className="hover:text-white">
               Módulos

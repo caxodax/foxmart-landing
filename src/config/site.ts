@@ -2,8 +2,7 @@ export const SITE_CONFIG = {
   brandName: "Foxmart",
   parentCompany: "Foxbyte",
   parentUrl: "https://foxbyte-chi.vercel.app/",
-  // Reemplaza con tu número de WhatsApp en formato internacional sin '+' ni espacios (ej. "584128505629")
-  whatsappNumber: "584120000000",
+  whatsappNumber: "584228694464",
 } as const;
 
 export function buildWhatsappUrl(message: string): string {
