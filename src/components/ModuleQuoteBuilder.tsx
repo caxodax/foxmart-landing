@@ -35,19 +35,24 @@ export function ModuleQuoteBuilder() {
     "Hola, quiero solicitar una demo en vivo de Foxmart para mi negocio.";
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d16]/95 p-6 shadow-2xl sm:p-10">
+    <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#11111a]/95 p-6 shadow-2xl sm:p-10">
       <div
-        className="pointer-events-none -right-24 -top-24 absolute h-64 w-64 rounded-full bg-orange-500/15 blur-3xl"
+        className="pointer-events-none -right-24 -top-24 absolute h-72 w-72 rounded-full bg-[#7732f5]/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none -bottom-24 -left-24 absolute h-72 w-72 rounded-full bg-[#ff8a5b]/15 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
+          <span className="inline-flex items-center rounded-full border border-[#906fff]/35 bg-[#7732f5]/15 px-3 py-1 text-xs font-semibold text-[#c4b5fd]">
             Cotizador modular
           </span>
           <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
-            Arma tu Foxmart <span className="text-gradient-fox">a tu medida</span>
+            Arma tu Foxmart{" "}
+            <span className="text-gradient-foxbyte">a tu medida</span>
           </h3>
           <p className="mt-1.5 text-sm text-slate-400">
             El núcleo base siempre viene incluido. Marca los módulos que
@@ -59,15 +64,15 @@ export function ModuleQuoteBuilder() {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Cantidad de sedes
           </span>
-          <div className="mt-1.5 inline-flex rounded-xl border border-white/10 bg-black/50 p-1">
+          <div className="mt-1.5 inline-flex rounded-full border border-white/10 bg-black/50 p-1">
             {(["1", "2-5", "6+"] as const).map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setBranches(option)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   branches === option
-                    ? "bg-gradient-fox text-white shadow"
+                    ? "bg-gradient-foxbyte text-white shadow"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -78,7 +83,6 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      {/* Núcleo incluido */}
       <div className="relative mt-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Incluido en el núcleo base
@@ -96,7 +100,6 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      {/* Módulos activables */}
       <div className="relative mt-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Módulos activables (clic para sumar a tu cotización)
@@ -112,7 +115,7 @@ export function ModuleQuoteBuilder() {
                 aria-pressed={active}
                 className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
                   active
-                    ? "border-orange-500 bg-orange-500/10 shadow-lg shadow-orange-500/10"
+                    ? "border-[#906fff] bg-[#7732f5]/15 shadow-lg shadow-[#7732f5]/15"
                     : "border-white/10 bg-white/[0.02] hover:border-white/25"
                 }`}
               >
@@ -120,7 +123,7 @@ export function ModuleQuoteBuilder() {
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       active
-                        ? "bg-gradient-fox text-white"
+                        ? "bg-gradient-foxbyte text-white"
                         : "bg-white/10 text-slate-300"
                     }`}
                   >
@@ -129,7 +132,7 @@ export function ModuleQuoteBuilder() {
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       active
-                        ? "border-orange-500 bg-orange-500 text-white"
+                        ? "border-[#906fff] bg-[#7732f5] text-white"
                         : "border-slate-600"
                     }`}
                   >
@@ -148,7 +151,6 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      {/* CTAs */}
       <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-400">
           Tu selección:{" "}
@@ -163,7 +165,7 @@ export function ModuleQuoteBuilder() {
             href={buildWhatsappUrl(demoMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             Solicitar Demo
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -172,9 +174,9 @@ export function ModuleQuoteBuilder() {
             href={buildWhatsappUrl(quoteMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-fox inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:brightness-110"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-slate-100"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 text-[#7732f5]" aria-hidden="true" />
             Cotizar estos módulos
           </a>
         </div>

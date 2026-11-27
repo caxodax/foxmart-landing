@@ -2,7 +2,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
-  Layers,
   MessageCircle,
   Sparkles,
 } from "lucide-react";
@@ -11,6 +10,7 @@ import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcas
 import { InteractivePosDemo } from "@/components/InteractivePosDemo";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
+import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
 import { ScrollTopFab } from "@/components/ScrollTopFab";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
 import {
@@ -39,27 +39,12 @@ const CAPABILITY_MARQUEE = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#07070c] text-slate-100">
-      {/* Top Announcement Strip */}
-      <div className="border-b border-white/10 bg-[#0d0d16] px-4 py-2 text-center text-xs text-slate-300">
-        <span className="mr-2 inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-300">
-          Foxmart OS
-        </span>
-        Unifica POS, Tienda Online PWA, Cocina (KDS) y Multi-sucursal con{" "}
-        <span className="font-semibold text-white">tasa BCV automática</span>.{" "}
-        <a
-          href="#cotizar"
-          className="ml-1 font-semibold text-orange-400 underline-offset-4 hover:underline"
-        >
-          Arma tu plan →
-        </a>
-      </div>
-
-      {/* Floating Frosted Navbar */}
-      <header className="sticky top-3 z-50 mx-auto max-w-5xl px-4">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0b0b12]/80 px-4 py-2.5 shadow-xl backdrop-blur-xl sm:px-5">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="bg-gradient-fox flex h-8 w-8 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-md shadow-orange-500/25">
+    <div className="min-h-screen bg-[#0b0b0f] text-slate-100">
+      {/* Floating Frosted Pill Navbar (foxbyte.nz style) */}
+      <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
+        <div className="flex items-center justify-between rounded-full border border-white/10 bg-[#12121a]/80 px-3 py-2 shadow-2xl backdrop-blur-xl sm:px-4">
+          <a href="#" className="flex items-center gap-2.5 pl-1">
+            <span className="bg-gradient-foxbyte flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold text-white shadow-md shadow-[#7732f5]/30">
               F
             </span>
             <div className="leading-tight">
@@ -72,155 +57,215 @@ export default function HomePage() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 text-xs font-medium text-slate-300 md:flex">
-            <a href="#problemas" className="transition hover:text-white">
-              Por qué Foxmart
+          <nav className="hidden items-center gap-1 text-xs font-medium text-slate-300 md:flex">
+            <a
+              href="#"
+              className="rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-950"
+            >
+              Inicio
             </a>
-            <a href="#modulos" className="transition hover:text-white">
+            <a
+              href="#capturas"
+              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
+            >
+              Capturas
+            </a>
+            <a
+              href="#modulos"
+              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
+            >
               Módulos
             </a>
-            <a href="#industrias" className="transition hover:text-white">
+            <a
+              href="#industrias"
+              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
+            >
               Industrias
             </a>
-            <a href="#faq" className="transition hover:text-white">
-              Dudas
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2">
             <a
               href="#cotizar"
-              className="hidden rounded-xl border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 sm:inline-flex"
+              className="rounded-full px-3.5 py-1.5 transition hover:text-white"
             >
               Cotizar
             </a>
-            <a
-              href={DEMO_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-fox inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:brightness-110"
-            >
-              Solicitar Demo
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          </nav>
+
+          <a
+            href={DEMO_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-slate-100"
+          >
+            Solicitar Demo
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </header>
 
       <main>
-        {/* Hero + Interactive Product Tour */}
-        <section className="bg-grid-dark relative overflow-hidden pb-20 pt-14 sm:pb-24 sm:pt-20">
+        {/* HERO — Deep Obsidian + Violet-to-Peach Aurora + Interactive Simulator */}
+        <section className="relative overflow-hidden bg-[#0b0b0f] pb-24 pt-14 sm:pb-28 sm:pt-20">
           <div
-            className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[52rem] -translate-x-1/2 rounded-full bg-orange-500/15 blur-[120px]"
+            className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#7732f5]/30 via-[#a855f7]/20 to-[#ff8a5b]/25 blur-[130px]"
             aria-hidden="true"
           />
 
           <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               Sistema Comercial Modular · En producción
             </div>
 
-            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
-              Gestiona tus ventas, inventario y tienda online{" "}
-              <span className="text-gradient-fox">sin Excel ni caos.</span>
+            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl sm:leading-[1.06]">
+              Software comercial{" "}
+              <span className="text-gradient-foxbyte">modular</span>{" "}
+              construido para operar sin caos.
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Punto de Venta (POS), Tienda Online PWA, Cocina (KDS), Delivery y
-              Cuentas por Cobrar en un solo sistema modular — con{" "}
+              Foxmart unifica Punto de Venta (POS), Tienda Online PWA, Cocina
+              (KDS), Delivery y Cuentas por Cobrar — con{" "}
               <strong className="font-semibold text-white">
                 tasa BCV automática y Pago Móvil integrado
               </strong>
               .
             </p>
 
+            {/* Dual crisp white pill CTAs (foxbyte.nz style) */}
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="#simulador"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100 sm:w-auto"
+              >
+                Probar simulador
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
               <a
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-fox inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-500/25 transition hover:brightness-110 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Solicitar Demo en Vivo
-              </a>
-              <a
-                href="#cotizar"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-              >
-                <Layers className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                Cotizar según módulos
+                Solicitar Demo
               </a>
             </div>
 
-            {/* Live Clickable POS + KDS Simulator */}
             <InteractivePosDemo />
           </div>
+
+          {/* Seamless melt from dark hero into #f5f2ff light lilac section */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#f5f2ff]"
+            aria-hidden="true"
+          />
         </section>
 
-        {/* Capability Marquee */}
-        <div className="overflow-hidden border-y border-white/10 bg-[#0b0b12] py-4">
-          <div className="animate-marquee gap-8 text-xs font-semibold uppercase tracking-widest text-slate-400">
-            {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, i) => (
-              <span
-                key={`${item}-${i}`}
-                className="inline-flex items-center gap-3 whitespace-nowrap"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Pain Points ("¿Te suena familiar?") */}
-        <section id="problemas" className="bg-dots-dark py-20 sm:py-24">
+        {/* LIGHT LILAC SECTION 1: Real Product Screenshots ("Qué es Foxmart en la práctica") */}
+        <section
+          id="capturas"
+          className="bg-lilac-grid py-20 text-[#282832] sm:py-24"
+        >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                ¿Te suena familiar?
-              </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                A cientos de negocios les pasa lo mismo{" "}
-                <span className="text-gradient-fox">hasta que ordenan su operación.</span>
-              </h2>
+            <div className="grid gap-6 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                  Producto real en vivo
+                </span>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-5xl">
+                  Capturas reales de Foxmart operando hoy.
+                </h2>
+              </div>
+              <div className="md:col-span-6">
+                <p className="text-base leading-relaxed text-[#444656]">
+                  Nada de promesas en diapositivas. Así se ven las vitrinas PWA,
+                  el personalizador de platos para cocina y el rastreador de
+                  pedidos que usan tus clientes todos los días. Haz clic en{" "}
+                  <strong>Ampliar</strong> para inspeccionar cada pantalla.
+                </p>
+              </div>
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
-              {PAIN_POINTS.map((pain) => (
-                <div
-                  key={pain.quote}
-                  className="rounded-2xl border border-white/10 bg-[#10101a]/90 p-6 transition hover:border-orange-500/40"
-                >
-                  <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                    {pain.detail}
-                  </p>
+            <div className="mt-12">
+              <RealScreenshotsGallery />
+            </div>
+
+            {/* Foxbyte-style Split Feature Card (Gradient Left + Clean Right) */}
+            <div className="mt-16 overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_64px_rgba(40,40,50,0.08)] ring-1 ring-[#7732f5]/10 lg:grid lg:grid-cols-12">
+              <div className="bg-gradient-foxbyte relative flex items-center justify-center overflow-hidden p-8 sm:p-10 lg:col-span-6">
+                <div className="grid w-full max-w-md grid-cols-3 gap-3">
+                  {[
+                    { metric: "BCV", label: "Sync Auto" },
+                    { metric: "0%", label: "Comisión" },
+                    { metric: "PWA", label: "App Propia" },
+                  ].map((card, idx) => (
+                    <div
+                      key={card.metric}
+                      className={`rounded-2xl border border-white/20 bg-[#0b0b0f]/85 p-4 text-center text-white shadow-xl backdrop-blur ${
+                        idx === 1 ? "-translate-y-2" : "translate-y-1"
+                      }`}
+                    >
+                      <p className="text-2xl font-extrabold">{card.metric}</p>
+                      <p className="mt-1 text-[11px] font-medium text-slate-300">
+                        {card.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                  Ventaja local
+                </span>
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
+                  Diseñado para operar en la realidad local
+                </h3>
+                <ul className="mt-5 space-y-2.5">
+                  {LOCAL_ADVANTAGES.map((adv) => (
+                    <li
+                      key={adv.title}
+                      className="flex items-start gap-2.5 text-sm text-[#444656]"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#7732f5]"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <strong className="text-[#282832]">{adv.title}:</strong>{" "}
+                        {adv.description}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-7">
+                  <a
+                    href="#cotizar"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0b0b0f] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#7732f5]"
+                  >
+                    Armar mi cotización
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Interactive Modules Showcase */}
+        {/* LIGHT LILAC SECTION 2: Interactive Modules Explorer */}
         <section
           id="modulos"
-          className="bg-grid-dark relative border-t border-white/10 py-20 sm:py-24"
+          className="border-t border-[#7732f5]/10 bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-                Todos los módulos
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                Arquitectura modular
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Empieza con el núcleo y{" "}
-                <span className="text-gradient-fox">
-                  activa módulos cuando los necesites.
-                </span>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
+                Empieza con el núcleo y activa módulos cuando crezcas.
               </h2>
-              <p className="mt-3 text-base text-slate-400">
+              <p className="mt-3 text-base text-[#616379]">
                 Explora cada módulo para ver cómo resuelve la operación diaria
                 sin sistemas parchados.
               </p>
@@ -230,48 +275,55 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Light Breathing Section: Industries + Local Advantage + Steps */}
+        {/* LIGHT LILAC SECTION 3: Industries + Steps */}
         <section
           id="industrias"
-          className="bg-gradient-to-b from-[#faf7f2] via-[#fff8f1] to-[#f8f5f0] py-20 text-slate-900 sm:py-24"
+          className="relative bg-[#ece8ff]/60 pb-28 pt-20 text-[#282832] sm:pb-32 sm:pt-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
-                Hecho para tu industria
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                Un solo sistema que se moldea a tu negocio
-              </h2>
-              <p className="mt-3 text-base text-slate-600">
-                No pagas por herramientas que no usas ni te quedas corto cuando
-                abres otra sucursal o sumas delivery.
-              </p>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                  Hecho para tu rubro
+                </span>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
+                  Un solo sistema que se adapta a tu negocio
+                </h2>
+              </div>
+              <a
+                href={DEMO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#282832] shadow-[0_12px_32px_rgba(119,50,245,0.14)] transition hover:text-[#7732f5]"
+              >
+                Ver caso en vivo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.title}
-                  className="flex flex-col rounded-3xl border border-orange-100 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="flex flex-col rounded-3xl border border-[#7732f5]/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#7732f5]/10"
                 >
-                  <div className="bg-gradient-fox flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-orange-500/20">
+                  <div className="bg-gradient-foxbyte flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#7732f5]/20">
                     <ModuleIcon name={ind.icon} className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-slate-950">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#282832]">
                     {ind.title}
                   </h3>
-                  <p className="text-xs font-semibold text-orange-600">
+                  <p className="text-xs font-semibold text-[#7732f5]">
                     {ind.subtitle}
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#616379]">
                     {ind.description}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
                     {ind.recommendedModules.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-700"
+                        className="rounded-full bg-[#f5f2ff] px-2.5 py-1 text-[11px] font-semibold text-[#7732f5]"
                       >
                         {tag}
                       </span>
@@ -281,79 +333,101 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Local Advantage Banner */}
-            <div className="mt-16 rounded-3xl border border-slate-900/10 bg-[#0b0b12] p-8 text-white shadow-2xl sm:p-10">
-              <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
-                  Ventaja local real
-                </span>
-                <h3 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-                  Diseñado para operar en la realidad local
-                </h3>
-              </div>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                {LOCAL_ADVANTAGES.map((adv) => (
-                  <div
-                    key={adv.title}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h4 className="font-bold text-white">{adv.title}</h4>
-                      <p className="mt-1 text-sm text-slate-400">
-                        {adv.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Onboarding 3 Steps */}
-            <div className="mt-16">
-              <h3 className="text-2xl font-extrabold text-slate-950 sm:text-3xl">
-                Arrancas en días, no en meses
-              </h3>
-              <div className="mt-6 grid gap-5 md:grid-cols-3">
-                {ONBOARDING_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl border border-slate-200 bg-white p-6"
-                  >
-                    <span className="text-gradient-fox text-2xl font-extrabold">
-                      {item.step}
-                    </span>
-                    <h4 className="mt-2 text-base font-bold text-slate-950">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            {/* 3 Steps */}
+            <div className="mt-16 grid gap-5 md:grid-cols-3">
+              {ONBOARDING_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-3xl border border-[#7732f5]/10 bg-white/80 p-6 backdrop-blur"
+                >
+                  <span className="text-gradient-foxbyte text-2xl font-extrabold">
+                    {item.step}
+                  </span>
+                  <h4 className="mt-2 text-base font-bold text-[#282832]">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#616379]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
+
+          {/* Seamless melt from light lilac into #0b0b0f obsidian */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#0b0b0f]"
+            aria-hidden="true"
+          />
         </section>
 
-        {/* Modular Quote Builder */}
-        <section id="cotizar" className="bg-grid-dark py-20 sm:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <ModuleQuoteBuilder />
+        {/* Capability Marquee */}
+        <div className="overflow-hidden border-y border-white/10 bg-[#0b0b0f] py-4">
+          <div className="animate-marquee gap-8 text-xs font-semibold uppercase tracking-widest text-slate-400">
+            {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="inline-flex items-center gap-3 whitespace-nowrap"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#906fff]" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* OBSIDIAN DOT-MATRIX LOWER HALF: Pain Points + Quote Builder */}
+        <section className="bg-dots-obsidian relative overflow-hidden py-20 sm:py-24">
+          <div
+            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#7732f5]/15 blur-[120px]"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#906fff]/35 bg-[#7732f5]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#c4b5fd]">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                ¿Te suena familiar?
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+                De Excel y chats sueltos a{" "}
+                <span className="text-gradient-foxbyte">
+                  control total en producción.
+                </span>
+              </h2>
+            </div>
+
+            <div className="mt-12 grid gap-5 sm:grid-cols-2">
+              {PAIN_POINTS.map((pain) => (
+                <div
+                  key={pain.quote}
+                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#906fff]/45"
+                >
+                  <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                    {pain.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div id="cotizar" className="mt-20">
+              <ModuleQuoteBuilder />
+            </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-[#faf7f2] py-20 text-slate-900 sm:py-24">
+        <section
+          id="faq"
+          className="bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
+        >
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
                 Preguntas frecuentes
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
                 ¿Tienes dudas? Resolvemos rápido.
               </h2>
             </div>
@@ -364,87 +438,73 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Rich Footer */}
-      <footer className="border-t border-white/10 bg-[#07070c] py-14 text-sm text-slate-400">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-12 sm:px-6">
-          <div className="sm:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span className="bg-gradient-fox flex h-8 w-8 items-center justify-center rounded-xl text-sm font-extrabold text-white">
-                F
-              </span>
-              <span className="text-lg font-bold text-white">
-                {SITE_CONFIG.brandName}
-              </span>
-            </div>
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">
-              Sistema comercial modular: Punto de Venta, Tienda Online PWA,
-              Inventario multi-sucursal, Cocina (KDS), Delivery y Multimoneda
-              con tasa BCV automática.
-            </p>
-            <p className="mt-4 text-xs text-slate-500">
-              Un producto desarrollado por{" "}
-              <a
-                href={SITE_CONFIG.parentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-orange-400 hover:underline"
-              >
-                {SITE_CONFIG.parentCompany}
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-            </p>
-          </div>
+      {/* CLOSING CTA & AURORA FOOTER (foxbyte.nz style) */}
+      <footer className="relative overflow-hidden bg-[#0b0b0f] pb-12 pt-20 text-sm text-slate-400">
+        <div
+          className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[64rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#7732f5]/35 via-[#c048ff]/25 to-[#ff8a5b]/35 blur-[120px]"
+          aria-hidden="true"
+        />
 
-          <div className="sm:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              Producto
-            </p>
-            <ul className="mt-3 space-y-2 text-xs">
-              <li>
-                <a href="#problemas" className="hover:text-white">
-                  Por qué Foxmart
-                </a>
-              </li>
-              <li>
-                <a href="#modulos" className="hover:text-white">
-                  Módulos
-                </a>
-              </li>
-              <li>
-                <a href="#industrias" className="hover:text-white">
-                  Industrias
-                </a>
-              </li>
-              <li>
-                <a href="#cotizar" className="hover:text-white">
-                  Cotizador modular
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="sm:col-span-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              Contacto comercial
-            </p>
-            <p className="mt-3 text-xs text-slate-400">
-              ¿Quieres verlo funcionando con tus propios productos?
-            </p>
+        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <span className="bg-gradient-foxbyte mx-auto flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg shadow-[#7732f5]/30">
+            F
+          </span>
+          <h2 className="mt-6 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+            Te ayudamos a ordenar tu operación y escalar tus ventas.
+          </h2>
+          <div className="mt-7 flex justify-center">
             <a
               href={DEMO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-fox mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange-500/20 transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Solicitar Demo por WhatsApp
+              Agendar Demo por WhatsApp
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-6xl border-t border-white/10 px-4 pt-6 text-xs text-slate-500 sm:px-6">
-          © {new Date().getFullYear()} {SITE_CONFIG.brandName} ·{" "}
-          {SITE_CONFIG.parentCompany}. Todos los derechos reservados.
+        <div className="relative mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 px-4 pt-8 text-xs sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <p className="font-semibold text-white">
+              {SITE_CONFIG.brandName} · Sistema Comercial Modular
+            </p>
+            <p className="mt-1 text-slate-500">
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Un producto
+              desarrollado por{" "}
+              <a
+                href={SITE_CONFIG.parentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#a286ff] hover:underline"
+              >
+                {SITE_CONFIG.parentCompany}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+            <a href="#capturas" className="hover:text-white">
+              Capturas reales
+            </a>
+            <a href="#modulos" className="hover:text-white">
+              Módulos
+            </a>
+            <a href="#cotizar" className="hover:text-white">
+              Cotizar
+            </a>
+            <a
+              href={DEMO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white hover:underline"
+            >
+              Solicitar Demo
+            </a>
+          </div>
         </div>
       </footer>
 

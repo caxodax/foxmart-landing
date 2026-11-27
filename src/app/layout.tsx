@@ -8,7 +8,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Foxmart | Sistema Comercial Modular: POS, Tienda Online, Inventario y KDS",
+  title:
+    "Foxmart | Sistema Comercial Modular: POS, Tienda Online PWA, Inventario y KDS",
   description:
     "Unifica Punto de Venta, Tienda Online PWA, Inventario multi-sucursal, Cocina (KDS), Delivery y Multimoneda con tasa BCV automática. Un producto de Foxbyte.",
 };
@@ -20,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={plusJakarta.className}>
-      <body className="antialiased selection:bg-orange-500 selection:text-white">
+      <body className="antialiased selection:bg-[#7732f5] selection:text-white">
         {children}
       </body>
     </html>

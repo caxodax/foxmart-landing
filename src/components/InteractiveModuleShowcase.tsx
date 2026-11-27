@@ -17,8 +17,8 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
             0% comisión
           </span>
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-400">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ff8f6b]">
             Checkout · Pago Móvil integrado
           </p>
           <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
@@ -47,20 +47,20 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           <span className="text-xs font-semibold text-white">
             Turno de Caja #18 · Abierto
           </span>
-          <span className="rounded-full bg-orange-500/15 px-2.5 py-0.5 text-[11px] font-medium text-orange-300">
+          <span className="rounded-full bg-[#7732f5]/25 px-2.5 py-0.5 text-[11px] font-medium text-[#c4b5fd]">
             Cajero: Andrea M.
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Efectivo USD</span>
             <p className="mt-1 text-base font-bold text-white">$480.00</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Pago Móvil</span>
-            <p className="mt-1 text-base font-bold text-amber-300">Bs. 18.420</p>
+            <p className="mt-1 text-base font-bold text-[#ff8f6b]">Bs. 18.420</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Punto / Tarjeta</span>
             <p className="mt-1 text-base font-bold text-emerald-300">Bs. 9.150</p>
           </div>
@@ -91,7 +91,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         ].map((row) => (
           <div
             key={row.sede}
-            className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs"
+            className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs"
           >
             <div>
               <p className="font-semibold text-white">{row.sede}</p>
@@ -119,16 +119,16 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           <span className="text-xs font-semibold text-white">
             KDS Cocina · Tickets en vivo
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-amber-300">
+          <span className="inline-flex items-center gap-1 text-[11px] text-[#ff8f6b]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             Promedio: 7 min
           </span>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-3 text-xs">
+          <div className="rounded-xl border border-[#906fff]/40 bg-[#7732f5]/15 p-3 text-xs">
             <div className="flex justify-between font-bold text-white">
               <span>#1048 · Mesa 4</span>
-              <span className="text-orange-300">04:12</span>
+              <span className="text-[#c4b5fd]">04:12</span>
             </div>
             <ul className="mt-2 space-y-1 text-slate-200">
               <li>2× Burger Doble (sin cebolla)</li>
@@ -162,19 +162,19 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           </span>
         </div>
         <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex items-center gap-2.5">
-              <MapPin className="h-4 w-4 text-orange-400" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[#ff8f6b]" aria-hidden="true" />
               <div>
                 <p className="font-semibold text-white">Carlos R. · Pedido #1046</p>
                 <p className="text-[11px] text-slate-400">En ruta · ETA 8 min</p>
               </div>
             </div>
-            <span className="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] text-orange-300">
+            <span className="rounded-full bg-[#7732f5]/25 px-2.5 py-0.5 text-[11px] text-[#c4b5fd]">
               En camino
             </span>
           </div>
-          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex items-center gap-2.5">
               <PackageCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               <div>
@@ -203,15 +203,15 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2.5 text-xs">
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
           <span className="text-[10px] text-slate-400">Por cobrar (CxC)</span>
           <p className="mt-1 text-lg font-bold text-white">$1,840.00</p>
           <p className="mt-0.5 text-[11px] text-emerald-400">12 clientes con abonos</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
           <span className="text-[10px] text-slate-400">Por pagar (CxP)</span>
           <p className="mt-1 text-lg font-bold text-white">$620.00</p>
-          <p className="mt-0.5 text-[11px] text-amber-300">2 facturas próximas</p>
+          <p className="mt-0.5 text-[11px] text-[#ff8f6b]">2 facturas próximas</p>
         </div>
       </div>
       <div className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-slate-300">
@@ -229,7 +229,6 @@ export function InteractiveModuleShowcase() {
 
   return (
     <div>
-      {/* Pill Tab Selector */}
       <div className="mt-8 flex flex-wrap gap-2">
         {ALL_SHOWCASE_MODULES.map((mod) => {
           const active = mod.id === activeId;
@@ -238,10 +237,10 @@ export function InteractiveModuleShowcase() {
               key={mod.id}
               type="button"
               onClick={() => setActiveId(mod.id)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                 active
-                  ? "bg-gradient-fox border-transparent text-white shadow-lg shadow-orange-500/25"
-                  : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white"
+                  ? "bg-gradient-foxbyte text-white shadow-lg shadow-[#7732f5]/25"
+                  : "bg-white text-[#444656] shadow-sm ring-1 ring-slate-200/80 hover:text-[#7732f5]"
               }`}
             >
               <ModuleIcon name={mod.icon} className="h-4 w-4" />
@@ -251,19 +250,18 @@ export function InteractiveModuleShowcase() {
         })}
       </div>
 
-      {/* Showcase Card */}
-      <div className="mt-6 grid items-center gap-8 rounded-3xl border border-white/10 bg-[#0d0d16]/90 p-6 shadow-2xl sm:p-8 lg:grid-cols-12">
+      <div className="mt-6 grid items-center gap-8 rounded-3xl border border-[#7732f5]/15 bg-white p-6 shadow-[0_20px_56px_rgba(40,40,50,0.08)] sm:p-9 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[11px] font-semibold text-orange-300">
+          <span className="inline-flex items-center rounded-full bg-[#f5f2ff] px-3 py-1 text-[11px] font-bold text-[#7732f5]">
             {current.badge}
           </span>
-          <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
+          <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
             {current.name}
           </h3>
-          <p className="mt-1 text-sm font-semibold text-orange-400">
+          <p className="mt-1 text-sm font-semibold text-[#7732f5]">
             {current.tagline}
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-[#616379] sm:text-base">
             {current.description}
           </p>
 
@@ -271,10 +269,10 @@ export function InteractiveModuleShowcase() {
             {current.highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-sm text-slate-200"
+                className="flex items-start gap-2.5 text-sm text-[#444656]"
               >
                 <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#7732f5]"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -284,7 +282,7 @@ export function InteractiveModuleShowcase() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-5 shadow-inner">
+          <div className="rounded-2xl border border-white/10 bg-[#0b0b0f] p-5 shadow-2xl">
             <ModulePreviewPanel moduleId={current.id} />
           </div>
         </div>
