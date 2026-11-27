@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  CheckCircle2,
   ExternalLink,
   MessageCircle,
   Sparkles,
@@ -15,7 +14,6 @@ import { ScrollTopFab } from "@/components/ScrollTopFab";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
 import {
   INDUSTRIES,
-  LOCAL_ADVANTAGES,
   ONBOARDING_STEPS,
   PAIN_POINTS,
 } from "@/data/modules";
@@ -132,20 +130,20 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="#simulador"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100 sm:w-auto"
-              >
-                Probar simulador
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100 sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Solicitar Demo
+              </a>
+              <a
+                href="#cotizar"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15 sm:w-auto"
+              >
+                Armar cotización
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
@@ -249,66 +247,6 @@ export default function HomePage() {
 
             <div className="mt-12">
               <RealScreenshotsGallery />
-            </div>
-
-            {/* Beneficios clave en tarjeta dividida */}
-            <div className="mt-16 overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_64px_rgba(40,40,50,0.08)] ring-1 ring-[#7732f5]/10 lg:grid lg:grid-cols-12">
-              <div className="bg-gradient-foxbyte relative flex items-center justify-center overflow-hidden p-8 sm:p-10 lg:col-span-6">
-                <div className="grid w-full max-w-md grid-cols-3 gap-3">
-                  {[
-                    { metric: "BCV", label: "Sync Auto" },
-                    { metric: "0%", label: "Comisión" },
-                    { metric: "PWA", label: "App Propia" },
-                  ].map((card, idx) => (
-                    <div
-                      key={card.metric}
-                      className={`rounded-2xl border border-white/20 bg-[#0b0b0f]/85 p-4 text-center text-white shadow-xl backdrop-blur ${
-                        idx === 1 ? "-translate-y-2" : "translate-y-1"
-                      }`}
-                    >
-                      <p className="text-2xl font-extrabold">{card.metric}</p>
-                      <p className="mt-1 text-[11px] font-medium text-slate-300">
-                        {card.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
-                  Beneficios reales
-                </span>
-                <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
-                  Diseñado para operar en la realidad local
-                </h3>
-                <ul className="mt-5 space-y-2.5">
-                  {LOCAL_ADVANTAGES.map((adv) => (
-                    <li
-                      key={adv.title}
-                      className="flex items-start gap-2.5 text-sm text-[#444656]"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#7732f5]"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong className="text-[#282832]">{adv.title}:</strong>{" "}
-                        {adv.description}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-7">
-                  <a
-                    href="#cotizar"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0b0b0f] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#7732f5]"
-                  >
-                    Armar mi cotización
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -444,12 +382,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. FAQ */}
+        {/* 7. FAQ (2 columnas para aprovechar el ancho y reducir scroll) */}
         <section
           id="faq"
-          className="bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
+          className="bg-[#f5f2ff] py-16 text-[#282832] sm:py-20"
         >
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
                 Preguntas frecuentes
@@ -465,52 +403,37 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* CLOSING CTA & AURORA FOOTER (Posición Serial Final) */}
-      <footer className="relative overflow-hidden bg-[#0b0b0f] pb-12 pt-20 text-sm text-slate-400">
+      {/* COMPACT AURORA FOOTER (sin CTA duplicado) */}
+      <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0b0f] py-12 text-sm text-slate-400">
         <div
-          className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[64rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#7732f5]/35 via-[#c048ff]/25 to-[#ff8a5b]/35 blur-[120px]"
+          className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-56 w-[52rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#7732f5]/30 via-[#c048ff]/20 to-[#ff8a5b]/30 blur-[110px]"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="bg-gradient-foxbyte mx-auto flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-extrabold text-white shadow-lg shadow-[#7732f5]/30">
-            F
-          </span>
-          <h2 className="mt-6 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
-            Te ayudamos a ordenar tu operación y escalar tus ventas.
-          </h2>
-          <div className="mt-7 flex justify-center">
-            <a
-              href={DEMO_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100"
-            >
-              Agendar Demo por WhatsApp
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <div className="relative mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 px-4 pt-8 text-xs sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <p className="font-semibold text-white">
-              {SITE_CONFIG.brandName} · Sistema Comercial Modular
-            </p>
-            <p className="mt-1 text-slate-500">
-              © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Un producto
-              desarrollado por{" "}
-              <a
-                href={SITE_CONFIG.parentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#a286ff] hover:underline"
-              >
-                {SITE_CONFIG.parentCompany}
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-              .
-            </p>
+        <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 text-xs sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-center gap-3">
+            <span className="bg-gradient-foxbyte flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-md shadow-[#7732f5]/25">
+              F
+            </span>
+            <div>
+              <p className="font-semibold text-white">
+                {SITE_CONFIG.brandName} · Sistema Comercial Modular
+              </p>
+              <p className="mt-0.5 text-slate-500">
+                © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Un
+                producto desarrollado por{" "}
+                <a
+                  href={SITE_CONFIG.parentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#a286ff] hover:underline"
+                >
+                  {SITE_CONFIG.parentCompany}
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                .
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs text-slate-400">
@@ -532,7 +455,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="font-semibold text-white hover:underline"
             >
-              Solicitar Demo
+              WhatsApp Demo
             </a>
           </div>
         </div>
