@@ -23,22 +23,34 @@ const DEMO_WHATSAPP_URL = buildWhatsappUrl(
 );
 
 const PROOF_METRICS = [
-  { value: "4+ Rubros", label: "Retail, comida, bodegones y distribuidoras" },
-  { value: "BCV Auto", label: "Sincronización automática de tasa" },
-  { value: "0% Comisión", label: "Tu tienda online PWA sin peajes" },
-  { value: "Multi-sede", label: "Stock, caja y transferencias en vivo" },
+  {
+    value: "Tu App propia",
+    label: "Tus clientes compran desde su celular con tu marca, sin descargas",
+  },
+  {
+    value: "Tasa BCV al día",
+    label: "Precios en bolívares y divisas actualizados automáticamente",
+  },
+  {
+    value: "0% Comisión",
+    label: "Tus ventas online entran directo a tu negocio, sin intermediarios",
+  },
+  {
+    value: "Multi-sucursal",
+    label: "Inventario, cajas y traslados conectados en tiempo real",
+  },
 ];
 
 const CAPABILITY_MARQUEE = [
   "Tasa BCV automática",
   "Pago Móvil integrado",
-  "Tienda Online PWA",
-  "POS y Turnos de Caja",
-  "Cocina KDS en vivo",
-  "Delivery y Flota",
-  "Multi-sucursal",
-  "Cuentas por Cobrar (CxC)",
-  "Nómina y RRHH",
+  "Tu propia App en el celular",
+  "Punto de Venta y Caja",
+  "Pantalla de Cocina en vivo",
+  "Delivery y Repartidores",
+  "Múltiples sucursales",
+  "Créditos y Cuentas por Cobrar",
+  "Nómina y Personal",
   "0% comisión por venta",
 ];
 
@@ -124,8 +136,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Foxmart unifica Punto de Venta (POS), Tienda Online PWA, Cocina
-              (KDS), Delivery y Cuentas por Cobrar — con{" "}
+              Foxmart unifica tu Caja (Punto de Venta), Tienda Online lista para
+              el celular, Cocina en vivo, Delivery y Cuentas por Cobrar — con{" "}
               <strong className="font-semibold text-white">
                 tasa BCV automática y Pago Móvil integrado
               </strong>
@@ -156,18 +168,18 @@ export default function HomePage() {
             {/* Social Proof integrado al cierre del Hero */}
             <div className="mt-14 border-t border-white/10 pt-10">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                Plataforma probada en operaciones reales de comercio y gastronomía
+                Diseñado para la operación real de comercios y restaurantes
               </p>
-              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {PROOF_METRICS.map((item) => (
                   <div
                     key={item.value}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left"
                   >
-                    <p className="text-gradient-foxmart text-xl font-extrabold sm:text-2xl">
+                    <p className="text-gradient-foxmart text-lg font-extrabold sm:text-xl">
                       {item.value}
                     </p>
-                    <p className="mt-1 text-xs leading-snug text-slate-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                       {item.label}
                     </p>
                   </div>

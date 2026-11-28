@@ -17,7 +17,7 @@ const SCREENSHOTS: ScreenshotItem[] = [
     src: "/screenshots/storefront-food.png",
     shortLabel: "Menú Digital",
     title: "Menú Digital + Precios USD y BCV",
-    tag: "Storefront PWA",
+    tag: "Tienda y App",
     caption:
       "Catálogo rápido por categorías con doble precio automático en USD y Bs. (BCV) y personalización directa.",
     urlBar: "foxmart.app/t/machatexmex",

@@ -70,16 +70,16 @@ export const INDUSTRIES: IndustryItem[] = [
     title: "Tiendas y Retail",
     subtitle: "Físico + Online sincronizado",
     description:
-      "Cobra rápido en mostrador con POS y vende 24/7 desde tu propia tienda online instalable (PWA), sin pagar comisiones por pedido.",
-    recommendedModules: ["POS & Caja", "Tienda Online PWA", "Inventario"],
+      "Cobra rápido en mostrador y vende 24/7 desde tu propia tienda online (accesible como app desde el celular), sin pagar comisiones por pedido.",
+    recommendedModules: ["Punto de Venta", "Tienda Online y App", "Inventario"],
     icon: "shopping-bag",
   },
   {
     title: "Restaurantes y Dark Kitchens",
     subtitle: "Cocina, combos y delivery",
     description:
-      "Envía comandas directo a pantalla de cocina (KDS), arma combos con modificadores por variante y divide cuentas por mesero.",
-    recommendedModules: ["Food Service & KDS", "POS", "Delivery"],
+      "Envía comandas directo a pantalla de cocina en vivo, arma combos con modificadores por plato y divide cuentas por mesero.",
+    recommendedModules: ["Cocina en vivo", "Punto de Venta", "Delivery"],
     icon: "utensils",
   },
   {
@@ -87,7 +87,7 @@ export const INDUSTRIES: IndustryItem[] = [
     subtitle: "Control total entre sedes",
     description:
       "Administra múltiples sucursales, transfiere mercancía entre tiendas, controla cuentas por cobrar/pagar y mide comisiones de vendedores.",
-    recommendedModules: ["Multi-sucursal", "CxC / CxP", "Equipo de Ventas"],
+    recommendedModules: ["Multi-sucursal", "Créditos y Proveedores", "Vendedores"],
     icon: "building",
   },
 ];
@@ -95,16 +95,16 @@ export const INDUSTRIES: IndustryItem[] = [
 export const CORE_MODULES: ModuleItem[] = [
   {
     id: "storefront",
-    tabLabel: "Tienda Online",
+    tabLabel: "Tienda y App",
     badge: "Núcleo incluido",
-    name: "Tienda Online + App PWA",
+    name: "Tienda Online + App en el celular",
     tagline: "Tu propio canal de ventas sin comisiones",
     description:
-      "Catálogo web rápido e instalable en el teléfono de tus clientes, con variantes, carrito, seguimiento de pedidos y pagos locales integrados.",
+      "Catálogo web rápido que tus clientes guardan como una app en su teléfono sin complicaciones, con variantes, carrito, seguimiento de pedidos y pagos locales.",
     highlights: [
       "Pago Móvil y Transferencia listos para copiar en el checkout",
       "Rastreo en vivo del estado del pedido para el cliente",
-      "Instalable como app (PWA) sin depender de App Store o Play Store",
+      "Se instala directo desde el navegador sin depender de App Store",
     ],
     icon: "smartphone",
   },
