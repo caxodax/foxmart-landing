@@ -28,8 +28,8 @@ const SCREENSHOTS: ScreenshotItem[] = [
     title: "Personalizador de Platos y Combos",
     tag: "Food Service",
     caption:
-      "Grupos de contornos obligatorios (0/3), toppings adicionales y notas directas para cocina.",
-    urlBar: "foxmart.app/personalizar-platillo",
+      "Variantes obligatorias por tamaño o cobertura, salsas y extras pagados, notas para cocina y total automático en USD y Bs.",
+    urlBar: "foxmart.app/t/machatexmex",
   },
   {
     src: "/screenshots/storefront-retail.png",
@@ -142,13 +142,13 @@ export function RealScreenshotsGallery() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-900 text-left lg:col-span-8"
+              className="relative block aspect-[16/10] w-full overflow-hidden bg-[#121010] text-left lg:col-span-8"
               aria-label={`Ampliar captura: ${current.title}`}
             >
               <img
                 src={current.src}
                 alt={current.title}
-                className="h-full w-full object-cover object-top transition duration-300 hover:scale-[1.01]"
+                className="h-full w-full object-contain transition duration-300 hover:scale-[1.01]"
               />
             </button>
 
