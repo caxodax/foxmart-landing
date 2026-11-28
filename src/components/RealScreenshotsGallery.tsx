@@ -34,11 +34,11 @@ const SCREENSHOTS: ScreenshotItem[] = [
   {
     src: "/screenshots/storefront-retail.png",
     shortLabel: "Modo Retail",
-    title: "Adaptable a tu Marca y Rubro",
-    tag: "Retail & Bodegones",
+    title: "Adaptable a tu Marca y Catálogo",
+    tag: "Retail & Hogar",
     caption:
-      "Cada negocio tiene su propia identidad visual, colores, WhatsApp directo y vitrina PWA.",
-    urlBar: "foxmart.app/t/shopmarket",
+      "Home Deluxe 2026 operando con catálogo real, fotos de producto y precios en USD y Bs. (tasa BCV).",
+    urlBar: "foxmart.app/t/homedeluxe2026",
   },
   {
     src: "/screenshots/order-tracker.png",
