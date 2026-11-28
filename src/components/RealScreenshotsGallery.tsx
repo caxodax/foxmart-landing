@@ -102,10 +102,10 @@ export function RealScreenshotsGallery() {
               <span className="inline-block rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-[#ea580c]">
                 {shot.tag}
               </span>
-              <h3 className="mt-2 text-base font-bold text-[#282832]">
+              <h3 className="mt-2 text-base font-bold text-[#09090b]">
                 {shot.title}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#616379]">
+              <p className="mt-1 text-xs leading-relaxed text-[#334155]">
                 {shot.caption}
               </p>
             </div>

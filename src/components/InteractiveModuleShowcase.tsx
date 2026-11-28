@@ -240,7 +240,7 @@ export function InteractiveModuleShowcase() {
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                 active
                   ? "bg-gradient-foxmart text-white shadow-lg shadow-[#ea580c]/25"
-                  : "bg-white text-[#444656] shadow-sm ring-1 ring-orange-200/70 hover:text-[#ea580c]"
+                  : "bg-white text-[#1e293b] shadow-sm ring-1 ring-orange-200/70 hover:text-[#ea580c]"
               }`}
             >
               <ModuleIcon name={mod.icon} className="h-4 w-4" />
@@ -255,13 +255,13 @@ export function InteractiveModuleShowcase() {
           <span className="inline-flex items-center rounded-full bg-orange-50 px-3 py-1 text-[11px] font-bold text-[#ea580c]">
             {current.badge}
           </span>
-          <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
+          <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#09090b] sm:text-3xl">
             {current.name}
           </h3>
           <p className="mt-1 text-sm font-semibold text-[#ea580c]">
             {current.tagline}
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-[#616379] sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">
             {current.description}
           </p>
 
@@ -269,7 +269,7 @@ export function InteractiveModuleShowcase() {
             {current.highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-sm text-[#444656]"
+                className="flex items-start gap-2.5 text-sm font-medium text-[#1e293b]"
               >
                 <CheckCircle2
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#f26419]"

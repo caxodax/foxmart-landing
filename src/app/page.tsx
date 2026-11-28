@@ -228,7 +228,7 @@ export default function HomePage() {
         {/* 4. CAPTURAS REALES */}
         <section
           id="capturas"
-          className="bg-warm-grid py-20 text-[#282832] sm:py-24"
+          className="bg-warm-grid py-20 text-[#09090b] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-12 md:items-end">
@@ -236,12 +236,12 @@ export default function HomePage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                   Producto real en vivo
                 </span>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-5xl">
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-5xl">
                   Mira Foxmart operando hoy.
                 </h2>
               </div>
               <div className="md:col-span-6">
-                <p className="text-base leading-relaxed text-[#444656]">
+                <p className="text-base leading-relaxed text-[#334155]">
                   Toca <strong>Ampliar</strong> en cualquier pantalla para
                   inspeccionar la vitrina PWA, el personalizador de platos para
                   cocina y el rastreo de pedidos.
@@ -258,17 +258,17 @@ export default function HomePage() {
         {/* 5. CÓMO FUNCIONA — Módulos por pestañas */}
         <section
           id="modulos"
-          className="border-t border-orange-200/60 bg-[#fff9f5] py-20 text-[#282832] sm:py-24"
+          className="border-t border-orange-200/60 bg-[#fff9f5] py-20 text-[#09090b] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 Cómo funciona nuestro software
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-4xl">
                 Empieza con el núcleo y activa módulos cuando crezcas.
               </h2>
-              <p className="mt-3 text-base text-[#616379]">
+              <p className="mt-3 text-base text-[#334155]">
                 Explora un módulo a la vez para ver cómo resuelve tu día a día.
               </p>
             </div>
@@ -280,7 +280,7 @@ export default function HomePage() {
         {/* INDUSTRIAS + FLUJO DE ARRANQUE */}
         <section
           id="industrias"
-          className="relative bg-[#fff4ec] pb-28 pt-20 text-[#282832] sm:pb-32 sm:pt-24"
+          className="relative bg-[#fff4ec] pb-28 pt-20 text-[#09090b] sm:pb-32 sm:pt-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -288,7 +288,7 @@ export default function HomePage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                   Hecho para tu rubro
                 </span>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-4xl">
                   Un solo sistema que se adapta a tu negocio
                 </h2>
               </div>
@@ -296,7 +296,7 @@ export default function HomePage() {
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#282832] shadow-[0_12px_32px_rgba(234,88,12,0.14)] transition hover:text-[#ea580c]"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#09090b] shadow-[0_12px_32px_rgba(234,88,12,0.14)] transition hover:text-[#ea580c]"
               >
                 Solicitar Demo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -312,16 +312,16 @@ export default function HomePage() {
                   <div className="bg-gradient-foxmart flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#ea580c]/25">
                     <ModuleIcon name={ind.icon} className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#282832]">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#09090b]">
                     {ind.title}
                   </h3>
                   <p className="text-xs font-semibold text-[#ea580c]">
                     {ind.subtitle}
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#616379]">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#334155]">
                     {ind.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 text-[11px] font-medium text-[#616379]">
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 text-[11px] font-semibold text-[#1e293b]">
                     {ind.recommendedModules.join(" · ")}
                   </div>
                 </div>
@@ -346,10 +346,10 @@ export default function HomePage() {
                     <span className="bg-gradient-foxmart inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
                       {item.step}
                     </span>
-                    <h4 className="mt-3 text-base font-bold text-[#282832]">
+                    <h4 className="mt-3 text-base font-bold text-[#09090b]">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#616379]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
                       {item.description}
                     </p>
                   </div>
@@ -389,14 +389,14 @@ export default function HomePage() {
         {/* 7. FAQ (2 columnas) */}
         <section
           id="faq"
-          className="bg-[#fff9f5] py-16 text-[#282832] sm:py-20"
+          className="bg-[#fff9f5] py-16 text-[#09090b] sm:py-20"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 Preguntas frecuentes
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-4xl">
                 ¿Tienes dudas? Resolvemos rápido.
               </h2>
             </div>
