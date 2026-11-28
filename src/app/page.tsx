@@ -189,13 +189,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. CLARO — El Problema Actualmente */}
+        {/* 2. CLARO — El Problema Actualmente (Editorial 2 columnas + puente a solución) */}
         <section
           id="problema"
-          className="bg-warm-grid py-20 text-[#09090b] sm:py-24"
+          className="bg-warm-grid py-16 text-[#09090b] sm:py-20"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
+            <div className="lg:sticky lg:top-24 lg:col-span-4">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 El problema actualmente
@@ -206,19 +206,40 @@ export default function HomePage() {
                   esto te está frenando hoy.
                 </span>
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#334155]">
+                Cada hora perdida cuadrando tasas, inventarios o cierres manuales
+                es margen y tiempo que se le escapa a tu negocio.
+              </p>
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
               {PAIN_POINTS.map((pain) => (
                 <div
                   key={pain.quote}
-                  className="rounded-3xl border border-orange-200/70 bg-white p-7 shadow-sm transition hover:border-orange-300"
+                  className="flex flex-col justify-between rounded-3xl border border-orange-200/70 bg-white p-6 shadow-sm transition hover:border-orange-300"
                 >
-                  <h3 className="text-lg font-bold text-[#09090b]">
-                    {pain.quote}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
-                    {pain.detail}
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#ea580c]">
+                        <ModuleIcon name={pain.icon} className="h-4 w-4" />
+                      </span>
+                      <span className="text-[11px] font-bold tracking-wider text-[#ea580c]">
+                        {pain.category}
+                      </span>
+                    </div>
+                    <h3 className="mt-3.5 text-base font-bold text-[#09090b] sm:text-lg">
+                      {pain.quote}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                      {pain.detail}
+                    </p>
+                  </div>
+
+                  <p className="mt-4 border-t border-slate-100 pt-3 text-xs font-semibold text-[#ea580c]">
+                    Con Foxmart →{" "}
+                    <span className="font-medium text-[#09090b]">
+                      {pain.solution}
+                    </span>
                   </p>
                 </div>
               ))}

@@ -32,8 +32,11 @@ export interface IndustryItem {
 }
 
 export interface PainPoint {
+  category: string;
+  icon: IconName;
   quote: string;
   detail: string;
+  solution: string;
 }
 
 export interface FaqItem {
@@ -44,24 +47,36 @@ export interface FaqItem {
 
 export const PAIN_POINTS: PainPoint[] = [
   {
-    quote: "“Tengo inventario que no sé si realmente existe”",
+    category: "INVENTARIO",
+    icon: "boxes",
+    quote: "“No sé qué inventario queda realmente”",
     detail:
-      "Vendes en tienda física y por WhatsApp al mismo tiempo, y al final del día nadie sabe cuántas unidades quedan ni en qué sucursal están.",
+      "Vendes en tienda física y por WhatsApp al mismo tiempo, y al final del día los números no cuadran entre sucursales.",
+    solution: "Stock descontado en vivo en cada venta.",
   },
   {
-    quote: "“Pierdo tiempo cambiando precios cada vez que sube el BCV”",
+    category: "TASA BCV",
+    icon: "refresh-cw",
+    quote: "“Actualizo precios a mano con cada tasa”",
     detail:
-      "Calcular montos a mano en Bs. y divisas en cada cobro genera errores de caja, descuadres y clientes esperando en fila.",
+      "Calcular montos en bolívares y divisas en cada cobro genera errores de caja, descuadres y clientes esperando.",
+    solution: "Tasa BCV sincronizada automáticamente.",
   },
   {
-    quote: "“El Excel se me volvió imposible de mantener”",
+    category: "CAJA Y EXCEL",
+    icon: "wallet",
+    quote: "“El Excel y los cuadernos ya no dan abasto”",
     detail:
-      "Cuentas por cobrar en un cuaderno, pedidos en chats sueltos y cierres de caja que toman horas cada noche.",
+      "Cuentas por cobrar anotadas aparte, pedidos en chats sueltos y cierres de caja que toman horas cada noche.",
+    solution: "Caja, créditos y pedidos en un solo panel.",
   },
   {
-    quote: "“No sé si estoy ganando o solo moviendo plata”",
+    category: "RENTABILIDAD",
+    icon: "bar-chart",
+    quote: "“No sé si gano o solo roto mercancía”",
     detail:
-      "Sin reportes claros por sede, por vendedor o por producto, tomar decisiones de compra o expansión se vuelve adivinar.",
+      "Sin reportes claros por sede, vendedor o producto, tomar decisiones de compra o expansión se vuelve adivinar.",
+    solution: "Reportes diarios de ventas y margen real.",
   },
 ];
 
