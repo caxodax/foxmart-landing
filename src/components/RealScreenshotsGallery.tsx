@@ -20,7 +20,7 @@ const SCREENSHOTS: ScreenshotItem[] = [
     tag: "Storefront PWA",
     caption:
       "Selector de sucursal en vivo, catálogo por categorías y doble precio automático en USD y Bs.",
-    urlBar: "foxmart.app/t/garagechilling53",
+    urlBar: "foxmart.app/t/machatexmex",
   },
   {
     src: "/screenshots/customizer-modal.png",
