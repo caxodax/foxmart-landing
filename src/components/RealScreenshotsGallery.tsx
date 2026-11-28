@@ -15,11 +15,11 @@ interface ScreenshotItem {
 const SCREENSHOTS: ScreenshotItem[] = [
   {
     src: "/screenshots/storefront-food.png",
-    shortLabel: "Tienda Multi-sede",
-    title: "Tienda Online Multi-sucursal + Tasa BCV",
+    shortLabel: "Menú Digital",
+    title: "Menú Digital + Precios USD y BCV",
     tag: "Storefront PWA",
     caption:
-      "Selector de sucursal en vivo, catálogo por categorías y doble precio automático en USD y Bs.",
+      "Catálogo rápido por categorías con doble precio automático en USD y Bs. (BCV) y personalización directa.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
