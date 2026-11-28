@@ -84,8 +84,8 @@ export function RealScreenshotsGallery() {
                   onClick={() => setIndex(i)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "bg-gradient-foxmart text-white shadow-md shadow-[#ea580c]/20"
-                      : "bg-white text-[#1e293b] shadow-sm ring-1 ring-orange-200/70 hover:text-[#ea580c]"
+                      ? "bg-gradient-foxmart text-white shadow-md shadow-[#ea580c]/25"
+                      : "border border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white"
                   }`}
                 >
                   {shot.shortLabel}
@@ -95,14 +95,14 @@ export function RealScreenshotsGallery() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold tabular-nums text-[#334155]">
+            <span className="text-xs font-semibold tabular-nums text-slate-300">
               0{index + 1} / 0{SCREENSHOTS.length}
             </span>
             <button
               type="button"
               onClick={prev}
               aria-label="Captura anterior"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#09090b] shadow-sm ring-1 ring-orange-200/80 transition hover:bg-[#ea580c] hover:text-white hover:ring-[#ea580c]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -110,7 +110,7 @@ export function RealScreenshotsGallery() {
               type="button"
               onClick={next}
               aria-label="Siguiente captura"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#09090b] shadow-sm ring-1 ring-orange-200/80 transition hover:bg-[#ea580c] hover:text-white hover:ring-[#ea580c]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -118,20 +118,20 @@ export function RealScreenshotsGallery() {
         </div>
 
         {/* Visor principal único */}
-        <article className="overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-[0_20px_56px_rgba(40,40,50,0.08)]">
-          <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-3">
+        <article className="overflow-hidden rounded-3xl border border-white/15 bg-[#11111a] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-5 py-3">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              <span className="ml-2 truncate text-xs font-medium text-slate-500">
+              <span className="ml-2 truncate text-xs font-medium text-slate-400">
                 {current.urlBar}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#09090b] shadow-sm ring-1 ring-slate-200 transition hover:bg-[#ea580c] hover:text-white hover:ring-[#ea580c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               Ampliar
@@ -142,7 +142,7 @@ export function RealScreenshotsGallery() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-[#121010] text-left lg:col-span-8"
+              className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0b0b0f] text-left lg:col-span-8"
               aria-label={`Ampliar captura: ${current.title}`}
             >
               <img
@@ -154,13 +154,13 @@ export function RealScreenshotsGallery() {
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4">
               <div>
-                <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-[11px] font-bold text-[#ea580c]">
+                <span className="inline-block rounded-full border border-[#f26419]/30 bg-[#f26419]/15 px-3 py-1 text-[11px] font-bold text-[#fb923c]">
                   {current.tag}
                 </span>
-                <h3 className="mt-3 text-xl font-extrabold text-[#09090b] sm:text-2xl">
+                <h3 className="mt-3 text-xl font-extrabold text-white sm:text-2xl">
                   {current.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
                   {current.caption}
                 </p>
               </div>
@@ -174,8 +174,8 @@ export function RealScreenshotsGallery() {
                     aria-label={`Ir a ${shot.shortLabel}`}
                     className={`h-2 rounded-full transition-all ${
                       i === index
-                        ? "w-7 bg-[#ea580c]"
-                        : "w-2 bg-orange-200 hover:bg-orange-300"
+                        ? "w-7 bg-[#f26419]"
+                        : "w-2 bg-white/20 hover:bg-white/40"
                     }`}
                   />
                 ))}

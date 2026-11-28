@@ -106,7 +106,7 @@ export default function HomePage() {
       </header>
 
       <main>
-        {/* 1. HERO — Promesa clara + Simulador POS/KDS */}
+        {/* 1. OSCURO — Hero + Social Proof integrados */}
         <section className="relative overflow-hidden bg-[#0b0b0f] pb-20 pt-14 sm:pb-24 sm:pt-20">
           <div
             className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#ea580c]/30 via-[#f26419]/20 to-[#fbbf24]/20 blur-[130px]"
@@ -152,50 +152,43 @@ export default function HomePage() {
             </div>
 
             <InteractivePosDemo />
-          </div>
-        </section>
 
-        {/* 2. SOCIAL PROOF — Respaldo operativo en producción */}
-        <section className="relative border-y border-white/10 bg-[#0e0e14] py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-              Plataforma probada en operaciones reales de comercio y gastronomía
-            </p>
-            <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {PROOF_METRICS.map((item) => (
-                <div
-                  key={item.value}
-                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center"
-                >
-                  <p className="text-gradient-foxmart text-xl font-extrabold sm:text-2xl">
-                    {item.value}
-                  </p>
-                  <p className="mt-1 text-xs leading-snug text-slate-400">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
+            {/* Social Proof integrado al cierre del Hero */}
+            <div className="mt-14 border-t border-white/10 pt-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                Plataforma probada en operaciones reales de comercio y gastronomía
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {PROOF_METRICS.map((item) => (
+                  <div
+                    key={item.value}
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center"
+                  >
+                    <p className="text-gradient-foxmart text-xl font-extrabold sm:text-2xl">
+                      {item.value}
+                    </p>
+                    <p className="mt-1 text-xs leading-snug text-slate-400">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 3. EL PROBLEMA ACTUALMENTE */}
+        {/* 2. CLARO — El Problema Actualmente */}
         <section
           id="problema"
-          className="bg-dots-obsidian relative overflow-hidden pb-28 pt-20 sm:pb-32 sm:pt-24"
+          className="bg-warm-grid py-20 text-[#09090b] sm:py-24"
         >
-          <div
-            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#ea580c]/15 blur-[120px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 El problema actualmente
               </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-4xl">
                 Si operas con Excel y chats sueltos,{" "}
                 <span className="text-gradient-foxmart">
                   esto te está frenando hoy.
@@ -207,58 +200,54 @@ export default function HomePage() {
               {PAIN_POINTS.map((pain) => (
                 <div
                   key={pain.quote}
-                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#f26419]/45"
+                  className="rounded-3xl border border-orange-200/70 bg-white p-7 shadow-sm transition hover:border-orange-300"
                 >
-                  <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  <h3 className="text-lg font-bold text-[#09090b]">
+                    {pain.quote}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
                     {pain.detail}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-
-          {/* Seamless melt into #fff9f5 */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#fff9f5]"
-            aria-hidden="true"
-          />
         </section>
 
-        {/* 4. CAPTURAS REALES */}
+        {/* 3. OSCURO — Capturas Reales en Carrusel */}
         <section
           id="capturas"
-          className="bg-warm-grid py-20 text-[#09090b] sm:py-24"
+          className="bg-dots-obsidian border-y border-white/10 py-20 text-white sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-12 md:items-end">
               <div className="md:col-span-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
                   Producto real en vivo
                 </span>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-5xl">
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
                   Mira Foxmart operando hoy.
                 </h2>
               </div>
               <div className="md:col-span-6">
-                <p className="text-base leading-relaxed text-[#334155]">
-                  Toca <strong>Ampliar</strong> en cualquier pantalla para
-                  inspeccionar la vitrina PWA, el personalizador de platos para
-                  cocina y el rastreo de pedidos.
+                <p className="text-base leading-relaxed text-slate-300">
+                  Recorre las pantallas reales o toca <strong className="text-white">Ampliar</strong> para
+                  inspeccionar la vitrina PWA, el personalizador de platos y el
+                  rastreo de pedidos.
                 </p>
               </div>
             </div>
 
-            <div className="mt-12">
+            <div className="mt-10">
               <RealScreenshotsGallery />
             </div>
           </div>
         </section>
 
-        {/* 5. CÓMO FUNCIONA — Módulos por pestañas */}
+        {/* 4. CLARO — Cómo Funciona (Módulos por pestañas) */}
         <section
           id="modulos"
-          className="border-t border-orange-200/60 bg-[#fff9f5] py-20 text-[#09090b] sm:py-24"
+          className="bg-[#fff9f5] py-20 text-[#09090b] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
@@ -277,18 +266,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* INDUSTRIAS + FLUJO DE ARRANQUE */}
+        {/* 5. OSCURO — Industrias + Flujo de arranque */}
         <section
           id="industrias"
-          className="relative bg-[#fff4ec] pb-28 pt-20 text-[#09090b] sm:pb-32 sm:pt-24"
+          className="bg-[#0b0b0f] border-t border-white/10 py-20 text-white sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
                   Hecho para tu rubro
                 </span>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#09090b] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
                   Un solo sistema que se adapta a tu negocio
                 </h2>
               </div>
@@ -296,10 +285,10 @@ export default function HomePage() {
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#09090b] shadow-[0_12px_32px_rgba(234,88,12,0.14)] transition hover:text-[#ea580c]"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-orange-50"
               >
                 Solicitar Demo
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
               </a>
             </div>
 
@@ -307,21 +296,21 @@ export default function HomePage() {
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.title}
-                  className="flex flex-col rounded-3xl border border-orange-200/70 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/10"
+                  className="flex flex-col rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:-translate-y-1 hover:border-[#f26419]/45"
                 >
                   <div className="bg-gradient-foxmart flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#ea580c]/25">
                     <ModuleIcon name={ind.icon} className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#09090b]">
+                  <h3 className="mt-5 text-lg font-extrabold text-white">
                     {ind.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#ea580c]">
+                  <p className="text-xs font-semibold text-[#fb923c]">
                     {ind.subtitle}
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#334155]">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
                     {ind.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 text-[11px] font-semibold text-[#1e293b]">
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4 text-[11px] font-medium text-slate-400">
                     {ind.recommendedModules.join(" · ")}
                   </div>
                 </div>
@@ -330,7 +319,7 @@ export default function HomePage() {
 
             {/* Flujo de arranque con Conexión Uniforme */}
             <div className="mt-16">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
                 Cómo arrancamos contigo
               </p>
               <div className="relative mt-6 grid gap-5 md:grid-cols-3">
@@ -341,15 +330,15 @@ export default function HomePage() {
                 {ONBOARDING_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="relative rounded-3xl border border-orange-200/70 bg-white/95 p-6 shadow-sm backdrop-blur"
+                    className="relative rounded-3xl border border-white/10 bg-[#11111a]/90 p-6"
                   >
                     <span className="bg-gradient-foxmart inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
                       {item.step}
                     </span>
-                    <h4 className="mt-3 text-base font-bold text-[#09090b]">
+                    <h4 className="mt-3 text-base font-bold text-white">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                       {item.description}
                     </p>
                   </div>
@@ -357,39 +346,12 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#0b0b0f]"
-            aria-hidden="true"
-          />
         </section>
 
-        {/* Capability Marquee */}
-        <div className="overflow-hidden border-y border-white/10 bg-[#0b0b0f] py-4">
-          <div className="animate-marquee gap-8 text-xs font-semibold uppercase tracking-widest text-slate-400">
-            {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, i) => (
-              <span
-                key={`${item}-${i}`}
-                className="inline-flex items-center gap-3 whitespace-nowrap"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* 6. COTIZADOR MODULAR */}
-        <section id="cotizar" className="bg-dots-obsidian py-20 sm:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <ModuleQuoteBuilder />
-          </div>
-        </section>
-
-        {/* 7. FAQ (2 columnas) */}
+        {/* 6. CLARO — FAQ (2 columnas) */}
         <section
           id="faq"
-          className="bg-[#fff9f5] py-16 text-[#09090b] sm:py-20"
+          className="bg-warm-grid py-16 text-[#09090b] sm:py-20"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
@@ -403,6 +365,28 @@ export default function HomePage() {
             <div className="mt-10">
               <FaqAccordion />
             </div>
+          </div>
+        </section>
+
+        {/* Capability Marquee */}
+        <div className="overflow-hidden border-t border-white/10 bg-[#0b0b0f] py-4">
+          <div className="animate-marquee gap-8 text-xs font-semibold uppercase tracking-widest text-slate-400">
+            {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="inline-flex items-center gap-3 whitespace-nowrap"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* 7. OSCURO — Cotizador Modular (Cierre fuerte) */}
+        <section id="cotizar" className="bg-dots-obsidian py-20 sm:py-24">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <ModuleQuoteBuilder />
           </div>
         </section>
       </main>
