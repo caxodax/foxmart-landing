@@ -45,12 +45,16 @@ const CAPABILITY_MARQUEE = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#0b0b0f] text-slate-100">
-      {/* Floating Frosted Pill Navbar (Posición Serial: Inicio y CTA en los extremos) */}
+      {/* Floating Frosted Pill Navbar */}
       <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
-        <div className="flex items-center justify-between rounded-full border border-white/10 bg-[#12121a]/80 px-3 py-2 shadow-2xl backdrop-blur-xl sm:px-4">
-          <a href="#" className="flex items-center gap-2.5 pl-1">
-            <span className="bg-gradient-foxbyte flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold text-white shadow-md shadow-[#7732f5]/30">
-              F
+        <div className="flex items-center justify-between rounded-full border border-white/10 bg-[#12121a]/85 px-3 py-2 shadow-2xl backdrop-blur-xl sm:px-4">
+          <a href="#" className="flex items-center gap-2.5 pl-0.5">
+            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-md shadow-[#ea580c]/20">
+              <img
+                src="/foxmart-logo.jpg"
+                alt="Logo de Foxmart"
+                className="h-full w-full object-contain"
+              />
             </span>
             <div className="leading-tight">
               <span className="block text-sm font-bold tracking-tight text-white">
@@ -93,30 +97,30 @@ export default function HomePage() {
             href={DEMO_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-orange-50"
           >
             Solicitar Demo
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
           </a>
         </div>
       </header>
 
       <main>
-        {/* 1. HERO — Promesa clara + Pico interactivo */}
+        {/* 1. HERO — Promesa clara + Simulador POS/KDS */}
         <section className="relative overflow-hidden bg-[#0b0b0f] pb-20 pt-14 sm:pb-24 sm:pt-20">
           <div
-            className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#7732f5]/30 via-[#a855f7]/20 to-[#ff8a5b]/25 blur-[130px]"
+            className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#ea580c]/30 via-[#f26419]/20 to-[#fbbf24]/20 blur-[130px]"
             aria-hidden="true"
           />
 
           <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a286ff]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#fb923c]">
               Sistema Comercial Modular · En producción
             </p>
 
             <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl sm:leading-[1.06]">
               Vende en tienda y online{" "}
-              <span className="text-gradient-foxbyte">sin Excel ni caos.</span>
+              <span className="text-gradient-foxmart">sin Excel ni caos.</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -133,9 +137,9 @@ export default function HomePage() {
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-slate-100 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-950 shadow-xl transition hover:bg-orange-50 sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
                 Solicitar Demo
               </a>
               <a
@@ -152,7 +156,7 @@ export default function HomePage() {
         </section>
 
         {/* 2. SOCIAL PROOF — Respaldo operativo en producción */}
-        <section className="relative border-y border-white/10 bg-[#0e0e15] py-12">
+        <section className="relative border-y border-white/10 bg-[#0e0e14] py-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
               Plataforma probada en operaciones reales de comercio y gastronomía
@@ -163,7 +167,7 @@ export default function HomePage() {
                   key={item.value}
                   className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center"
                 >
-                  <p className="text-gradient-foxbyte text-xl font-extrabold sm:text-2xl">
+                  <p className="text-gradient-foxmart text-xl font-extrabold sm:text-2xl">
                     {item.value}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-slate-400">
@@ -175,25 +179,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. EL PROBLEMA ACTUALMENTE — Empatía antes de la solución */}
+        {/* 3. EL PROBLEMA ACTUALMENTE */}
         <section
           id="problema"
           className="bg-dots-obsidian relative overflow-hidden pb-28 pt-20 sm:pb-32 sm:pt-24"
         >
           <div
-            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#7732f5]/15 blur-[120px]"
+            className="pointer-events-none absolute left-1/2 top-12 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#ea580c]/15 blur-[120px]"
             aria-hidden="true"
           />
 
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#a286ff]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#fb923c]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 El problema actualmente
               </span>
               <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
                 Si operas con Excel y chats sueltos,{" "}
-                <span className="text-gradient-foxbyte">
+                <span className="text-gradient-foxmart">
                   esto te está frenando hoy.
                 </span>
               </h2>
@@ -203,7 +207,7 @@ export default function HomePage() {
               {PAIN_POINTS.map((pain) => (
                 <div
                   key={pain.quote}
-                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#906fff]/45"
+                  className="rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:border-[#f26419]/45"
                 >
                   <h3 className="text-lg font-bold text-white">{pain.quote}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
@@ -214,22 +218,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Seamless melt into #f5f2ff */}
+          {/* Seamless melt into #fff9f5 */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#f5f2ff]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#fff9f5]"
             aria-hidden="true"
           />
         </section>
 
-        {/* 4. CAPTURAS REALES + BENEFICIOS (Divulgación Progresiva + Pareto) */}
+        {/* 4. CAPTURAS REALES */}
         <section
           id="capturas"
-          className="bg-lilac-grid py-20 text-[#282832] sm:py-24"
+          className="bg-warm-grid py-20 text-[#282832] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-12 md:items-end">
               <div className="md:col-span-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                   Producto real en vivo
                 </span>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-5xl">
@@ -251,14 +255,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. CÓMO FUNCIONA — Módulos por pestañas + Industrias + Flujo conectado */}
+        {/* 5. CÓMO FUNCIONA — Módulos por pestañas */}
         <section
           id="modulos"
-          className="border-t border-[#7732f5]/10 bg-[#f5f2ff] py-20 text-[#282832] sm:py-24"
+          className="border-t border-orange-200/60 bg-[#fff9f5] py-20 text-[#282832] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 Cómo funciona nuestro software
               </span>
               <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
@@ -273,14 +277,15 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* INDUSTRIAS + FLUJO DE ARRANQUE */}
         <section
           id="industrias"
-          className="relative bg-[#ece8ff]/60 pb-28 pt-20 text-[#282832] sm:pb-32 sm:pt-24"
+          className="relative bg-[#fff4ec] pb-28 pt-20 text-[#282832] sm:pb-32 sm:pt-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                   Hecho para tu rubro
                 </span>
                 <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
@@ -291,7 +296,7 @@ export default function HomePage() {
                 href={DEMO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#282832] shadow-[0_12px_32px_rgba(119,50,245,0.14)] transition hover:text-[#7732f5]"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#282832] shadow-[0_12px_32px_rgba(234,88,12,0.14)] transition hover:text-[#ea580c]"
               >
                 Solicitar Demo
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -302,15 +307,15 @@ export default function HomePage() {
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.title}
-                  className="flex flex-col rounded-3xl border border-[#7732f5]/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#7732f5]/10"
+                  className="flex flex-col rounded-3xl border border-orange-200/70 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/10"
                 >
-                  <div className="bg-gradient-foxbyte flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#7732f5]/20">
+                  <div className="bg-gradient-foxmart flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#ea580c]/25">
                     <ModuleIcon name={ind.icon} className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-lg font-extrabold text-[#282832]">
                     {ind.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#7732f5]">
+                  <p className="text-xs font-semibold text-[#ea580c]">
                     {ind.subtitle}
                   </p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-[#616379]">
@@ -325,21 +330,20 @@ export default function HomePage() {
 
             {/* Flujo de arranque con Conexión Uniforme */}
             <div className="mt-16">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 Cómo arrancamos contigo
               </p>
               <div className="relative mt-6 grid gap-5 md:grid-cols-3">
-                {/* Línea conectora visible en desktop */}
                 <div
-                  className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden h-0.5 bg-gradient-to-r from-[#7732f5]/40 via-[#a855f7]/40 to-[#ff8a5b]/40 md:block"
+                  className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden h-0.5 bg-gradient-to-r from-[#ea580c]/40 via-[#f26419]/40 to-[#fbbf24]/40 md:block"
                   aria-hidden="true"
                 />
                 {ONBOARDING_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="relative rounded-3xl border border-[#7732f5]/15 bg-white/90 p-6 shadow-sm backdrop-blur"
+                    className="relative rounded-3xl border border-orange-200/70 bg-white/95 p-6 shadow-sm backdrop-blur"
                   >
-                    <span className="bg-gradient-foxbyte inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
+                    <span className="bg-gradient-foxmart inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
                       {item.step}
                     </span>
                     <h4 className="mt-3 text-base font-bold text-[#282832]">
@@ -368,28 +372,28 @@ export default function HomePage() {
                 key={`${item}-${i}`}
                 className="inline-flex items-center gap-3 whitespace-nowrap"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#906fff]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
                 {item}
               </span>
             ))}
           </div>
         </div>
 
-        {/* 6. COTIZADOR MODULAR (Regla del Pico y el Final) */}
+        {/* 6. COTIZADOR MODULAR */}
         <section id="cotizar" className="bg-dots-obsidian py-20 sm:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <ModuleQuoteBuilder />
           </div>
         </section>
 
-        {/* 7. FAQ (2 columnas para aprovechar el ancho y reducir scroll) */}
+        {/* 7. FAQ (2 columnas) */}
         <section
           id="faq"
-          className="bg-[#f5f2ff] py-16 text-[#282832] sm:py-20"
+          className="bg-[#fff9f5] py-16 text-[#282832] sm:py-20"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7732f5]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">
                 Preguntas frecuentes
               </span>
               <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#282832] sm:text-4xl">
@@ -403,17 +407,21 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* COMPACT AURORA FOOTER (sin CTA duplicado) */}
+      {/* COMPACT AURORA FOOTER */}
       <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0b0f] py-12 text-sm text-slate-400">
         <div
-          className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-56 w-[52rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#7732f5]/30 via-[#c048ff]/20 to-[#ff8a5b]/30 blur-[110px]"
+          className="animate-aurora pointer-events-none absolute -bottom-24 left-1/2 h-56 w-[52rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#ea580c]/30 via-[#f26419]/20 to-[#fbbf24]/25 blur-[110px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 text-xs sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="bg-gradient-foxbyte flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-md shadow-[#7732f5]/25">
-              F
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-md shadow-[#ea580c]/20">
+              <img
+                src="/foxmart-logo.jpg"
+                alt="Logo de Foxmart"
+                className="h-full w-full object-contain"
+              />
             </span>
             <div>
               <p className="font-semibold text-white">
@@ -426,7 +434,7 @@ export default function HomePage() {
                   href={SITE_CONFIG.parentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#a286ff] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#fb923c] hover:underline"
                 >
                   {SITE_CONFIG.parentCompany}
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />

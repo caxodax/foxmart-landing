@@ -14,7 +14,7 @@ export function FaqAccordion() {
         return (
           <div
             key={faq.question}
-            className="overflow-hidden rounded-2xl border border-[#7732f5]/15 bg-white shadow-sm transition hover:border-[#7732f5]/35"
+            className="overflow-hidden rounded-2xl border border-orange-200/70 bg-white shadow-sm transition hover:border-orange-300"
           >
             <button
               type="button"
@@ -23,7 +23,7 @@ export function FaqAccordion() {
               className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
               <div>
-                <span className="inline-block rounded-full bg-[#f5f2ff] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#7732f5]">
+                <span className="inline-block rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#ea580c]">
                   {faq.category}
                 </span>
                 <h3 className="mt-1.5 text-sm font-bold text-[#282832] sm:text-base">
@@ -33,8 +33,8 @@ export function FaqAccordion() {
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition ${
                   isOpen
-                    ? "bg-gradient-foxbyte text-white rotate-180"
-                    : "bg-[#f5f2ff] text-[#444656]"
+                    ? "bg-gradient-foxmart text-white rotate-180"
+                    : "bg-orange-50 text-[#444656]"
                 }`}
               >
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />

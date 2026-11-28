@@ -36,12 +36,11 @@ export function InteractivePosDemo() {
   return (
     <div id="simulador" className="relative mx-auto mt-12 max-w-4xl">
       <div
-        className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-[#7732f5]/30 via-[#a855f7]/20 to-[#ff8a5b]/30 blur-3xl"
+        className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-[#ea580c]/25 via-[#f26419]/15 to-[#fbbf24]/25 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#11111a]/95 shadow-2xl backdrop-blur-xl">
-        {/* Top bar + Micro-guía (Paradoja del usuario activo) */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -59,9 +58,8 @@ export function InteractivePosDemo() {
         </div>
 
         <div className="grid gap-0 md:grid-cols-12">
-          {/* Región 1: Selección */}
           <div className="border-b border-white/10 p-5 md:col-span-7 md:border-b-0 md:border-r">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#a286ff]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#fb923c]">
               1. Toca un producto para sumarlo
             </p>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
@@ -72,7 +70,7 @@ export function InteractivePosDemo() {
                     key={item.id}
                     type="button"
                     onClick={() => addItem(item.id)}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.03] p-3.5 text-left transition hover:border-[#906fff] hover:bg-[#7732f5]/15"
+                    className="group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.03] p-3.5 text-left transition hover:border-[#f26419] hover:bg-[#f26419]/15"
                   >
                     <div>
                       <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
@@ -84,19 +82,19 @@ export function InteractivePosDemo() {
                     </div>
                     <div className="mt-3 flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-bold text-[#ff8f6b]">
+                        <p className="text-sm font-bold text-[#fb923c]">
                           ${item.priceUsd.toFixed(2)}
                         </p>
                         <p className="text-[10px] text-slate-400">
                           Bs. {(item.priceUsd * bcvRate).toFixed(0)}
                         </p>
                       </div>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-[#7732f5]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-[#f26419]">
                         <Plus className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
                     {qty > 0 && (
-                      <span className="bg-gradient-foxbyte absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold text-white shadow">
+                      <span className="bg-gradient-foxmart absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold text-white shadow">
                         {qty}
                       </span>
                     )}
@@ -106,7 +104,7 @@ export function InteractivePosDemo() {
             </div>
 
             <div className="mt-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#a286ff]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#fb923c]">
                 2. Elige método de pago
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -120,7 +118,7 @@ export function InteractivePosDemo() {
                     }}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                       payment === method
-                        ? "border-[#906fff] bg-[#7732f5]/25 text-white"
+                        ? "border-[#f26419] bg-[#f26419]/25 text-white"
                         : "border-white/15 bg-white/[0.02] text-slate-300 hover:border-white/30"
                     }`}
                   >
@@ -131,14 +129,13 @@ export function InteractivePosDemo() {
             </div>
           </div>
 
-          {/* Región 2: Resumen de caja */}
           <div className="flex flex-col justify-between bg-black/40 p-5 md:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Resumen ({itemCount} items)
                 </span>
-                <span className="text-xs text-[#a286ff]">{payment}</span>
+                <span className="text-xs text-[#fb923c]">{payment}</span>
               </div>
 
               <div className="mt-3 space-y-1.5 border-b border-white/10 pb-3 text-xs">
@@ -163,7 +160,7 @@ export function InteractivePosDemo() {
                   <p className="text-2xl font-extrabold text-white">
                     ${totalUsd.toFixed(2)}
                   </p>
-                  <p className="text-xs font-medium text-[#ff8f6b]">
+                  <p className="text-xs font-medium text-[#fb923c]">
                     Bs. {totalBs.toFixed(2)}
                   </p>
                 </div>
@@ -187,7 +184,7 @@ export function InteractivePosDemo() {
                 <button
                   type="button"
                   onClick={() => setOrderSent(true)}
-                  className="bg-gradient-foxbyte flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#7732f5]/30 transition hover:brightness-110"
+                  className="bg-gradient-foxmart flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#ea580c]/30 transition hover:brightness-110"
                 >
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   Cobrar y enviar a Cocina (KDS)

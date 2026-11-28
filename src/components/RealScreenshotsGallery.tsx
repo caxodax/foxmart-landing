@@ -64,9 +64,8 @@ export function RealScreenshotsGallery() {
         {SCREENSHOTS.map((shot) => (
           <article
             key={shot.src}
-            className="group overflow-hidden rounded-3xl border border-[#7732f5]/15 bg-white shadow-[0_18px_48px_rgba(40,40,50,0.07)] transition hover:-translate-y-1 hover:shadow-[0_24px_56px_rgba(119,50,245,0.14)]"
+            className="group overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-[0_18px_48px_rgba(40,40,50,0.07)] transition hover:-translate-y-1 hover:shadow-[0_24px_56px_rgba(234,88,12,0.14)]"
           >
-            {/* Browser Top Chrome */}
             <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-2.5">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -79,14 +78,13 @@ export function RealScreenshotsGallery() {
               <button
                 type="button"
                 onClick={() => setActive(shot)}
-                className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-[#7732f5] hover:text-white hover:ring-[#7732f5]"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-[#ea580c] hover:text-white hover:ring-[#ea580c]"
               >
                 <Maximize2 className="h-3 w-3" aria-hidden="true" />
                 Ampliar
               </button>
             </div>
 
-            {/* Real App Screenshot */}
             <button
               type="button"
               onClick={() => setActive(shot)}
@@ -101,7 +99,7 @@ export function RealScreenshotsGallery() {
             </button>
 
             <div className="p-5">
-              <span className="inline-block rounded-full bg-[#f5f2ff] px-2.5 py-0.5 text-[11px] font-bold text-[#7732f5]">
+              <span className="inline-block rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-[#ea580c]">
                 {shot.tag}
               </span>
               <h3 className="mt-2 text-base font-bold text-[#282832]">
@@ -115,7 +113,6 @@ export function RealScreenshotsGallery() {
         ))}
       </div>
 
-      {/* Lightbox Modal */}
       {active && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"

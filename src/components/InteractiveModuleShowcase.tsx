@@ -18,7 +18,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           </span>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ff8f6b]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#fb923c]">
             Checkout · Pago Móvil integrado
           </p>
           <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
@@ -47,7 +47,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           <span className="text-xs font-semibold text-white">
             Turno de Caja #18 · Abierto
           </span>
-          <span className="rounded-full bg-[#7732f5]/25 px-2.5 py-0.5 text-[11px] font-medium text-[#c4b5fd]">
+          <span className="rounded-full bg-[#f26419]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#fdba74]">
             Cajero: Andrea M.
           </span>
         </div>
@@ -58,7 +58,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Pago Móvil</span>
-            <p className="mt-1 text-base font-bold text-[#ff8f6b]">Bs. 18.420</p>
+            <p className="mt-1 text-base font-bold text-[#fb923c]">Bs. 18.420</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Punto / Tarjeta</span>
@@ -119,16 +119,16 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           <span className="text-xs font-semibold text-white">
             KDS Cocina · Tickets en vivo
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-[#ff8f6b]">
+          <span className="inline-flex items-center gap-1 text-[11px] text-[#fb923c]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             Promedio: 7 min
           </span>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#906fff]/40 bg-[#7732f5]/15 p-3 text-xs">
+          <div className="rounded-xl border border-[#f26419]/40 bg-[#f26419]/15 p-3 text-xs">
             <div className="flex justify-between font-bold text-white">
               <span>#1048 · Mesa 4</span>
-              <span className="text-[#c4b5fd]">04:12</span>
+              <span className="text-[#fdba74]">04:12</span>
             </div>
             <ul className="mt-2 space-y-1 text-slate-200">
               <li>2× Burger Doble (sin cebolla)</li>
@@ -164,13 +164,13 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         <div className="space-y-2 text-xs">
           <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <div className="flex items-center gap-2.5">
-              <MapPin className="h-4 w-4 text-[#ff8f6b]" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
               <div>
                 <p className="font-semibold text-white">Carlos R. · Pedido #1046</p>
                 <p className="text-[11px] text-slate-400">En ruta · ETA 8 min</p>
               </div>
             </div>
-            <span className="rounded-full bg-[#7732f5]/25 px-2.5 py-0.5 text-[11px] text-[#c4b5fd]">
+            <span className="rounded-full bg-[#f26419]/20 px-2.5 py-0.5 text-[11px] text-[#fdba74]">
               En camino
             </span>
           </div>
@@ -211,7 +211,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
           <span className="text-[10px] text-slate-400">Por pagar (CxP)</span>
           <p className="mt-1 text-lg font-bold text-white">$620.00</p>
-          <p className="mt-0.5 text-[11px] text-[#ff8f6b]">2 facturas próximas</p>
+          <p className="mt-0.5 text-[11px] text-[#fb923c]">2 facturas próximas</p>
         </div>
       </div>
       <div className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-slate-300">
@@ -239,8 +239,8 @@ export function InteractiveModuleShowcase() {
               onClick={() => setActiveId(mod.id)}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                 active
-                  ? "bg-gradient-foxbyte text-white shadow-lg shadow-[#7732f5]/25"
-                  : "bg-white text-[#444656] shadow-sm ring-1 ring-slate-200/80 hover:text-[#7732f5]"
+                  ? "bg-gradient-foxmart text-white shadow-lg shadow-[#ea580c]/25"
+                  : "bg-white text-[#444656] shadow-sm ring-1 ring-orange-200/70 hover:text-[#ea580c]"
               }`}
             >
               <ModuleIcon name={mod.icon} className="h-4 w-4" />
@@ -250,15 +250,15 @@ export function InteractiveModuleShowcase() {
         })}
       </div>
 
-      <div className="mt-6 grid items-center gap-8 rounded-3xl border border-[#7732f5]/15 bg-white p-6 shadow-[0_20px_56px_rgba(40,40,50,0.08)] sm:p-9 lg:grid-cols-12">
+      <div className="mt-6 grid items-center gap-8 rounded-3xl border border-orange-200/70 bg-white p-6 shadow-[0_20px_56px_rgba(40,40,50,0.08)] sm:p-9 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center rounded-full bg-[#f5f2ff] px-3 py-1 text-[11px] font-bold text-[#7732f5]">
+          <span className="inline-flex items-center rounded-full bg-orange-50 px-3 py-1 text-[11px] font-bold text-[#ea580c]">
             {current.badge}
           </span>
           <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#282832] sm:text-3xl">
             {current.name}
           </h3>
-          <p className="mt-1 text-sm font-semibold text-[#7732f5]">
+          <p className="mt-1 text-sm font-semibold text-[#ea580c]">
             {current.tagline}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-[#616379] sm:text-base">
@@ -272,7 +272,7 @@ export function InteractiveModuleShowcase() {
                 className="flex items-start gap-2.5 text-sm text-[#444656]"
               >
                 <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#7732f5]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#f26419]"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
