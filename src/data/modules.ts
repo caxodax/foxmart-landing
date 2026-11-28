@@ -28,6 +28,7 @@ export interface IndustryItem {
   subtitle: string;
   description: string;
   recommendedModules: string[];
+  ctaLabel: string;
   icon: IconName;
 }
 
@@ -87,14 +88,16 @@ export const INDUSTRIES: IndustryItem[] = [
     description:
       "Cobra rápido en mostrador y vende 24/7 desde tu propia tienda online (accesible como app desde el celular), sin pagar comisiones por pedido.",
     recommendedModules: ["Punto de Venta", "Tienda Online y App", "Inventario"],
+    ctaLabel: "Cotizar para mi tienda",
     icon: "shopping-bag",
   },
   {
-    title: "Restaurantes y Dark Kitchens",
-    subtitle: "Cocina, combos y delivery",
+    title: "Restaurantes, Cafés y Delivery",
+    subtitle: "Cocina, combos y entregas",
     description:
       "Envía comandas directo a pantalla de cocina en vivo, arma combos con modificadores por plato y divide cuentas por mesero.",
     recommendedModules: ["Cocina en vivo", "Punto de Venta", "Delivery"],
+    ctaLabel: "Cotizar para mi restaurante",
     icon: "utensils",
   },
   {
@@ -103,6 +106,7 @@ export const INDUSTRIES: IndustryItem[] = [
     description:
       "Administra múltiples sucursales, transfiere mercancía entre tiendas, controla cuentas por cobrar/pagar y mide comisiones de vendedores.",
     recommendedModules: ["Multi-sucursal", "Créditos y Proveedores", "Vendedores"],
+    ctaLabel: "Cotizar para mi empresa",
     icon: "building",
   },
 ];
@@ -234,21 +238,24 @@ export const LOCAL_ADVANTAGES = [
 export const ONBOARDING_STEPS = [
   {
     step: "01",
+    timeframe: "Día 1",
     title: "Diagnóstico rápido",
     description:
       "Revisamos cómo vendes hoy y seleccionamos únicamente los módulos que tu operación necesita.",
   },
   {
     step: "02",
+    timeframe: "24–48 horas",
     title: "Configuración y carga",
     description:
       "Adaptamos tu catálogo, sucursales, tasas, métodos de pago y dominio propio.",
   },
   {
     step: "03",
-    title: "Arranque en producción",
+    timeframe: "En producción",
+    title: "Arranque con tu equipo",
     description:
-      "Capacitamos a tu equipo y sales a vender en físico y online en días, no en meses.",
+      "Capacitamos a tu personal y sales a vender en físico y online en días, no en meses.",
   },
 ];
 

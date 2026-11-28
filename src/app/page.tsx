@@ -302,27 +302,16 @@ export default function HomePage() {
         {/* 5. OSCURO — Industrias + Flujo de arranque */}
         <section
           id="industrias"
-          className="bg-[#0b0b0f] border-t border-white/10 py-20 text-white sm:py-24"
+          className="border-t border-white/10 bg-[#0b0b0f] py-20 text-white sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
-                  Hecho para tu rubro
-                </span>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
-                  Un solo sistema que se adapta a tu negocio
-                </h2>
-              </div>
-              <a
-                href={DEMO_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-orange-50"
-              >
-                Solicitar Demo
-                <ArrowRight className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-              </a>
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+                Hecho para tu rubro
+              </span>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+                Un solo sistema que se adapta a tu negocio
+              </h2>
             </div>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -343,31 +332,49 @@ export default function HomePage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
                     {ind.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4 text-[11px] font-medium text-slate-400">
-                    {ind.recommendedModules.join(" · ")}
+                  <div className="mt-5 border-t border-white/10 pt-4">
+                    <p className="text-[11px] font-medium text-slate-400">
+                      {ind.recommendedModules.join(" · ")}
+                    </p>
+                    <a
+                      href={buildWhatsappUrl(
+                        `Hola, quiero cotizar Foxmart para mi negocio (${ind.title}).`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#fb923c] transition hover:text-white"
+                    >
+                      {ind.ctaLabel}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Flujo de arranque con Conexión Uniforme */}
+            {/* Flujo de arranque con tiempos y conexión visible */}
             <div className="mt-16">
               <p className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
                 Cómo arrancamos contigo
               </p>
               <div className="relative mt-6 grid gap-5 md:grid-cols-3">
                 <div
-                  className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden h-0.5 bg-gradient-to-r from-[#ea580c]/40 via-[#f26419]/40 to-[#fbbf24]/40 md:block"
+                  className="pointer-events-none absolute left-8 right-8 top-10 hidden h-0.5 bg-gradient-to-r from-[#ea580c]/60 via-[#f26419]/60 to-[#fbbf24]/60 md:block"
                   aria-hidden="true"
                 />
                 {ONBOARDING_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="relative rounded-3xl border border-white/10 bg-[#11111a]/90 p-6"
+                    className="relative rounded-3xl border border-white/10 bg-[#11111a] p-6"
                   >
-                    <span className="bg-gradient-foxmart inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
-                      {item.step}
-                    </span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="bg-gradient-foxmart inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white shadow">
+                        {item.step}
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+                        {item.timeframe}
+                      </span>
+                    </div>
                     <h4 className="mt-3 text-base font-bold text-white">
                       {item.title}
                     </h4>
