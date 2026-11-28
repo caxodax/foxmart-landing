@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Plus, RefreshCw, Sparkles, Utensils } from "lucide-react";
+import { Check, Minus, Plus, RefreshCw, Sparkles, Trash2, Utensils } from "lucide-react";
 
 const DEMO_PRODUCTS = [
   { id: "combo", name: "Combo Doble Smash", priceUsd: 12.5, tag: "Cocina KDS" },
@@ -24,6 +24,24 @@ export function InteractivePosDemo() {
   const addItem = (id: string) => {
     setOrderSent(false);
     setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+
+  const removeItem = (id: string) => {
+    setOrderSent(false);
+    setCart((prev) => {
+      const nextQty = (prev[id] ?? 0) - 1;
+      if (nextQty <= 0) {
+        const rest = { ...prev };
+        delete rest[id];
+        return rest;
+      }
+      return { ...prev, [id]: nextQty };
+    });
+  };
+
+  const clearCart = () => {
+    setOrderSent(false);
+    setCart({});
   };
 
   const totalUsd = DEMO_PRODUCTS.reduce(
@@ -131,27 +149,56 @@ export function InteractivePosDemo() {
 
           <div className="flex flex-col justify-between bg-black/40 p-5 md:col-span-5">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Resumen ({itemCount} items)
+                  Resumen ({itemCount} {itemCount === 1 ? "item" : "items"})
                 </span>
-                <span className="text-xs text-[#fb923c]">{payment}</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xs text-[#fb923c]">{payment}</span>
+                  {itemCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={clearCart}
+                      title="Vaciar orden"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300 transition hover:border-rose-400/40 hover:text-rose-300"
+                    >
+                      <Trash2 className="h-3 w-3" aria-hidden="true" />
+                      Vaciar
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <div className="mt-3 space-y-1.5 border-b border-white/10 pb-3 text-xs">
-                {DEMO_PRODUCTS.filter((p) => (cart[p.id] ?? 0) > 0).map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between text-slate-300"
-                  >
-                    <span>
-                      {cart[p.id]}× {p.name}
-                    </span>
-                    <span className="font-medium text-white">
-                      ${(p.priceUsd * (cart[p.id] ?? 0)).toFixed(2)}
-                    </span>
-                  </div>
-                ))}
+              <div className="mt-3 space-y-2 border-b border-white/10 pb-3 text-xs">
+                {itemCount === 0 ? (
+                  <p className="py-2 text-center text-slate-500">
+                    Orden vacía. Toca un producto para comenzar.
+                  </p>
+                ) : (
+                  DEMO_PRODUCTS.filter((p) => (cart[p.id] ?? 0) > 0).map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-2 text-slate-300"
+                    >
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => removeItem(p.id)}
+                          aria-label={`Quitar uno de ${p.name}`}
+                          className="flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:border-rose-400/50 hover:text-rose-300"
+                        >
+                          <Minus className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                        <span>
+                          {cart[p.id]}× {p.name}
+                        </span>
+                      </div>
+                      <span className="font-medium text-white">
+                        ${(p.priceUsd * (cart[p.id] ?? 0)).toFixed(2)}
+                      </span>
+                    </div>
+                  ))
+                )}
               </div>
 
               <div className="mt-3 flex items-baseline justify-between">
@@ -183,11 +230,14 @@ export function InteractivePosDemo() {
               ) : (
                 <button
                   type="button"
+                  disabled={itemCount === 0}
                   onClick={() => setOrderSent(true)}
-                  className="bg-gradient-foxmart flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#ea580c]/30 transition hover:brightness-110"
+                  className="bg-gradient-foxmart flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#ea580c]/30 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Cobrar y enviar a Cocina (KDS)
+                  {itemCount === 0
+                    ? "Agrega un producto para cobrar"
+                    : "Cobrar y enviar a Cocina (KDS)"}
                 </button>
               )}
             </div>
