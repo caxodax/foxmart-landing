@@ -318,9 +318,9 @@ export default function HomePage() {
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.title}
-                  className="flex flex-col rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 transition hover:-translate-y-1 hover:border-[#f26419]/45"
+                  className="flex flex-col items-center rounded-3xl border border-white/10 bg-[#11111a]/90 p-7 text-center transition hover:-translate-y-1 hover:border-[#f26419]/45"
                 >
-                  <div className="bg-gradient-foxmart flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-md shadow-[#ea580c]/25">
+                  <div className="bg-gradient-foxmart flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md shadow-[#ea580c]/25">
                     <ModuleIcon name={ind.icon} className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-lg font-extrabold text-white">
@@ -332,7 +332,7 @@ export default function HomePage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
                     {ind.description}
                   </p>
-                  <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="mt-5 w-full border-t border-white/10 pt-4">
                     <p className="text-[11px] font-medium text-slate-400">
                       {ind.recommendedModules.join(" · ")}
                     </p>
@@ -342,7 +342,7 @@ export default function HomePage() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#fb923c] transition hover:text-white"
+                      className="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#fb923c] transition hover:text-white"
                     >
                       {ind.ctaLabel}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
