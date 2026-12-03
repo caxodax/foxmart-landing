@@ -4,3 +4,4 @@ out
 .env*.local
 .DS_Store
 .vercel
+public/tarjetas-presentacion.html

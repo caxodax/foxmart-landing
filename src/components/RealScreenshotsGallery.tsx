@@ -14,7 +14,7 @@ interface ScreenshotItem {
 
 const SCREENSHOTS: ScreenshotItem[] = [
   {
-    src: "/screenshots/storefront-food.png",
+    src: "/screenshots/storefront-food.webp",
     shortLabel: "Menú Digital",
     title: "Menú Digital + Precios USD y BCV",
     tag: "Tienda y App",
@@ -23,16 +23,16 @@ const SCREENSHOTS: ScreenshotItem[] = [
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
-    src: "/screenshots/customizer-modal.png",
+    src: "/screenshots/customizer-modal.webp",
     shortLabel: "Personalizador",
     title: "Personalizador de Platos y Combos",
-    tag: "Food Service",
+    tag: "Restaurantes",
     caption:
       "Variantes obligatorias por tamaño o cobertura, salsas y extras pagados, notas para cocina y total automático en USD y Bs.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
-    src: "/screenshots/storefront-retail.png",
+    src: "/screenshots/storefront-retail.webp",
     shortLabel: "Modo Retail",
     title: "Adaptable a tu Marca y Catálogo",
     tag: "Retail & Hogar",
@@ -41,7 +41,7 @@ const SCREENSHOTS: ScreenshotItem[] = [
     urlBar: "foxmart.app/t/homedeluxe2026",
   },
   {
-    src: "/screenshots/order-tracker.png",
+    src: "/screenshots/order-tracker.webp",
     shortLabel: "Rastreo en Vivo",
     title: "Rastreo de Pedidos en Vivo",
     tag: "Experiencia Cliente",
@@ -62,11 +62,22 @@ export function RealScreenshotsGallery() {
 
   useEffect(() => {
     if (!lightboxOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxOpen(false);
+      else if (e.key === "ArrowLeft")
+        setIndex((i) => (i - 1 + SCREENSHOTS.length) % SCREENSHOTS.length);
+      else if (e.key === "ArrowRight")
+        setIndex((i) => (i + 1) % SCREENSHOTS.length);
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxOpen]);
 
   return (
@@ -148,6 +159,8 @@ export function RealScreenshotsGallery() {
               <img
                 src={current.src}
                 alt={current.title}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-contain transition duration-300 hover:scale-[1.01]"
               />
             </button>
@@ -216,6 +229,7 @@ export function RealScreenshotsGallery() {
               <img
                 src={current.src}
                 alt={current.title}
+                decoding="async"
                 className="mx-auto w-full rounded-lg object-contain"
               />
             </div>

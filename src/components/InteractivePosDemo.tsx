@@ -4,15 +4,25 @@ import { useState } from "react";
 import { Check, Minus, Plus, RefreshCw, Sparkles, Trash2, Utensils } from "lucide-react";
 
 const DEMO_PRODUCTS = [
-  { id: "combo", name: "Combo Doble Smash", priceUsd: 12.5, tag: "Cocina KDS" },
+  { id: "combo", name: "Combo Doble Smash", priceUsd: 12.5, tag: "Cocina" },
   { id: "latte", name: "Iced Caramel Latte", priceUsd: 4.5, tag: "Barra" },
-  { id: "tequeno", name: "Ración Tequeños x6", priceUsd: 6.0, tag: "Cocina KDS" },
+  { id: "tequeno", name: "Ración Tequeños x6", priceUsd: 6.0, tag: "Cocina" },
 ];
 
 const PAYMENT_METHODS = ["Pago Móvil", "Efectivo USD", "Mixto Bs/USD"] as const;
 
+function formatBs(amount: number): string {
+  const safe = Number.isFinite(amount) && amount >= 0 ? amount : 0;
+  const [intPart, decPart] = safe.toFixed(2).split(".");
+  const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${groupedInt},${decPart}`;
+}
+
 export function InteractivePosDemo() {
-  const [bcvRate] = useState(52.4);
+  const [rateInput, setRateInput] = useState("924.35");
+  const parsedRate = Number.parseFloat(rateInput.replace(",", "."));
+  const bcvRate = Number.isFinite(parsedRate) && parsedRate >= 0 ? parsedRate : 0;
+
   const [cart, setCart] = useState<Record<string, number>>({
     combo: 1,
     latte: 1,
@@ -52,14 +62,14 @@ export function InteractivePosDemo() {
   const itemCount = Object.values(cart).reduce((a, b) => a + b, 0);
 
   return (
-    <div id="simulador" className="relative mx-auto mt-12 max-w-4xl">
+    <div id="simulador" className="scroll-mt-24 relative mx-auto mt-12 max-w-4xl">
       <div
         className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-[#ea580c]/25 via-[#f26419]/15 to-[#fbbf24]/25 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#11111a]/95 shadow-2xl backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-5 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -69,10 +79,23 @@ export function InteractivePosDemo() {
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-            <RefreshCw className="h-3 w-3" aria-hidden="true" />
-            Tasa BCV: Bs. {bcvRate.toFixed(2)}
-          </span>
+          <label className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+            <RefreshCw className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>Tasa BCV: Bs.</span>
+            <input
+              type="number"
+              inputMode="decimal"
+              step="0.01"
+              min="0"
+              value={rateInput}
+              onChange={(e) => {
+                setOrderSent(false);
+                setRateInput(e.target.value);
+              }}
+              aria-label="Editar tasa BCV en bolívares"
+              className="w-20 rounded-md border border-emerald-400/30 bg-black/40 px-1.5 py-0.5 text-right text-xs font-bold tabular-nums text-white transition focus:border-emerald-300 focus:outline-none"
+            />
+          </label>
         </div>
 
         <div className="grid gap-0 md:grid-cols-12">
@@ -88,7 +111,7 @@ export function InteractivePosDemo() {
                     key={item.id}
                     type="button"
                     onClick={() => addItem(item.id)}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.03] p-3.5 text-left transition hover:border-[#f26419] hover:bg-[#f26419]/15"
+                    className="group relative flex flex-col justify-between rounded-2xl bg-white/[0.04] p-3.5 text-left ring-1 ring-white/10 transition hover:bg-[#f26419]/15 hover:ring-[#f26419]"
                   >
                     <div>
                       <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
@@ -100,11 +123,11 @@ export function InteractivePosDemo() {
                     </div>
                     <div className="mt-3 flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-bold text-[#fb923c]">
+                        <p className="text-sm font-bold tabular-nums text-[#fb923c]">
                           ${item.priceUsd.toFixed(2)}
                         </p>
-                        <p className="text-[10px] text-slate-400">
-                          Bs. {(item.priceUsd * bcvRate).toFixed(0)}
+                        <p className="text-[10px] tabular-nums text-slate-400">
+                          Bs. {formatBs(item.priceUsd * bcvRate)}
                         </p>
                       </div>
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-[#f26419]">
@@ -112,7 +135,7 @@ export function InteractivePosDemo() {
                       </span>
                     </div>
                     {qty > 0 && (
-                      <span className="bg-gradient-foxmart absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold text-white shadow">
+                      <span className="bg-gradient-foxmart absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums text-white shadow">
                         {qty}
                       </span>
                     )}
@@ -134,10 +157,10 @@ export function InteractivePosDemo() {
                       setPayment(method);
                       setOrderSent(false);
                     }}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                       payment === method
-                        ? "border-[#f26419] bg-[#f26419]/25 text-white"
-                        : "border-white/15 bg-white/[0.02] text-slate-300 hover:border-white/30"
+                        ? "bg-[#f26419]/25 text-white ring-1 ring-[#f26419]"
+                        : "bg-white/[0.03] text-slate-300 ring-1 ring-white/10 hover:ring-white/30"
                     }`}
                   >
                     {method}
@@ -147,7 +170,7 @@ export function InteractivePosDemo() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between bg-black/40 p-5 md:col-span-5">
+          <div className="flex flex-col justify-between bg-black/35 p-5 md:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -160,7 +183,7 @@ export function InteractivePosDemo() {
                       type="button"
                       onClick={clearCart}
                       title="Vaciar orden"
-                      className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300 transition hover:border-rose-400/40 hover:text-rose-300"
+                      className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300 ring-1 ring-white/10 transition hover:text-rose-300 hover:ring-rose-400/40"
                     >
                       <Trash2 className="h-3 w-3" aria-hidden="true" />
                       Vaciar
@@ -185,7 +208,7 @@ export function InteractivePosDemo() {
                           type="button"
                           onClick={() => removeItem(p.id)}
                           aria-label={`Quitar uno de ${p.name}`}
-                          className="flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:border-rose-400/50 hover:text-rose-300"
+                          className="flex h-5 w-5 items-center justify-center rounded-full bg-white/5 text-slate-300 ring-1 ring-white/15 transition hover:text-rose-300 hover:ring-rose-400/50"
                         >
                           <Minus className="h-3 w-3" aria-hidden="true" />
                         </button>
@@ -193,7 +216,7 @@ export function InteractivePosDemo() {
                           {cart[p.id]}× {p.name}
                         </span>
                       </div>
-                      <span className="font-medium text-white">
+                      <span className="font-medium tabular-nums text-white">
                         ${(p.priceUsd * (cart[p.id] ?? 0)).toFixed(2)}
                       </span>
                     </div>
@@ -204,11 +227,11 @@ export function InteractivePosDemo() {
               <div className="mt-3 flex items-baseline justify-between">
                 <span className="text-xs text-slate-400">Total a cobrar</span>
                 <div className="text-right">
-                  <p className="text-2xl font-extrabold text-white">
+                  <p className="text-2xl font-extrabold tabular-nums text-white">
                     ${totalUsd.toFixed(2)}
                   </p>
-                  <p className="text-xs font-medium text-[#fb923c]">
-                    Bs. {totalBs.toFixed(2)}
+                  <p className="text-xs font-medium tabular-nums text-[#fb923c]">
+                    Bs. {formatBs(totalBs)}
                   </p>
                 </div>
               </div>
@@ -216,10 +239,10 @@ export function InteractivePosDemo() {
 
             <div className="mt-5">
               {orderSent ? (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+                <div className="rounded-2xl bg-emerald-500/10 p-3 text-xs text-emerald-200 ring-1 ring-emerald-500/30">
                   <div className="flex items-center gap-2 font-semibold text-emerald-300">
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    Orden #1048 cobrada y enviada a Cocina (KDS)
+                    Orden #1048 cobrada y enviada a Cocina
                   </div>
                   <p className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-200/80">
                     <Utensils className="h-3 w-3" aria-hidden="true" />
@@ -237,7 +260,7 @@ export function InteractivePosDemo() {
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   {itemCount === 0
                     ? "Agrega un producto para cobrar"
-                    : "Cobrar y enviar a Cocina (KDS)"}
+                    : "Cobrar y enviar a Cocina"}
                 </button>
               )}
             </div>

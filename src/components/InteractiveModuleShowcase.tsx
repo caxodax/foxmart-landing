@@ -11,7 +11,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <span className="text-xs font-semibold text-white">
-            Tienda PWA · tu-negocio.com
+            Tienda y App · tu-negocio.com
           </span>
           <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
             0% comisión
@@ -28,7 +28,9 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
             </div>
             <div className="rounded-lg bg-black/40 p-2.5">
               <span className="text-[10px] text-slate-400">Monto en Bs.</span>
-              <p className="font-semibold text-amber-300">Bs. 1.257,60</p>
+              <p className="font-semibold tabular-nums text-amber-300">
+                Bs. 18.487,00
+              </p>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
@@ -54,15 +56,21 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         <div className="grid grid-cols-3 gap-2.5 text-xs">
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Efectivo USD</span>
-            <p className="mt-1 text-base font-bold text-white">$480.00</p>
+            <p className="mt-1 text-base font-bold tabular-nums text-white">
+              $480.00
+            </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Pago Móvil</span>
-            <p className="mt-1 text-base font-bold text-[#fb923c]">Bs. 18.420</p>
+            <p className="mt-1 text-base font-bold tabular-nums text-[#fb923c]">
+              Bs. 166.383
+            </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <span className="text-[10px] text-slate-400">Punto / Tarjeta</span>
-            <p className="mt-1 text-base font-bold text-emerald-300">Bs. 9.150</p>
+            <p className="mt-1 text-base font-bold tabular-nums text-emerald-300">
+              Bs. 83.191
+            </p>
           </div>
         </div>
         <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-slate-300">
@@ -95,7 +103,9 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           >
             <div>
               <p className="font-semibold text-white">{row.sede}</p>
-              <p className="text-[11px] text-slate-400">{row.stock}</p>
+              <p className="text-[11px] tabular-nums text-slate-400">
+                {row.stock}
+              </p>
             </div>
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
@@ -117,9 +127,9 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <span className="text-xs font-semibold text-white">
-            KDS Cocina · Tickets en vivo
+            Cocina en vivo · Tickets activos
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-[#fb923c]">
+          <span className="inline-flex items-center gap-1 text-[11px] tabular-nums text-[#fb923c]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             Promedio: 7 min
           </span>
@@ -128,7 +138,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
           <div className="rounded-xl border border-[#f26419]/40 bg-[#f26419]/15 p-3 text-xs">
             <div className="flex justify-between font-bold text-white">
               <span>#1048 · Mesa 4</span>
-              <span className="text-[#fdba74]">04:12</span>
+              <span className="tabular-nums text-[#fdba74]">04:12</span>
             </div>
             <ul className="mt-2 space-y-1 text-slate-200">
               <li>2× Burger Doble (sin cebolla)</li>
@@ -195,7 +205,7 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <span className="text-xs font-semibold text-white">
-          CxC / CxP & Equipo · Multimoneda
+          Créditos y Proveedores · Multimoneda
         </span>
         <span className="inline-flex items-center gap-1 text-[11px] text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -204,13 +214,17 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
       </div>
       <div className="grid grid-cols-2 gap-2.5 text-xs">
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-          <span className="text-[10px] text-slate-400">Por cobrar (CxC)</span>
-          <p className="mt-1 text-lg font-bold text-white">$1,840.00</p>
+          <span className="text-[10px] text-slate-400">Por cobrar a clientes</span>
+          <p className="mt-1 text-lg font-bold tabular-nums text-white">
+            $1,840.00
+          </p>
           <p className="mt-0.5 text-[11px] text-emerald-400">12 clientes con abonos</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-          <span className="text-[10px] text-slate-400">Por pagar (CxP)</span>
-          <p className="mt-1 text-lg font-bold text-white">$620.00</p>
+          <span className="text-[10px] text-slate-400">Por pagar a proveedores</span>
+          <p className="mt-1 text-lg font-bold tabular-nums text-white">
+            $620.00
+          </p>
           <p className="mt-0.5 text-[11px] text-[#fb923c]">2 facturas próximas</p>
         </div>
       </div>

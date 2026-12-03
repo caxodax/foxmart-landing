@@ -7,6 +7,7 @@ import {
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcase";
 import { InteractivePosDemo } from "@/components/InteractivePosDemo";
+import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
@@ -105,15 +106,18 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <a
-            href={DEMO_WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-orange-50"
-          >
-            Solicitar Demo
-            <ArrowRight className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={DEMO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-orange-50"
+            >
+              Solicitar Demo
+              <ArrowRight className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+            </a>
+            <MobileNavMenu />
+          </div>
         </div>
       </header>
 
@@ -162,6 +166,9 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+            <p className="mt-3 text-xs text-slate-400">
+              Demo en vivo de 15 min · Sin compromiso
+            </p>
 
             <InteractivePosDemo />
 
@@ -192,7 +199,7 @@ export default function HomePage() {
         {/* 2. CLARO — El Problema Actualmente (Editorial 2 columnas + puente a solución) */}
         <section
           id="problema"
-          className="bg-warm-grid py-16 text-[#09090b] sm:py-20"
+          className="bg-warm-grid scroll-mt-24 py-16 text-[#09090b] sm:py-20"
         >
           <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:sticky lg:top-24 lg:col-span-4">
@@ -250,7 +257,7 @@ export default function HomePage() {
         {/* 3. OSCURO — Capturas Reales en Carrusel */}
         <section
           id="capturas"
-          className="bg-dots-obsidian border-y border-white/10 py-20 text-white sm:py-24"
+          className="bg-dots-obsidian scroll-mt-24 border-y border-white/10 py-20 text-white sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-6 md:grid-cols-12 md:items-end">
@@ -265,7 +272,7 @@ export default function HomePage() {
               <div className="md:col-span-6">
                 <p className="text-base leading-relaxed text-slate-300">
                   Recorre las pantallas reales o toca <strong className="text-white">Ampliar</strong> para
-                  inspeccionar la vitrina PWA, el personalizador de platos y el
+                  inspeccionar la vitrina online, el personalizador de platos y el
                   rastreo de pedidos.
                 </p>
               </div>
@@ -280,7 +287,7 @@ export default function HomePage() {
         {/* 4. CLARO — Cómo Funciona (Módulos por pestañas) */}
         <section
           id="modulos"
-          className="bg-[#fff9f5] py-20 text-[#09090b] sm:py-24"
+          className="scroll-mt-24 bg-[#fff9f5] py-20 text-[#09090b] sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
@@ -302,7 +309,7 @@ export default function HomePage() {
         {/* 5. OSCURO — Industrias + Flujo de arranque */}
         <section
           id="industrias"
-          className="border-t border-white/10 bg-[#0b0b0f] py-20 text-white sm:py-24"
+          className="scroll-mt-24 border-t border-white/10 bg-[#0b0b0f] py-20 text-white sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
@@ -391,7 +398,7 @@ export default function HomePage() {
         {/* 6. CLARO — FAQ (2 columnas) */}
         <section
           id="faq"
-          className="bg-warm-grid py-16 text-[#09090b] sm:py-20"
+          className="bg-warm-grid scroll-mt-24 py-16 text-[#09090b] sm:py-20"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
@@ -424,7 +431,7 @@ export default function HomePage() {
         </div>
 
         {/* 7. OSCURO — Cotizador Modular (Cierre fuerte) */}
-        <section id="cotizar" className="bg-dots-obsidian py-20 sm:py-24">
+        <section id="cotizar" className="bg-dots-obsidian scroll-mt-24 py-20 sm:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <ModuleQuoteBuilder />
           </div>

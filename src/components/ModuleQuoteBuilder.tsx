@@ -23,7 +23,7 @@ export function ModuleQuoteBuilder() {
   const quoteMessage = [
     "Hola, quiero cotizar Foxmart y agendar una demo.",
     `• Sucursales: ${branches}`,
-    "• Núcleo base: Tienda Online PWA + POS + Inventario + Multimoneda BCV",
+    "• Núcleo base: Tienda Online y App + Caja + Inventario + Tasa BCV",
     selectedNames.length > 0
       ? `• Módulos adicionales: ${selectedNames.join(", ")}`
       : "• Configuración: Solo núcleo base",
@@ -62,7 +62,7 @@ export function ModuleQuoteBuilder() {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             1. ¿Cuántas sedes tienes?
           </span>
-          <div className="mt-1.5 inline-flex rounded-full border border-white/15 bg-black/50 p-1">
+          <div className="mt-1.5 inline-flex rounded-full bg-black/50 p-1 ring-1 ring-white/15">
             {(["1", "2-5", "6+"] as const).map((option) => (
               <button
                 key={option}
@@ -81,11 +81,11 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      <div className="relative mt-6 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-3.5">
+      <div className="relative mt-6 border-b border-white/10 pb-5">
         <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
           Incluido siempre en el núcleo base
         </p>
-        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-200">
+        <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-200">
           {CORE_MODULES.map((mod) => (
             <span key={mod.id} className="inline-flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -108,10 +108,10 @@ export function ModuleQuoteBuilder() {
                 type="button"
                 onClick={() => toggleAddon(addon.id)}
                 aria-pressed={active}
-                className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                className={`flex flex-col justify-between rounded-2xl p-4 text-left transition ${
                   active
-                    ? "border-[#f26419] bg-[#f26419]/15 shadow-lg shadow-[#f26419]/15"
-                    : "border-white/15 bg-white/[0.03] hover:border-white/30"
+                    ? "bg-[#f26419]/15 ring-1 ring-[#f26419] shadow-lg shadow-[#f26419]/15"
+                    : "bg-white/[0.03] ring-1 ring-white/10 hover:ring-white/30"
                 }`}
               >
                 <div className="flex w-full items-start justify-between gap-2">
@@ -146,15 +146,20 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      <div className="relative mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-xs text-slate-400">
-          <span>Tu selección: </span>
-          <span className="font-semibold text-white">
-            {branches === "1" ? "1 sede" : `${branches} sedes`} · Núcleo Base
-            {selectedNames.length > 0
-              ? ` + ${selectedNames.join(" + ")}`
-              : ""}
-          </span>
+      <div className="relative mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1 text-xs text-slate-400">
+          <div>
+            <span>Tu selección: </span>
+            <span className="font-semibold text-white">
+              {branches === "1" ? "1 sede" : `${branches} sedes`} · Núcleo Base
+              {selectedNames.length > 0
+                ? ` + ${selectedNames.join(" + ")}`
+                : ""}
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-400">
+            Demo en vivo de 15 min con ejemplos de tu rubro · Sin compromiso
+          </p>
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <a

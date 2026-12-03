@@ -129,9 +129,9 @@ export const CORE_MODULES: ModuleItem[] = [
   },
   {
     id: "pos",
-    tabLabel: "POS y Caja",
+    tabLabel: "Caja y Turnos",
     badge: "Núcleo incluido",
-    name: "Punto de Venta (POS) y Turnos",
+    name: "Punto de Venta (Caja) y Turnos",
     tagline: "Cobro ágil en mostrador sin filas",
     description:
       "Interfaz diseñada para cobrar en segundos con apertura y cierre de turnos, pagos mixtos en multimoneda y descuento automático de stock.",
@@ -162,15 +162,15 @@ export const CORE_MODULES: ModuleItem[] = [
 export const ADDON_MODULES: ModuleItem[] = [
   {
     id: "food-service",
-    tabLabel: "Cocina KDS",
+    tabLabel: "Cocina en vivo",
     badge: "Módulo activable",
-    name: "Food Service & Pantalla de Cocina (KDS)",
+    name: "Cocina en vivo y Comandas",
     tagline: "Para restaurantes, cafés y comida rápida",
     description:
-      "Pantalla KDS en cocina con tickets en vivo, recuperación de órdenes, personalización de platos/combos por receta y división de cuentas.",
+      "Pantalla de cocina con tickets en vivo, recuperación de órdenes, personalización de platos y combos por receta y división de cuentas.",
     highlights: [
-      "KDS en tiempo real para cocina y barra",
-      "Modificadores, combos y recetas por variante",
+      "Pantalla de comandas en tiempo real para cocina y barra",
+      "Modificadores, combos y recetas por plato",
       "División de cuentas por mesero y validación de orden",
     ],
     icon: "utensils",
@@ -192,16 +192,16 @@ export const ADDON_MODULES: ModuleItem[] = [
   },
   {
     id: "credit-payables",
-    tabLabel: "CxC / CxP",
+    tabLabel: "Créditos y Nómina",
     badge: "Módulo activable",
-    name: "Crédito (CxC), Proveedores (CxP) y Nómina",
+    name: "Créditos, Proveedores y Nómina",
     tagline: "Control financiero y de equipo en multimoneda",
     description:
-      "Administra ventas a crédito y abonos (CxC), deudas a proveedores (CxP), comisiones de vendedores y recibos de nómina en un solo lugar.",
+      "Administra ventas a crédito y abonos de clientes, deudas con proveedores, comisiones de vendedores y recibos de nómina en un solo lugar.",
     highlights: [
-      "Cuentas por cobrar y abonos en multimoneda",
-      "Control de pagos a proveedores (CxP)",
-      "Equipo de ventas y recibos de nómina (RRHH)",
+      "Cuentas por cobrar y abonos en bolívares o divisas",
+      "Control de pagos pendientes a proveedores",
+      "Comisiones por vendedor y recibos de nómina",
     ],
     icon: "wallet",
   },
@@ -210,29 +210,6 @@ export const ADDON_MODULES: ModuleItem[] = [
 export const ALL_SHOWCASE_MODULES: ModuleItem[] = [
   ...CORE_MODULES,
   ...ADDON_MODULES,
-];
-
-export const LOCAL_ADVANTAGES = [
-  {
-    title: "Tasa BCV sincronizada automáticamente",
-    description:
-      "Olvídate de actualizar precios a mano cada mañana o perder margen por cambios de tasa.",
-  },
-  {
-    title: "Pago Móvil y Transferencias integrados",
-    description:
-      "Tu cliente ve los datos listos para copiar y reportar su comprobante directo en el checkout.",
-  },
-  {
-    title: "Sin comisiones por cada venta",
-    description:
-      "Tu tienda online es tuya. No pagas porcentajes sobre tu facturación ni dependes de terceros.",
-  },
-  {
-    title: "Crece por módulos según tu ritmo",
-    description:
-      "Empiezas con POS + Tienda Online y activas Cocina, Delivery, CxC o Nómina cuando los necesites.",
-  },
 ];
 
 export const ONBOARDING_STEPS = [
@@ -264,7 +241,7 @@ export const FAQS: FaqItem[] = [
     category: "PLATAFORMA",
     question: "¿Tengo que pagar por módulos que no necesito?",
     answer:
-      "No. Foxmart funciona con un núcleo base (Tienda Online PWA, POS, Inventario y Multimoneda BCV) y activas únicamente los módulos que tu negocio requiera hoy, como Cocina (KDS), Delivery, CxC/CxP o Nómina.",
+      "No. Foxmart funciona con un núcleo base (Tienda Online y App en el celular, Caja, Inventario y Tasa BCV) y activas únicamente los módulos que tu negocio requiera hoy, como Cocina en vivo, Delivery, Créditos o Nómina.",
   },
   {
     category: "PAGOS Y TASAS",
@@ -276,7 +253,7 @@ export const FAQS: FaqItem[] = [
     category: "COMISIONES",
     question: "¿Foxmart cobra comisión por cada venta en la tienda online?",
     answer:
-      "Cero comisiones por venta. Tu tienda online PWA es tu canal propio, con Pago Móvil y Transferencia integrados directamente hacia tus cuentas.",
+      "Cero comisiones por venta. Tu tienda online y app móvil son tu canal propio, con Pago Móvil y Transferencia integrados directamente hacia tus cuentas.",
   },
   {
     category: "IMPLEMENTACIÓN",
