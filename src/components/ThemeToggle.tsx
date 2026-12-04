@@ -1,13 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+  useIsomorphicLayoutEffect(() => {
+    try {
+      const saved = localStorage.getItem("foxmart-theme");
+      const isDark = saved === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      setDark(isDark);
+    } catch {
+      // Ignore storage errors in private browsing
+    }
   }, []);
 
   const toggle = () => {

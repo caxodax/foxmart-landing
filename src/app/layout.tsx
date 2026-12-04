@@ -51,8 +51,6 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("foxmart-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,12 +59,8 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      suppressHydrationWarning
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="selection:bg-[#f26419] selection:text-white">
         {children}
       </body>
