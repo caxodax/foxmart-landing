@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
-import { SITE_CONFIG } from "@/config/site";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -9,11 +8,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-display",
+  variable: "--font-mono",
 });
 
 const SITE_TITLE =
@@ -22,7 +21,7 @@ const SITE_DESCRIPTION =
   "Unifica tu Caja (Punto de Venta), Tienda Online lista para el celular, Inventario multi-sucursal, Cocina en vivo, Delivery y Cuentas por Cobrar con tasa BCV automática. Un producto de Foxbyte.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  metadataBase: new URL("https://foxmart-landing.vercel.app"),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_CONFIG.siteUrl,
+    url: "https://foxmart-landing.vercel.app",
     siteName: "Foxmart",
     locale: "es_VE",
     type: "website",
@@ -52,6 +51,8 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("foxmart-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -60,9 +61,13 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased selection:bg-[#f26419] selection:text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="selection:bg-[#f26419] selection:text-white">
         {children}
       </body>
     </html>

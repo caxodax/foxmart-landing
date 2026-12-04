@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { Check, MessageCircle } from "lucide-react";
 import { ADDON_MODULES, CORE_MODULES } from "@/data/modules";
 import { buildWhatsappUrl } from "@/config/site";
 import { ModuleIcon } from "./ModuleIcon";
@@ -33,45 +33,32 @@ export function ModuleQuoteBuilder() {
     "Hola, quiero solicitar una demo en vivo de Foxmart para mi negocio.";
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#11111a]/95 p-6 shadow-2xl sm:p-10">
-      <div
-        className="pointer-events-none -right-24 -top-24 absolute h-72 w-72 rounded-full bg-[#f26419]/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none -bottom-24 -left-24 absolute h-72 w-72 rounded-full bg-[#fbbf24]/15 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="relative flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-10 dark:border-white/12 dark:bg-[#141416]">
+      <div className="flex flex-col gap-5 border-b border-stone-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-white/10">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
-            Cotiza en 30 segundos
-          </span>
-          <h3 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Arma tu Foxmart{" "}
-            <span className="text-gradient-foxmart">a tu medida</span>
-          </h3>
-          <p className="mt-1.5 text-sm text-slate-400">
-            Empiezas con el núcleo base incluido. Suma módulos solo si tu
-            operación los necesita hoy.
+          <h2 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
+            Arma tu configuración en 30 segundos
+          </h2>
+          <p className="mt-1.5 max-w-xl text-sm text-stone-600 dark:text-stone-400">
+            El núcleo base siempre viene incluido. Marca únicamente los módulos
+            extra que tu operación necesite hoy.
           </p>
         </div>
 
         <div className="flex flex-col items-start sm:items-end">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            1. ¿Cuántas sedes tienes?
+          <span className="text-xs font-medium text-stone-600 dark:text-stone-400">
+            Cantidad de sucursales
           </span>
-          <div className="mt-1.5 inline-flex rounded-full bg-black/50 p-1 ring-1 ring-white/15">
+          <div className="mt-1.5 inline-flex rounded-lg border border-stone-200 bg-stone-100/80 p-1 dark:border-white/15 dark:bg-[#0d0d0e]">
             {(["1", "2-5", "6+"] as const).map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setBranches(option)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`font-mono-num rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   branches === option
-                    ? "bg-gradient-foxmart text-white shadow"
-                    : "text-slate-300 hover:text-white"
+                    ? "bg-white text-stone-900 shadow-sm dark:bg-[#f26419] dark:text-white"
+                    : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white"
                 }`}
               >
                 {option === "1" ? "1 sede" : `${option} sedes`}
@@ -81,23 +68,26 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      <div className="relative mt-6 border-b border-white/10 pb-5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-          Incluido siempre en el núcleo base
+      <div className="mt-5 border-b border-stone-200 pb-5 dark:border-white/10">
+        <p className="text-xs font-semibold text-stone-700 dark:text-stone-300">
+          Incluido en toda instalación base:
         </p>
-        <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-200">
+        <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-stone-700 dark:text-stone-300">
           {CORE_MODULES.map((mod) => (
             <span key={mod.id} className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <Check
+                className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                aria-hidden="true"
+              />
               {mod.name}
             </span>
           ))}
         </div>
       </div>
 
-      <div className="relative mt-6">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-          2. Módulos opcionales (toca para agregar)
+      <div className="mt-6">
+        <p className="text-xs font-semibold text-stone-700 dark:text-stone-300">
+          Módulos opcionales (selecciona si aplican a tu negocio):
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {ADDON_MODULES.map((addon) => {
@@ -108,37 +98,39 @@ export function ModuleQuoteBuilder() {
                 type="button"
                 onClick={() => toggleAddon(addon.id)}
                 aria-pressed={active}
-                className={`flex flex-col justify-between rounded-2xl p-4 text-left transition ${
+                className={`flex flex-col justify-between rounded-xl border p-4 text-left transition ${
                   active
-                    ? "bg-[#f26419]/15 ring-1 ring-[#f26419] shadow-lg shadow-[#f26419]/15"
-                    : "bg-white/[0.03] ring-1 ring-white/10 hover:ring-white/30"
+                    ? "border-[#f26419] bg-[#f26419]/[0.06] dark:bg-[#f26419]/15"
+                    : "border-stone-200 bg-[#faf8f5]/60 hover:border-stone-300 dark:border-white/12 dark:bg-white/[0.02] dark:hover:border-white/25"
                 }`}
               >
                 <div className="flex w-full items-start justify-between gap-2">
                   <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                       active
-                        ? "bg-gradient-foxmart text-white"
-                        : "bg-white/10 text-slate-300"
+                        ? "bg-[#f26419] text-white"
+                        : "bg-stone-200/70 text-stone-700 dark:bg-white/10 dark:text-stone-300"
                     }`}
                   >
                     <ModuleIcon name={addon.icon} className="h-4 w-4" />
                   </div>
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                       active
                         ? "border-[#f26419] bg-[#f26419] text-white"
-                        : "border-slate-500"
+                        : "border-stone-300 dark:border-stone-600"
                     }`}
                   >
                     {active && <Check className="h-3 w-3" aria-hidden="true" />}
                   </span>
                 </div>
                 <div className="mt-3">
-                  <span className="block text-sm font-bold text-white">
+                  <span className="block text-sm font-bold text-stone-900 dark:text-white">
                     {addon.name}
                   </span>
-                  <p className="mt-1 text-xs text-slate-400">{addon.tagline}</p>
+                  <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
+                    {addon.tagline}
+                  </p>
                 </div>
               </button>
             );
@@ -146,39 +138,42 @@ export function ModuleQuoteBuilder() {
         </div>
       </div>
 
-      <div className="relative mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1 text-xs text-slate-400">
+      <div className="mt-8 flex flex-col gap-4 border-t border-stone-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+        <div className="space-y-1 text-xs text-stone-600 dark:text-stone-400">
           <div>
-            <span>Tu selección: </span>
-            <span className="font-semibold text-white">
-              {branches === "1" ? "1 sede" : `${branches} sedes`} · Núcleo Base
+            <span>Resumen: </span>
+            <span className="font-semibold text-stone-900 dark:text-white">
+              <span className="font-mono-num">
+                {branches === "1" ? "1 sede" : `${branches} sedes`}
+              </span>{" "}
+              + Núcleo base
               {selectedNames.length > 0
                 ? ` + ${selectedNames.join(" + ")}`
                 : ""}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400">
-            Demo en vivo de 15 min con ejemplos de tu rubro · Sin compromiso
+          <p className="text-xs text-stone-500 dark:text-stone-400">
+            Incluye demostración en vivo de 15 minutos con ejemplos de tu rubro.
           </p>
         </div>
+
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <a
             href={buildWhatsappUrl(demoMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
           >
-            Solicitar Demo
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Solo agendar demo
           </a>
           <a
             href={buildWhatsappUrl(quoteMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-slate-100"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#ea580c]"
           >
-            <MessageCircle className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-            Cotizar por WhatsApp
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Enviar cotización por WhatsApp
           </a>
         </div>
       </div>

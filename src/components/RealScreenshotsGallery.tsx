@@ -15,38 +15,38 @@ interface ScreenshotItem {
 const SCREENSHOTS: ScreenshotItem[] = [
   {
     src: "/screenshots/storefront-food.webp",
-    shortLabel: "Menú Digital",
-    title: "Menú Digital + Precios USD y BCV",
-    tag: "Tienda y App",
+    shortLabel: "Menú digital",
+    title: "Menú digital con precios en USD y Bs.",
+    tag: "Tienda y app",
     caption:
-      "Catálogo rápido por categorías con doble precio automático en USD y Bs. (BCV) y personalización directa.",
+      "Catálogo rápido por categorías con conversión automática a tasa BCV y personalización directa desde el teléfono.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
     src: "/screenshots/customizer-modal.webp",
     shortLabel: "Personalizador",
-    title: "Personalizador de Platos y Combos",
+    title: "Modificadores de platos y notas a cocina",
     tag: "Restaurantes",
     caption:
-      "Variantes obligatorias por tamaño o cobertura, salsas y extras pagados, notas para cocina y total automático en USD y Bs.",
+      "Opciones obligatorias por cobertura o tamaño, salsas adicionales pagadas y notas directas para la comanda.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
     src: "/screenshots/storefront-retail.webp",
-    shortLabel: "Modo Retail",
-    title: "Adaptable a tu Marca y Catálogo",
-    tag: "Retail & Hogar",
+    shortLabel: "Modo catálogo",
+    title: "Adaptado a la imagen de cada comercio",
+    tag: "Retail y hogar",
     caption:
-      "Home Deluxe 2026 operando con catálogo real, fotos de producto y precios en USD y Bs. (tasa BCV).",
+      "Home Deluxe operando con catálogo fotográfico real, control de existencias y precios duales al día.",
     urlBar: "foxmart.app/t/homedeluxe2026",
   },
   {
     src: "/screenshots/order-tracker.webp",
-    shortLabel: "Rastreo en Vivo",
-    title: "Rastreo de Pedidos en Vivo",
-    tag: "Experiencia Cliente",
+    shortLabel: "Rastreo de pedido",
+    title: "Consulta de estado sin saturar tu WhatsApp",
+    tag: "Atención al cliente",
     caption:
-      "Tus clientes consultan el estado de su orden con código, cédula o teléfono sin saturar tu chat.",
+      "El comprador revisa por dónde va su pedido ingresando número de orden, cédula o teléfono.",
     urlBar: "foxmart.app/rastrear-pedido",
   },
 ];
@@ -83,9 +83,8 @@ export function RealScreenshotsGallery() {
   return (
     <>
       <div className="space-y-4">
-        {/* Controles superiores: tabs rápidas + flechas */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {SCREENSHOTS.map((shot, i) => {
               const active = i === index;
               return (
@@ -93,10 +92,10 @@ export function RealScreenshotsGallery() {
                   key={shot.src}
                   type="button"
                   onClick={() => setIndex(i)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "bg-gradient-foxmart text-white shadow-md shadow-[#ea580c]/25"
-                      : "border border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white"
+                      ? "bg-[#f26419] text-white"
+                      : "border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-300 dark:hover:text-white"
                   }`}
                 >
                   {shot.shortLabel}
@@ -106,14 +105,14 @@ export function RealScreenshotsGallery() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold tabular-nums text-slate-300">
+            <span className="font-mono-num text-xs font-semibold text-stone-600 dark:text-stone-400">
               0{index + 1} / 0{SCREENSHOTS.length}
             </span>
             <button
               type="button"
               onClick={prev}
               aria-label="Captura anterior"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 transition hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-200 dark:hover:border-white/30"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -121,31 +120,25 @@ export function RealScreenshotsGallery() {
               type="button"
               onClick={next}
               aria-label="Siguiente captura"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 transition hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-200 dark:hover:border-white/30"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Visor principal único */}
-        <article className="overflow-hidden rounded-3xl border border-white/15 bg-[#11111a] shadow-2xl">
-          <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-5 py-3">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              <span className="ml-2 truncate text-xs font-medium text-slate-400">
-                {current.urlBar}
-              </span>
-            </div>
+        <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-white/12 dark:bg-[#141416]">
+          <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50/70 px-5 py-2.5 dark:border-white/10 dark:bg-white/[0.02]">
+            <span className="font-mono-num truncate text-xs text-stone-500 dark:text-stone-400">
+              {current.urlBar}
+            </span>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:border-[#f26419] hover:bg-[#ea580c]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-800 transition hover:border-[#f26419] hover:text-[#ea580c] dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#f26419]"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Ampliar
+              Ampliar pantalla
             </button>
           </div>
 
@@ -153,7 +146,7 @@ export function RealScreenshotsGallery() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0b0b0f] text-left lg:col-span-8"
+              className="relative block aspect-[16/10] w-full overflow-hidden border-b border-stone-200 bg-stone-100 text-left lg:col-span-8 lg:border-b-0 lg:border-r dark:border-white/10 dark:bg-[#0d0d0e]"
               aria-label={`Ampliar captura: ${current.title}`}
             >
               <img
@@ -161,19 +154,19 @@ export function RealScreenshotsGallery() {
                 alt={current.title}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-contain transition duration-300 hover:scale-[1.01]"
+                className="h-full w-full object-contain"
               />
             </button>
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4">
               <div>
-                <span className="inline-block rounded-full border border-[#f26419]/30 bg-[#f26419]/15 px-3 py-1 text-[11px] font-bold text-[#fb923c]">
+                <span className="text-xs font-semibold text-[#ea580c] dark:text-[#fb923c]">
                   {current.tag}
                 </span>
-                <h3 className="mt-3 text-xl font-extrabold text-white sm:text-2xl">
+                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-stone-900 dark:text-white">
                   {current.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
                   {current.caption}
                 </p>
               </div>
@@ -185,10 +178,10 @@ export function RealScreenshotsGallery() {
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={`Ir a ${shot.shortLabel}`}
-                    className={`h-2 rounded-full transition-all ${
+                    className={`h-1.5 rounded-full transition-all ${
                       i === index
-                        ? "w-7 bg-[#f26419]"
-                        : "w-2 bg-white/20 hover:bg-white/40"
+                        ? "w-6 bg-[#f26419]"
+                        : "w-2 bg-stone-300 hover:bg-stone-400 dark:bg-white/20 dark:hover:bg-white/40"
                     }`}
                   />
                 ))}
@@ -198,7 +191,6 @@ export function RealScreenshotsGallery() {
         </article>
       </div>
 
-      {/* Lightbox Modal */}
       {lightboxOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
@@ -208,13 +200,13 @@ export function RealScreenshotsGallery() {
           aria-label={current.title}
         >
           <div
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b0b0f] shadow-2xl"
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#141416] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <div>
                 <p className="text-sm font-bold text-white">{current.title}</p>
-                <p className="text-xs text-slate-400">{current.caption}</p>
+                <p className="text-xs text-stone-400">{current.caption}</p>
               </div>
               <button
                 type="button"
@@ -225,7 +217,7 @@ export function RealScreenshotsGallery() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="max-h-[80vh] overflow-auto bg-black p-2">
+            <div className="max-h-[80vh] overflow-auto bg-[#0d0d0e] p-2">
               <img
                 src={current.src}
                 alt={current.title}
