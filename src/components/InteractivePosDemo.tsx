@@ -11,11 +11,14 @@ const DEMO_PRODUCTS = [
 
 const PAYMENT_METHODS = ["Pago Móvil", "Efectivo USD", "Mixto Bs/USD"] as const;
 
+const BS_FORMATTER = new Intl.NumberFormat("es-VE", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 function formatBs(amount: number): string {
   const safe = Number.isFinite(amount) && amount >= 0 ? amount : 0;
-  const [intPart, decPart] = safe.toFixed(2).split(".");
-  const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return `${groupedInt},${decPart}`;
+  return BS_FORMATTER.format(safe);
 }
 
 export function InteractivePosDemo() {

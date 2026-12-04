@@ -1,7 +1,12 @@
-node_modules
-.next
-out
-.env*.local
+/node_modules
+/.next/
+/out/
+/build
 .DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
 .vercel
-public/tarjetas-presentacion.html
+*.tsbuildinfo
+next-env.d.ts

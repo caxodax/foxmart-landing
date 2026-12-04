@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -21,7 +22,7 @@ const SITE_DESCRIPTION =
   "Unifica tu Caja (Punto de Venta), Tienda Online lista para el celular, Inventario multi-sucursal, Cocina en vivo, Delivery y Cuentas por Cobrar con tasa BCV automática. Un producto de Foxbyte.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://foxmart-landing.vercel.app"),
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://foxmart-landing.vercel.app",
+    url: SITE_CONFIG.siteUrl,
     siteName: "Foxmart",
     locale: "es_VE",
     type: "website",
