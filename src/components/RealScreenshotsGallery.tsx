@@ -84,7 +84,7 @@ export function RealScreenshotsGallery() {
     <>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {SCREENSHOTS.map((shot, i) => {
               const active = i === index;
               return (
@@ -92,10 +92,10 @@ export function RealScreenshotsGallery() {
                   key={shot.src}
                   type="button"
                   onClick={() => setIndex(i)}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                     active
-                      ? "bg-[#f26419] text-white"
-                      : "border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-300 dark:hover:text-white"
+                      ? "bg-[#f26419] text-white shadow-md shadow-[#f26419]/25"
+                      : "border border-white/15 bg-white/[0.05] text-stone-300 hover:border-white/30 hover:text-white"
                   }`}
                 >
                   {shot.shortLabel}
@@ -105,14 +105,14 @@ export function RealScreenshotsGallery() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono-num text-xs font-semibold text-stone-600 dark:text-stone-400">
+            <span className="font-mono-num text-xs font-semibold text-stone-300">
               0{index + 1} / 0{SCREENSHOTS.length}
             </span>
             <button
               type="button"
               onClick={prev}
               aria-label="Captura anterior"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 transition hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-200 dark:hover:border-white/30"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-stone-200 transition hover:border-[#f26419] hover:bg-[#f26419] hover:text-white"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -120,33 +120,36 @@ export function RealScreenshotsGallery() {
               type="button"
               onClick={next}
               aria-label="Siguiente captura"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 transition hover:border-stone-300 hover:text-stone-950 dark:border-white/15 dark:bg-[#141416] dark:text-stone-200 dark:hover:border-white/30"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-stone-200 transition hover:border-[#f26419] hover:bg-[#f26419] hover:text-white"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-white/12 dark:bg-[#141416]">
-          <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50/70 px-5 py-2.5 dark:border-white/10 dark:bg-white/[0.02]">
-            <span className="font-mono-num truncate text-xs text-stone-500 dark:text-stone-400">
+        <article className="overflow-hidden rounded-2xl border border-white/15 bg-[#1c1c20] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 bg-black/25 px-5 py-2.5">
+            <span className="font-mono-num truncate text-xs text-stone-400">
               {current.urlBar}
             </span>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-800 transition hover:border-[#f26419] hover:text-[#ea580c] dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-[#f26419]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:border-[#f26419] hover:bg-[#f26419]"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               Ampliar pantalla
             </button>
           </div>
 
-          <div className="grid items-center lg:grid-cols-12">
+          <div
+            key={current.src}
+            className="animate-panel-in grid items-center lg:grid-cols-12"
+          >
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative block aspect-[16/10] w-full overflow-hidden border-b border-stone-200 bg-stone-100 text-left lg:col-span-8 lg:border-b-0 lg:border-r dark:border-white/10 dark:bg-[#0d0d0e]"
+              className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0d0d0e] p-2 text-left lg:col-span-8 lg:border-b-0 lg:border-r"
               aria-label={`Ampliar captura: ${current.title}`}
             >
               <img
@@ -154,19 +157,19 @@ export function RealScreenshotsGallery() {
                 alt={current.title}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-contain"
+                className="h-full w-full rounded-lg object-contain transition duration-300 group-hover:scale-[1.01]"
               />
             </button>
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4">
               <div>
-                <span className="text-xs font-semibold text-[#ea580c] dark:text-[#fb923c]">
+                <span className="inline-block rounded-md bg-[#f26419]/20 px-2.5 py-1 text-xs font-semibold text-[#fb923c]">
                   {current.tag}
                 </span>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-stone-900 dark:text-white">
+                <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
                   {current.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-300">
                   {current.caption}
                 </p>
               </div>
@@ -178,10 +181,10 @@ export function RealScreenshotsGallery() {
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={`Ir a ${shot.shortLabel}`}
-                    className={`h-1.5 rounded-full transition-all ${
+                    className={`h-1.5 rounded-full transition-all duration-200 ${
                       i === index
-                        ? "w-6 bg-[#f26419]"
-                        : "w-2 bg-stone-300 hover:bg-stone-400 dark:bg-white/20 dark:hover:bg-white/40"
+                        ? "w-7 bg-[#f26419]"
+                        : "w-2 bg-white/25 hover:bg-white/45"
                     }`}
                   />
                 ))}
@@ -200,7 +203,7 @@ export function RealScreenshotsGallery() {
           aria-label={current.title}
         >
           <div
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#141416] shadow-2xl"
+            className="animate-panel-in relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#141416] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
