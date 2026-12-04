@@ -6,7 +6,6 @@ import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
-import { ScrollTopFab } from "@/components/ScrollTopFab";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
 import {
@@ -45,13 +44,11 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-stone-200/90 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5">
-              <img
-                src="/foxmart-logo.jpg"
-                alt="Logo de Foxmart"
-                className="h-full w-full object-contain"
-              />
-            </span>
+            <img
+              src="/foxmart-logo.png"
+              alt="Logo de Foxmart"
+              className="h-9 w-9 shrink-0 object-contain"
+            />
             <div className="leading-tight">
               <span className="block text-base font-extrabold tracking-tight text-stone-900 dark:text-white">
                 {SITE_CONFIG.brandName}
@@ -381,13 +378,11 @@ export default function HomePage() {
       <footer className="border-t border-stone-200 bg-[#faf8f5] py-10 text-xs text-stone-600 dark:border-white/10 dark:bg-[#0d0d0e] dark:text-stone-400">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5">
-              <img
-                src="/foxmart-logo.jpg"
-                alt="Logo de Foxmart"
-                className="h-full w-full object-contain"
-              />
-            </span>
+            <img
+              src="/foxmart-logo.png"
+              alt="Logo de Foxmart"
+              className="h-9 w-9 shrink-0 object-contain"
+            />
             <div>
               <p className="font-semibold text-stone-900 dark:text-white">
                 {SITE_CONFIG.brandName} — Sistema comercial modular
@@ -410,6 +405,12 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="#"
+              className="hover:text-stone-950 dark:hover:text-white"
+            >
+              Inicio
+            </a>
             <a
               href="#problema"
               className="hover:text-stone-950 dark:hover:text-white"
@@ -445,8 +446,6 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-
-      <ScrollTopFab />
     </div>
   );
 }

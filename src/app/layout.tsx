@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {
-    icon: "/foxmart-logo.jpg",
+    icon: "/foxmart-logo.png",
   },
   openGraph: {
     title: SITE_TITLE,
