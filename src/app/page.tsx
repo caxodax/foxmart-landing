@@ -1,7 +1,7 @@
 import { Check, ExternalLink, MessageCircle } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcase";
-import { InteractivePosDemo } from "@/components/InteractivePosDemo";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
@@ -20,28 +20,28 @@ const DEMO_WHATSAPP_URL = buildWhatsappUrl(
 
 const PROOF_COLUMNS = [
   {
-    title: "Tu propia app en el celular",
-    detail: "Tus clientes compran con tu marca desde su navegador, sin descargas.",
+    title: "Tienda online y app móvil",
+    detail: "Tus clientes compran con tu marca desde su teléfono, sin descargas ni comisiones.",
   },
   {
-    title: "Tasa BCV siempre al día",
-    detail: "Precios y cierres en bolívares y divisas actualizados sin cálculos manuales.",
+    title: "Inventario multi-sucursal",
+    detail: "Existencias, cajas y traslados sincronizados al instante entre tiendas y bodegas.",
   },
   {
-    title: "Cero comisión por venta",
-    detail: "Cada pago de tu tienda online entra directo a las cuentas de tu negocio.",
+    title: "Multimoneda automática",
+    detail: "Opera en una sola moneda o en divisas combinadas con tasas siempre al día.",
   },
   {
-    title: "Varias sedes conectadas",
-    detail: "Inventario, arqueos de caja y traslados sincronizados al instante.",
+    title: "Módulos según tu rubro",
+    detail: "Activa cocina, repartidores, créditos o nómina solo cuando tu negocio lo pida.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-[#1c1917] transition-colors dark:bg-[#0d0d0e] dark:text-[#f4f4f5]">
-      {/* Header limpio y nativo a MarketOS */}
-      <header className="sticky top-0 z-50 border-b border-stone-200/90 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/90">
+    <div className="min-h-screen bg-[#f2eae0] text-[#1c1917] transition-colors dark:bg-[#0d0d0e] dark:text-[#f4f4f5]">
+      {/* HEADER BLANCO (#FFFFFF) — Contraste inmediato con el Hero Crema Arena */}
+      <header className="sticky top-0 z-50 border-b border-stone-200/90 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
             <img
@@ -82,6 +82,12 @@ export default function HomePage() {
               Módulos
             </a>
             <a
+              href="#industrias"
+              className="transition hover:text-stone-950 dark:hover:text-white"
+            >
+              Rubros
+            </a>
+            <a
               href="#cotizar"
               className="transition hover:text-stone-950 dark:hover:text-white"
             >
@@ -111,51 +117,58 @@ export default function HomePage() {
       </header>
 
       <main>
-        {/* 1. HERO — Alineado a la izquierda + Terminal táctil */}
-        <section className="py-14 sm:py-20">
+        {/* 1. HERO SPLIT 50/50 SOBRE CREMA ARENA (#F2EAE0) */}
+        <section className="bg-[#f2eae0] py-12 sm:py-16 lg:py-20 dark:bg-[#0d0d0e]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-[#ea580c] dark:border-[#f26419]/30 dark:bg-[#f26419]/15 dark:text-[#fb923c]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
-                Sistema comercial en producción
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Columna izquierda: Promesa global clara */}
+              <div className="lg:col-span-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+                  Plataforma comercial modular
+                </div>
+
+                <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-stone-900 sm:text-5xl sm:leading-[1.08] dark:text-white">
+                  Tu tienda física, tu tienda online y tu inventario en un solo sistema.
+                </h1>
+
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-700 sm:text-lg dark:text-stone-300">
+                  Cobra en caja, vende por internet sin comisiones y controla
+                  múltiples sucursales desde una plataforma que se adapta a tu
+                  rubro, tu moneda y tu país.
+                </p>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <a
+                    href={DEMO_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    Solicitar demo en vivo
+                  </a>
+                  <a
+                    href="#cotizar"
+                    className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-semibold text-stone-900 shadow-xs transition hover:border-stone-400 hover:bg-stone-50 dark:border-white/20 dark:bg-[#141416] dark:text-white dark:hover:bg-white/10"
+                  >
+                    Armar mi cotización
+                  </a>
+                </div>
+
+                <p className="mt-3 text-xs font-medium text-stone-600 dark:text-stone-400">
+                  Demostración de 15 minutos con ejemplos reales de tu negocio.
+                </p>
               </div>
 
-              <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-stone-900 sm:text-6xl sm:leading-[1.05] dark:text-white">
-                Vende en mostrador y desde el celular sin cuadrar cuentas a mano.
-              </h1>
-
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300">
-                Foxmart une tu caja, tienda online, pantalla de cocina, delivery
-                y cuentas por cobrar en un solo sistema con tasa BCV automática
-                y Pago Móvil integrado.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href={DEMO_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Solicitar demo en vivo
-                </a>
-                <a
-                  href="#cotizar"
-                  className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-semibold text-stone-800 shadow-sm transition hover:border-stone-400 hover:bg-stone-50 dark:border-white/20 dark:bg-[#141416] dark:text-white dark:hover:bg-white/10"
-                >
-                  Armar cotización por módulos
-                </a>
-                <span className="text-xs font-medium text-stone-500 sm:ml-2 dark:text-stone-400">
-                  Demo de 15 min con ejemplos de tu rubro.
-                </span>
+              {/* Columna derecha: Escaparate conectado sin calculadora */}
+              <div className="lg:col-span-6">
+                <HeroEcosystemVisual />
               </div>
             </div>
 
-            <InteractivePosDemo />
-
-            {/* Franja de 4 pilares con acento superior naranja */}
-            <div className="mt-14 grid gap-6 border-t border-stone-200 pt-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-white/10">
+            {/* Franja de 4 pilares universales */}
+            <div className="mt-12 grid gap-6 border-t border-stone-300/80 pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 dark:border-white/10">
               {PROOF_COLUMNS.map((col) => (
                 <div
                   key={col.title}
@@ -164,7 +177,7 @@ export default function HomePage() {
                   <h2 className="text-sm font-bold text-stone-900 dark:text-white">
                     {col.title}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                  <p className="mt-1 text-xs leading-relaxed text-stone-700 dark:text-stone-400">
                     {col.detail}
                   </p>
                 </div>
@@ -173,7 +186,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. PROBLEMA -> SOLUCIÓN (Contraste claro entre fricción y alivio operativo) */}
+        {/* 2. BLANCO PURO (#FFFFFF) — Problema vs. Solución */}
         <section
           id="problema"
           className="scroll-mt-20 border-t border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
@@ -181,11 +194,11 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:sticky lg:top-24 lg:col-span-4">
               <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                Lo que hoy frena tu caja cuando operas con Excel y chats sueltos.
+                Lo que frena tu crecimiento cuando operas con sistemas sueltos.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                Cada hora invertida recalculando precios, contando estantes o
-                cruzando capturas de pago es margen que pierde tu negocio.
+                Llevar ventas en una hoja de cálculo, pedidos por chat e
+                inventario aparte multiplica los errores a medida que vendes más.
               </p>
             </div>
 
@@ -193,11 +206,11 @@ export default function HomePage() {
               {PAIN_POINTS.map((pain) => (
                 <div
                   key={pain.quote}
-                  className="grid gap-4 rounded-2xl border border-stone-200 bg-[#faf8f5] p-5 transition hover:border-stone-300 sm:grid-cols-12 sm:items-center sm:p-6 dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-white/20"
+                  className="grid gap-4 rounded-2xl border border-stone-200/90 bg-[#f7f2ea] p-5 transition hover:border-stone-300 sm:grid-cols-12 sm:items-center sm:p-6 dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-white/20"
                 >
                   <div className="sm:col-span-7">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-[#ea580c] dark:bg-[#f26419]/20 dark:text-[#fb923c]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#ea580c] shadow-xs dark:bg-[#f26419]/20 dark:text-[#fb923c]">
                         <ModuleIcon name={pain.icon} className="h-4 w-4" />
                       </span>
                       <h3 className="text-base font-bold text-stone-900 dark:text-white">
@@ -209,7 +222,7 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-emerald-600/20 bg-white p-4 shadow-sm sm:col-span-5 dark:border-emerald-500/25 dark:bg-[#141416]">
+                  <div className="rounded-xl border border-emerald-600/20 bg-white p-4 shadow-xs sm:col-span-5 dark:border-emerald-500/25 dark:bg-[#141416]">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Con Foxmart</span>
@@ -224,7 +237,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. BLOQUE ANCLA CARBÓN (#141416) — Capturas Reales que saltan a la vista */}
+        {/* 3. BLOQUE CARBÓN (#141416) — Capturas Reales en Producción */}
         <section
           id="capturas"
           className="scroll-mt-20 bg-[#141416] py-20 text-white sm:py-24 dark:border-y dark:border-white/10 dark:bg-[#0d0d0e]"
@@ -247,76 +260,78 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. MÓDULOS + RUBROS + PUESTA EN MARCHA */}
+        {/* 4. CREMA ARENA (#F2EAE0) — Módulos del Sistema */}
         <section
           id="modulos"
-          className="scroll-mt-20 border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
+          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
                 Empiezas con la base y activas módulos cuando tu operación los pida.
               </h2>
-              <p className="mt-2.5 text-base text-stone-600 dark:text-stone-300">
+              <p className="mt-2.5 text-base text-stone-700 dark:text-stone-300">
                 Selecciona cada área para ver cómo resuelve el trabajo diario de
                 tu equipo.
               </p>
             </div>
 
             <InteractiveModuleShowcase />
+          </div>
+        </section>
 
-            {/* Rubros con relieve táctil */}
-            <div
-              id="industrias"
-              className="scroll-mt-20 mt-20 border-t border-stone-200 pt-16 dark:border-white/10"
-            >
-              <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-stone-900 sm:text-3xl dark:text-white">
-                Adaptado a cómo vende cada rubro
-              </h3>
+        {/* 5. BLANCO PURO (#FFFFFF) — Rubros y Puesta en Marcha */}
+        <section
+          id="industrias"
+          className="scroll-mt-20 border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
+              Adaptado a cómo vende cada rubro
+            </h2>
 
-              <div className="mt-8 grid gap-5 md:grid-cols-3">
-                {INDUSTRIES.map((ind) => (
-                  <div
-                    key={ind.title}
-                    className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#faf8f5] p-6 transition hover:border-[#f26419]/50 hover:shadow-md dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-[#f26419]/50"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25">
-                          <ModuleIcon name={ind.icon} className="h-5 w-5" />
-                        </span>
-                        <div>
-                          <h4 className="text-base font-bold text-stone-900 dark:text-white">
-                            {ind.title}
-                          </h4>
-                          <p className="text-xs font-medium text-[#ea580c] dark:text-[#fb923c]">
-                            {ind.subtitle}
-                          </p>
-                        </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {INDUSTRIES.map((ind) => (
+                <div
+                  key={ind.title}
+                  className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#f7f2ea] p-6 transition hover:border-[#f26419]/50 hover:shadow-md dark:border-white/10 dark:bg-[#141416] dark:hover:border-[#f26419]/50"
+                >
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25">
+                        <ModuleIcon name={ind.icon} className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-base font-bold text-stone-900 dark:text-white">
+                          {ind.title}
+                        </h3>
+                        <p className="text-xs font-medium text-[#ea580c] dark:text-[#fb923c]">
+                          {ind.subtitle}
+                        </p>
                       </div>
-                      <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                        {ind.description}
-                      </p>
                     </div>
-
-                    <div className="mt-5 border-t border-stone-200/80 pt-4 dark:border-white/10">
-                      <p className="text-xs text-stone-500 dark:text-stone-400">
-                        Incluye: {ind.recommendedModules.join(", ")}
-                      </p>
-                      <a
-                        href={buildWhatsappUrl(
-                          `Hola, quiero cotizar Foxmart para mi negocio (${ind.title}).`,
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2.5 inline-block text-sm font-bold text-[#ea580c] underline-offset-4 hover:underline dark:text-[#fb923c]"
-                      >
-                        {ind.ctaLabel}
-                      </a>
-                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                      {ind.description}
+                    </p>
                   </div>
-                ))}
-              </div>
+
+                  <div className="mt-5 border-t border-stone-300/70 pt-4 dark:border-white/10">
+                    <p className="text-xs text-stone-500 dark:text-stone-400">
+                      Incluye: {ind.recommendedModules.join(", ")}
+                    </p>
+                    <a
+                      href={buildWhatsappUrl(
+                        `Hola, quiero cotizar Foxmart para mi negocio (${ind.title}).`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-block text-sm font-bold text-[#ea580c] underline-offset-4 hover:underline dark:text-[#fb923c]"
+                    >
+                      {ind.ctaLabel}
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Puesta en marcha 01 - 02 - 03 */}
@@ -335,7 +350,7 @@ export default function HomePage() {
                       <span className="font-mono-num text-sm font-extrabold text-[#ea580c] dark:text-[#fb923c]">
                         {item.step}
                       </span>
-                      <span className="rounded bg-orange-50 px-2 py-0.5 text-xs font-semibold text-[#ea580c] dark:bg-[#f26419]/15 dark:text-[#fb923c]">
+                      <span className="rounded bg-[#f7f2ea] px-2.5 py-0.5 text-xs font-semibold text-[#ea580c] dark:bg-[#f26419]/15 dark:text-[#fb923c]">
                         {item.timeframe}
                       </span>
                     </div>
@@ -352,17 +367,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. COTIZADOR MODULAR (2 columnas con orden lateral en carbón) */}
-        <section id="cotizar" className="scroll-mt-20 py-16 sm:py-24">
+        {/* 6. CREMA ARENA (#F2EAE0) — Cotizador Modular Interactivo */}
+        <section
+          id="cotizar"
+          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
+        >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ModuleQuoteBuilder />
           </div>
         </section>
 
-        {/* 6. PREGUNTAS FRECUENTES */}
+        {/* 7. BLANCO PURO (#FFFFFF) — Preguntas Frecuentes */}
         <section
           id="faq"
-          className="scroll-mt-20 border-t border-stone-200 bg-white py-16 sm:py-20 dark:border-white/10 dark:bg-[#141416]"
+          className="scroll-mt-20 bg-white py-16 sm:py-20 dark:bg-[#0d0d0e]"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-stone-900 sm:text-3xl dark:text-white">
@@ -375,8 +393,8 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-stone-200 bg-[#faf8f5] py-10 text-xs text-stone-600 dark:border-white/10 dark:bg-[#0d0d0e] dark:text-stone-400">
+      {/* FOOTER CREMA ARENA (#F2EAE0) */}
+      <footer className="border-t border-stone-300/80 bg-[#f2eae0] py-10 text-xs text-stone-700 dark:border-white/10 dark:bg-[#141416] dark:text-stone-400">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
             <img

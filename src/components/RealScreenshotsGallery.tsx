@@ -16,10 +16,10 @@ const SCREENSHOTS: ScreenshotItem[] = [
   {
     src: "/screenshots/storefront-food.webp",
     shortLabel: "Menú digital",
-    title: "Menú digital con precios en USD y Bs.",
+    title: "Menú digital con precios multimoneda",
     tag: "Tienda y app",
     caption:
-      "Catálogo rápido por categorías con conversión automática a tasa BCV y personalización directa desde el teléfono.",
+      "Catálogo rápido por categorías con conversión automática de divisas y personalización directa desde el teléfono.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
@@ -28,7 +28,7 @@ const SCREENSHOTS: ScreenshotItem[] = [
     title: "Modificadores de platos y notas a cocina",
     tag: "Restaurantes",
     caption:
-      "Opciones obligatorias por cobertura o tamaño, salsas adicionales pagadas y notas directas para la comanda.",
+      "Opciones obligatorias por cobertura o tamaño, extras pagados y notas directas para la comanda.",
     urlBar: "foxmart.app/t/machatexmex",
   },
   {
@@ -37,16 +37,16 @@ const SCREENSHOTS: ScreenshotItem[] = [
     title: "Adaptado a la imagen de cada comercio",
     tag: "Retail y hogar",
     caption:
-      "Home Deluxe operando con catálogo fotográfico real, control de existencias y precios duales al día.",
+      "Home Deluxe operando con catálogo fotográfico real, control de existencias y precios sincronizados al día.",
     urlBar: "foxmart.app/t/homedeluxe2026",
   },
   {
     src: "/screenshots/order-tracker.webp",
     shortLabel: "Rastreo de pedido",
-    title: "Consulta de estado sin saturar tu WhatsApp",
+    title: "Consulta de estado en tiempo real",
     tag: "Atención al cliente",
     caption:
-      "El comprador revisa por dónde va su pedido ingresando número de orden, cédula o teléfono.",
+      "El comprador revisa el avance de su compra con su número de orden o documento sin saturar tu chat.",
     urlBar: "foxmart.app/rastrear-pedido",
   },
 ];

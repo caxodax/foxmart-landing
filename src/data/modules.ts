@@ -52,32 +52,32 @@ export const PAIN_POINTS: PainPoint[] = [
     icon: "boxes",
     quote: "“No sé qué inventario queda realmente”",
     detail:
-      "Vendes en tienda física y por WhatsApp al mismo tiempo, y al final del día los números no cuadran entre sucursales.",
-    solution: "Stock descontado en vivo en cada venta.",
+      "Vendes en tienda física y por chat o web al mismo tiempo, y al final del día las existencias no cuadran entre sucursales.",
+    solution: "Stock descontado en vivo en cada venta física u online.",
   },
   {
-    category: "TASA BCV",
+    category: "MULTIMONEDA",
     icon: "refresh-cw",
-    quote: "“Actualizo precios a mano con cada tasa”",
+    quote: "“Pierdo tiempo recalculando precios y divisas”",
     detail:
-      "Calcular montos en bolívares y divisas en cada cobro genera errores de caja, descuadres y clientes esperando.",
-    solution: "Tasa BCV sincronizada automáticamente.",
+      "Si compras o cobras en más de una moneda, actualizar listas a mano genera errores de caja, descuadres y filas lentas.",
+    solution: "Conversión multimoneda y tasas actualizadas automáticamente.",
   },
   {
     category: "CAJA Y EXCEL",
     icon: "wallet",
-    quote: "“El Excel y los cuadernos ya no dan abasto”",
+    quote: "“Las hojas de cálculo ya no dan abasto”",
     detail:
-      "Cuentas por cobrar anotadas aparte, pedidos en chats sueltos y cierres de caja que toman horas cada noche.",
-    solution: "Caja, créditos y pedidos en un solo panel.",
+      "Cuentas por cobrar anotadas aparte, pedidos dispersos en chats y cierres de turno que toman horas cada noche.",
+    solution: "Punto de venta, créditos y pedidos centralizados.",
   },
   {
     category: "RENTABILIDAD",
     icon: "bar-chart",
-    quote: "“No sé si gano o solo roto mercancía”",
+    quote: "“No sé qué sede o canal me da más margen”",
     detail:
-      "Sin reportes claros por sede, vendedor o producto, tomar decisiones de compra o expansión se vuelve adivinar.",
-    solution: "Reportes diarios de ventas y margen real.",
+      "Sin reportes claros por sucursal, vendedor o categoría, decidir compras o abrir otra tienda se vuelve adivinar.",
+    solution: "Reportes diarios de ventas, rotación y utilidad real.",
   },
 ];
 
@@ -119,11 +119,11 @@ export const CORE_MODULES: ModuleItem[] = [
     name: "Tienda Online + App en el celular",
     tagline: "Tu propio canal de ventas sin comisiones",
     description:
-      "Catálogo web rápido que tus clientes guardan como una app en su teléfono sin complicaciones, con variantes, carrito, seguimiento de pedidos y pagos locales.",
+      "Catálogo web rápido que tus clientes guardan como una app en su teléfono sin complicaciones, con variantes, carrito, seguimiento de pedidos y métodos de pago locales.",
     highlights: [
-      "Pago Móvil y Transferencia listos para copiar en el checkout",
+      "Pagos por transferencia, QR, tarjeta o contraentrega configurables",
       "Rastreo en vivo del estado del pedido para el cliente",
-      "Se instala directo desde el navegador sin depender de App Store",
+      "Se instala directo desde el navegador sin depender de tiendas de apps",
     ],
     icon: "smartphone",
   },
@@ -134,10 +134,10 @@ export const CORE_MODULES: ModuleItem[] = [
     name: "Punto de Venta (Caja) y Turnos",
     tagline: "Cobro ágil en mostrador sin filas",
     description:
-      "Interfaz diseñada para cobrar en segundos con apertura y cierre de turnos, pagos mixtos en multimoneda y descuento automático de stock.",
+      "Interfaz diseñada para cobrar en segundos con apertura y cierre de turnos, pagos combinados en una o varias monedas y descuento inmediato de stock.",
     highlights: [
       "Control estricto de apertura, arqueo y cierre de caja",
-      "Cobro mixto (efectivo, Pago Móvil, punto, divisa)",
+      "Cobro combinado (efectivo, tarjeta, transferencia, divisa)",
       "Descuento automático de inventario por variante",
     ],
     icon: "store",
@@ -149,11 +149,11 @@ export const CORE_MODULES: ModuleItem[] = [
     name: "Inventario y Multi-sucursal",
     tagline: "Stock real por cada sede",
     description:
-      "Controla productos, categorías, alertas de inventario bajo y transferencias entre tus sucursales desde un solo panel.",
+      "Controla productos, categorías, alertas de inventario bajo y transferencias entre tus sucursales o almacenes desde un solo panel.",
     highlights: [
       "Alertas tempranas antes de quedarte sin stock",
-      "Transferencias auditadas entre sucursales",
-      "Precios y tasa BCV sincronizados automáticamente",
+      "Transferencias auditadas entre sucursales y bodegas",
+      "Precios y multimoneda sincronizados en todo el catálogo",
     ],
     icon: "boxes",
   },
@@ -241,24 +241,24 @@ export const FAQS: FaqItem[] = [
     category: "PLATAFORMA",
     question: "¿Tengo que pagar por módulos que no necesito?",
     answer:
-      "No. Foxmart funciona con un núcleo base (Tienda Online y App en el celular, Caja, Inventario y Tasa BCV) y activas únicamente los módulos que tu negocio requiera hoy, como Cocina en vivo, Delivery, Créditos o Nómina.",
+      "No. Foxmart funciona con un núcleo base (Tienda Online y App móvil, Punto de Venta, Inventario y Multimoneda) y activas únicamente los módulos que tu negocio requiera hoy, como Cocina en vivo, Delivery, Créditos o Nómina.",
   },
   {
-    category: "PAGOS Y TASAS",
-    question: "¿Cómo maneja la tasa BCV y los pagos en Bs. y divisas?",
+    category: "PAÍSES Y MONEDAS",
+    question: "¿Funciona en cualquier país y soporta múltiples monedas?",
     answer:
-      "El sistema sincroniza automáticamente la tasa BCV y mantiene consistencia multimoneda en precios, cobros mixtos, cierres de caja y cuentas por cobrar o pagar.",
+      "Sí. Puedes operar en una sola moneda local o en esquema bimonetario/multimoneda con sincronización automática de tasas de cambio y métodos de pago adaptados a tu país.",
   },
   {
     category: "COMISIONES",
     question: "¿Foxmart cobra comisión por cada venta en la tienda online?",
     answer:
-      "Cero comisiones por venta. Tu tienda online y app móvil son tu canal propio, con Pago Móvil y Transferencia integrados directamente hacia tus cuentas.",
+      "Cero comisiones por venta. Tu tienda online y app móvil son tu canal propio; el dinero de cada pedido va directo a las cuentas de tu empresa.",
   },
   {
     category: "IMPLEMENTACIÓN",
     question: "¿Cuánto tiempo toma adaptarlo y ponerlo en marcha?",
     answer:
-      "Al ser un sistema modular ya probado en producción, configuramos tu entorno, catálogo y sucursales en cuestión de días, adaptado a las reglas de tu negocio.",
+      "Al ser un sistema modular ya probado en producción, configuramos tu entorno, catálogo, monedas y sucursales en cuestión de días, adaptado a las reglas de tu negocio.",
   },
 ];

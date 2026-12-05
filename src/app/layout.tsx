@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const SITE_TITLE =
-  "Foxmart | Sistema Comercial Modular: Caja, Tienda Online, Inventario y Cocina";
+  "Foxmart | Sistema Comercial Modular: Punto de Venta, Tienda Online e Inventario";
 const SITE_DESCRIPTION =
-  "Unifica tu Caja (Punto de Venta), Tienda Online lista para el celular, Inventario multi-sucursal, Cocina en vivo, Delivery y Cuentas por Cobrar con tasa BCV automática. Un producto de Foxbyte.";
+  "Conecta tu tienda física, tienda online, inventario multi-sucursal, cocina, entregas y finanzas multimoneda en una sola plataforma modular. Un producto de Foxbyte.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://foxmart-landing.vercel.app"),

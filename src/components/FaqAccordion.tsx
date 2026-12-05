@@ -16,7 +16,7 @@ export function FaqAccordion() {
             key={faq.question}
             className={`rounded-xl border px-5 py-4 transition-colors duration-200 ${
               isOpen
-                ? "border-[#f26419]/45 bg-[#faf8f5] dark:border-[#f26419]/50 dark:bg-white/[0.04]"
+                ? "border-[#f26419]/45 bg-[#f2eae0]/55 dark:border-[#f26419]/50 dark:bg-white/[0.04]"
                 : "border-stone-200 bg-white hover:border-stone-300 dark:border-white/10 dark:bg-[#0d0d0e]/50 dark:hover:border-white/20"
             }`}
           >

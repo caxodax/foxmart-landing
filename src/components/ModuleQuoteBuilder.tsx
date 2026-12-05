@@ -24,7 +24,7 @@ export function ModuleQuoteBuilder() {
   const quoteMessage = [
     "Hola, quiero cotizar Foxmart y agendar una demo.",
     `• Sucursales: ${branches}`,
-    "• Núcleo base: Tienda Online y App + Caja + Inventario + Tasa BCV",
+    "• Núcleo base: Tienda Online y App + Punto de Venta + Inventario + Multimoneda",
     selectedNames.length > 0
       ? `• Módulos adicionales: ${selectedNames.join(", ")}`
       : "• Configuración: Solo núcleo base",

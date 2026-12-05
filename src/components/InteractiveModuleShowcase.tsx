@@ -19,17 +19,17 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
           <p className="text-xs font-semibold text-[#fb923c]">
-            Datos de Pago Móvil listos para copiar
+            Checkout directo · Pagos locales y divisas
           </p>
           <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-lg bg-black/40 p-2.5">
-              <span className="text-[11px] text-stone-400">Banco</span>
-              <p className="font-semibold text-white">Banesco (0134)</p>
+              <span className="text-[11px] text-stone-400">Método</span>
+              <p className="font-semibold text-white">Transferencia / QR</p>
             </div>
             <div className="rounded-lg bg-black/40 p-2.5">
-              <span className="text-[11px] text-stone-400">Total en Bs.</span>
+              <span className="text-[11px] text-stone-400">Total orden</span>
               <p className="font-mono-num font-bold text-amber-300">
-                Bs. 18.487,00
+                $185.00
               </p>
             </div>
           </div>
@@ -53,26 +53,26 @@ function ModulePreviewPanel({ moduleId }: { moduleId: string }) {
         </div>
         <div className="grid grid-cols-3 gap-2.5 text-xs">
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-            <span className="text-[11px] text-stone-400">Efectivo USD</span>
+            <span className="text-[11px] text-stone-400">Efectivo</span>
             <p className="font-mono-num mt-1 text-base font-bold text-white">
               $480.00
             </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-            <span className="text-[11px] text-stone-400">Pago Móvil</span>
+            <span className="text-[11px] text-stone-400">Transferencia</span>
             <p className="font-mono-num mt-1 text-base font-bold text-[#fb923c]">
-              Bs. 166.383
+              $620.00
             </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-            <span className="text-[11px] text-stone-400">Punto</span>
+            <span className="text-[11px] text-stone-400">Tarjeta</span>
             <p className="font-mono-num mt-1 text-base font-bold text-emerald-300">
-              Bs. 83.191
+              $390.00
             </p>
           </div>
         </div>
         <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-stone-300">
-          <span>Arqueo automático al cierre</span>
+          <span>Arqueo multimoneda al cierre</span>
           <span className="font-semibold text-emerald-400">Cuadrado</span>
         </div>
       </div>
@@ -259,7 +259,7 @@ export function InteractiveModuleShowcase() {
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
                 active
                   ? "bg-[#f26419] text-white shadow-md shadow-[#f26419]/25"
-                  : "border border-stone-200 bg-[#faf8f5] text-stone-700 hover:border-stone-300 hover:bg-stone-100 hover:text-stone-950 dark:border-white/12 dark:bg-white/[0.04] dark:text-stone-300 dark:hover:text-white"
+                  : "border border-stone-300/80 bg-white text-stone-700 hover:border-stone-400 hover:text-stone-950 dark:border-white/12 dark:bg-white/[0.04] dark:text-stone-300 dark:hover:text-white"
               }`}
             >
               <ModuleIcon name={mod.icon} className="h-4 w-4" />
@@ -271,7 +271,7 @@ export function InteractiveModuleShowcase() {
 
       <div
         key={current.id}
-        className="animate-panel-in mt-7 grid items-center gap-8 rounded-2xl border border-stone-200 bg-[#faf8f5] p-6 sm:p-8 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0d0d0e]"
+        className="animate-panel-in mt-7 grid items-center gap-8 rounded-2xl border border-stone-300/70 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0d0d0e]"
       >
         <div className="lg:col-span-6">
           <span className="inline-block rounded-md bg-orange-100 px-2.5 py-1 text-xs font-bold text-[#ea580c] dark:bg-[#f26419]/20 dark:text-[#fb923c]">
