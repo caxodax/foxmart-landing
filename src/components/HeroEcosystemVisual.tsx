@@ -49,7 +49,7 @@ export function HeroEcosystemVisual() {
               src="/screenshots/storefront-retail.webp"
               alt="Vista real de catálogo digital y control de stock en Foxmart"
               decoding="async"
-              className="aspect-[16/9] w-full object-cover object-top"
+              className="aspect-[16/9] w-full origin-top-left scale-[1.02] object-cover object-top"
             />
           </div>
         </div>

@@ -8,7 +8,7 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
-    <div className="grid items-start gap-4 md:grid-cols-2">
+    <div className="space-y-3">
       {FAQS.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (

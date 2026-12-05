@@ -382,12 +382,20 @@ export default function HomePage() {
           id="faq"
           className="scroll-mt-20 bg-white py-16 sm:py-20 dark:bg-[#0d0d0e]"
         >
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-stone-900 sm:text-3xl dark:text-white">
-              Preguntas frecuentes antes de empezar
-            </h2>
-            <div className="mt-8">
-              <FaqAccordion />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-4">
+                <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-3xl dark:text-white">
+                  Preguntas frecuentes antes de empezar.
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                  ¿Tienes una duda específica sobre tu país, moneda o rubro?
+                  Escríbenos directo y te respondemos con ejemplos reales.
+                </p>
+              </div>
+              <div className="lg:col-span-8">
+                <FaqAccordion />
+              </div>
             </div>
           </div>
         </section>
