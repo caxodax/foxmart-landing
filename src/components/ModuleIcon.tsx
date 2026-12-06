@@ -2,6 +2,11 @@ import {
   BarChart3,
   Boxes,
   Building2,
+  Calculator,
+  FileSpreadsheet,
+  FileText,
+  Globe,
+  MessageSquare,
   RefreshCw,
   ShieldCheck,
   ShoppingBag,
@@ -27,6 +32,11 @@ const ICON_MAP = {
   building: Building2,
   smartphone: Smartphone,
   "shield-check": ShieldCheck,
+  spreadsheet: FileSpreadsheet,
+  calculator: Calculator,
+  chat: MessageSquare,
+  "file-text": FileText,
+  globe: Globe,
 } as const;
 
 export function ModuleIcon({

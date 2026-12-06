@@ -10,7 +10,12 @@ export type IconName =
   | "users"
   | "building"
   | "smartphone"
-  | "shield-check";
+  | "shield-check"
+  | "spreadsheet"
+  | "calculator"
+  | "chat"
+  | "file-text"
+  | "globe";
 
 export interface ModuleItem {
   id: string;
@@ -33,12 +38,14 @@ export interface IndustryItem {
 }
 
 export interface FlowNode {
+  icon: IconName;
   label: string;
   tag: string;
 }
 
 export interface PainPoint {
   step: string;
+  icon: IconName;
   trigger: string;
   hint: string;
   brokenNodes: [FlowNode, FlowNode, FlowNode];
@@ -58,76 +65,80 @@ export interface FaqItem {
 export const PAIN_POINTS: PainPoint[] = [
   {
     step: "01",
+    icon: "shopping-bag",
     trigger: "Entra una venta",
     hint: "Mostrador + tienda online",
     brokenNodes: [
-      { label: "Caja vende último par", tag: "Local" },
-      { label: "Excel sin actualizar", tag: "Desfase" },
-      { label: "Web lo vuelve a vender", tag: "Quiebre" },
+      { icon: "store", label: "Caja vende último par", tag: "Aislado" },
+      { icon: "spreadsheet", label: "Excel sin actualizar", tag: "Desfase" },
+      { icon: "chat", label: "Web lo vuelve a vender", tag: "Quiebre" },
     ],
     brokenStat: "45 min",
     brokenCaption: "perdidos contando estantes a mano",
     syncedNodes: [
-      { label: "Venta en caja (−1 ud)", tag: "Registrado" },
-      { label: "Stock central en vivo", tag: "18 uds" },
-      { label: "Web y sedes al día", tag: "Sincronizado" },
+      { icon: "store", label: "Venta en caja (−1 ud)", tag: "Registrado" },
+      { icon: "boxes", label: "Stock central en vivo", tag: "18 uds" },
+      { icon: "globe", label: "Web y sedes al día", tag: "En vivo" },
     ],
     syncedStat: "0.2 seg",
     syncedCaption: "existencias exactas en cada canal",
   },
   {
     step: "02",
+    icon: "refresh-cw",
     trigger: "Cambia la divisa",
     hint: "Precios y cobros mixtos",
     brokenNodes: [
-      { label: "Cambia tasa del día", tag: "Manual" },
-      { label: "Calculadora en caja", tag: "Fila lenta" },
-      { label: "Lista PDF desfasada", tag: "Pérdida" },
+      { icon: "refresh-cw", label: "Cambia tasa del día", tag: "Manual" },
+      { icon: "calculator", label: "Calculadora en caja", tag: "Lento" },
+      { icon: "file-text", label: "Lista PDF desfasada", tag: "Pérdida" },
     ],
     brokenStat: "−8% margen",
     brokenCaption: "fuga en redondeos y precios viejos",
     syncedNodes: [
-      { label: "Tasa actualizada sola", tag: "Automático" },
-      { label: "Catálogo y caja al día", tag: "Exacto" },
-      { label: "Efectivo + pago local", tag: "Cuadrado" },
+      { icon: "refresh-cw", label: "Tasa actualizada sola", tag: "Auto" },
+      { icon: "globe", label: "Catálogo y caja al día", tag: "Exacto" },
+      { icon: "wallet", label: "Efectivo + pago local", tag: "Cuadrado" },
     ],
     syncedStat: "5 seg",
     syncedCaption: "cobro multimoneda sin calculadora",
   },
   {
     step: "03",
+    icon: "truck",
     trigger: "Pedido o crédito",
     hint: "Entregas y cuentas claras",
     brokenNodes: [
-      { label: "38 chats pendientes", tag: "Disperso" },
-      { label: "Pedido incompleto", tag: "Retraso" },
-      { label: "Abono en cuaderno", tag: "Olvidado" },
+      { icon: "chat", label: "38 chats pendientes", tag: "Disperso" },
+      { icon: "truck", label: "Pedido incompleto", tag: "Retraso" },
+      { icon: "file-text", label: "Abono en cuaderno", tag: "Olvido" },
     ],
     brokenStat: "Caos diario",
     brokenCaption: "pedidos sueltos y saldos sin cruzar",
     syncedNodes: [
-      { label: "Pedido web directo", tag: "Completo" },
-      { label: "Cocina o ruta activa", tag: "En curso" },
-      { label: "Crédito en su ficha", tag: "Al día" },
+      { icon: "smartphone", label: "Pedido web directo", tag: "Completo" },
+      { icon: "truck", label: "Cocina o ruta activa", tag: "En curso" },
+      { icon: "shield-check", label: "Crédito en su ficha", tag: "Al día" },
     ],
     syncedStat: "0 pérdidas",
     syncedCaption: "trazabilidad del pedido al cobro",
   },
   {
     step: "04",
+    icon: "bar-chart",
     trigger: "Cierre de noche",
     hint: "Arqueo y utilidad real",
     brokenNodes: [
-      { label: "Facturas y vouchers", tag: "A mano" },
-      { label: "Cruzar hojas por sede", tag: "Descuadre" },
-      { label: "Utilidad a ciegas", tag: "Tarde" },
+      { icon: "file-text", label: "Facturas y vouchers", tag: "A mano" },
+      { icon: "spreadsheet", label: "Cruzar hojas por sede", tag: "Error" },
+      { icon: "bar-chart", label: "Utilidad a ciegas", tag: "Tarde" },
     ],
     brokenStat: "2+ horas",
     brokenCaption: "cada noche cuadrando cuentas",
     syncedNodes: [
-      { label: "Turno cerrado en caja", tag: "Verificado" },
-      { label: "Consolidado por sede", tag: "En vivo" },
-      { label: "Margen neto en celular", tag: "Claro" },
+      { icon: "shield-check", label: "Turno cerrado en caja", tag: "Listo" },
+      { icon: "building", label: "Consolidado por sede", tag: "En vivo" },
+      { icon: "bar-chart", label: "Margen en tu celular", tag: "Claro" },
     ],
     syncedStat: "2 min",
     syncedCaption: "cierre cuadrado desde donde estés",
