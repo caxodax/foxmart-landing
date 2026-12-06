@@ -25,7 +25,7 @@ export function MobileNavMenu() {
   }, [open]);
 
   return (
-    <div className="relative md:hidden">
+    <div className="relative lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

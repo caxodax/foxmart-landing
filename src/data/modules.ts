@@ -33,11 +33,11 @@ export interface IndustryItem {
 }
 
 export interface PainPoint {
-  category: string;
-  icon: IconName;
-  quote: string;
-  detail: string;
-  solution: string;
+  step: string;
+  area: string;
+  fragmented: string;
+  outcomeTitle: string;
+  outcomeDetail: string;
 }
 
 export interface FaqItem {
@@ -48,36 +48,40 @@ export interface FaqItem {
 
 export const PAIN_POINTS: PainPoint[] = [
   {
-    category: "INVENTARIO",
-    icon: "boxes",
-    quote: "“No sé qué inventario queda realmente”",
-    detail:
-      "Vendes en tienda física y por chat o web al mismo tiempo, y al final del día las existencias no cuadran entre sucursales.",
-    solution: "Stock descontado en vivo en cada venta física u online.",
+    step: "01",
+    area: "Inventario y canales",
+    fragmented:
+      "Vendes en mostrador y por WhatsApp o web al mismo tiempo; terminas ofreciendo productos agotados o contando estantes a mano.",
+    outcomeTitle: "Un solo stock en tiempo real.",
+    outcomeDetail:
+      "Cada venta física, pedido online o traslado entre sucursales descuenta existencias al instante.",
   },
   {
-    category: "MULTIMONEDA",
-    icon: "refresh-cw",
-    quote: "“Pierdo tiempo recalculando precios y divisas”",
-    detail:
-      "Si compras o cobras en más de una moneda, actualizar listas a mano genera errores de caja, descuadres y filas lentas.",
-    solution: "Conversión multimoneda y tasas actualizadas automáticamente.",
+    step: "02",
+    area: "Precios y divisas",
+    fragmented:
+      "Compras mercancía en una moneda y cobras en otra; rehacer listas a mano frena la fila y deja pérdidas por redondeo.",
+    outcomeTitle: "Conversión automática al cobrar.",
+    outcomeDetail:
+      "Cobras en moneda local, divisas o pagos mixtos con tasas al día y sin tocar calculadora.",
   },
   {
-    category: "CAJA Y EXCEL",
-    icon: "wallet",
-    quote: "“Las hojas de cálculo ya no dan abasto”",
-    detail:
-      "Cuentas por cobrar anotadas aparte, pedidos dispersos en chats y cierres de turno que toman horas cada noche.",
-    solution: "Punto de venta, créditos y pedidos centralizados.",
+    step: "03",
+    area: "Pedidos y créditos",
+    fragmented:
+      "Pedidos dispersos en chats, comandas incompletas y cuentas por cobrar anotadas en hojas aparte que nadie cruza.",
+    outcomeTitle: "Flujo conectado de punta a punta.",
+    outcomeDetail:
+      "El pedido entra listo para preparar o despachar y cada crédito o abono queda ligado al cliente.",
   },
   {
-    category: "RENTABILIDAD",
-    icon: "bar-chart",
-    quote: "“No sé qué sede o canal me da más margen”",
-    detail:
-      "Sin reportes claros por sucursal, vendedor o categoría, decidir compras o abrir otra tienda se vuelve adivinar.",
-    solution: "Reportes diarios de ventas, rotación y utilidad real.",
+    step: "04",
+    area: "Cierres y margen",
+    fragmented:
+      "Horas cuadrando turnos por la noche y semanas adivinando qué tienda, vendedor o categoría realmente deja ganancia.",
+    outcomeTitle: "Arqueo rápido y utilidad clara.",
+    outcomeDetail:
+      "Cierras turno en minutos y consultas ventas, rotación y márgenes por sede desde tu teléfono.",
   },
 ];
 
