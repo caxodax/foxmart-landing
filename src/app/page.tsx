@@ -1,17 +1,17 @@
-import { Check, ExternalLink, MessageCircle } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcase";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
+import { OperationsLiveCompare } from "@/components/OperationsLiveCompare";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
 import {
   INDUSTRIES,
   ONBOARDING_STEPS,
-  PAIN_POINTS,
 } from "@/data/modules";
 
 const DEMO_WHATSAPP_URL = buildWhatsappUrl(
@@ -186,110 +186,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. BLANCO PURO (#FFFFFF) — Tablero comparativo: Parches vs. Foxmart */}
+        {/* 2. BLANCO PURO (#FFFFFF) — Comparador visual en vivo: Parches vs. Foxmart */}
         <section
           id="problema"
           className="scroll-mt-20 border-t border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-              <div className="max-w-2xl">
-                <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                  Lo que cambia cuando dejas de operar con parches sueltos.
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                Vender con hojas de cálculo, chats y cajas aisladas sirve para
-                arrancar, pero frena cada nueva sede o canal que abres.
+            <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+              <h2 className="max-w-xl text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
+                Lo que cambia cuando dejas de operar con parches sueltos.
+              </h2>
+              <p className="max-w-xs text-sm text-stone-600 dark:text-stone-400">
+                Mira qué ocurre en tu operación diaria antes y después de
+                conectar todo.
               </p>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-2xl border border-stone-300/90 bg-white shadow-[0_18px_45px_rgba(28,25,23,0.06)] dark:border-white/12 dark:bg-[#0d0d0e] dark:shadow-none">
-              {/* Encabezado de columnas (escritorio) */}
-              <div className="hidden border-b border-stone-200 md:grid md:grid-cols-[180px_1fr_1fr] lg:grid-cols-[210px_1fr_1fr] dark:border-white/10">
-                <div className="flex items-center bg-[#f5efe6] px-5 py-3.5 text-xs font-semibold text-stone-500 dark:bg-white/[0.03] dark:text-stone-400">
-                  Área operativa
-                </div>
-                <div className="flex items-center justify-between gap-2 border-l border-stone-200/90 bg-[#f5efe6] px-6 py-3.5 dark:border-white/10 dark:bg-white/[0.03]">
-                  <span className="text-xs font-bold text-stone-700 dark:text-stone-300">
-                    Operación con parches sueltos
-                  </span>
-                  <span className="font-mono-num hidden shrink-0 whitespace-nowrap text-[11px] text-stone-500 lg:inline dark:text-stone-400">
-                    Excel · Chats · Libretas
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3 bg-[#141416] px-6 py-3.5 text-white dark:border-l dark:border-white/10 dark:bg-[#241a14]">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#f26419]" />
-                    Todo conectado en Foxmart
-                  </span>
-                  <span className="font-mono-num shrink-0 whitespace-nowrap text-[11px] text-stone-300">
-                    1 solo sistema
-                  </span>
-                </div>
-              </div>
-
-              {/* Filas comparativas */}
-              <div className="divide-y divide-stone-200 dark:divide-white/10">
-                {PAIN_POINTS.map((pain) => (
-                  <div
-                    key={pain.step}
-                    className="grid md:grid-cols-[180px_1fr_1fr] lg:grid-cols-[210px_1fr_1fr]"
-                  >
-                    {/* Índice + área */}
-                    <div className="flex items-baseline gap-2.5 px-5 pt-5 pb-2 md:flex-col md:gap-1 md:py-6">
-                      <span className="font-mono-num text-xs font-bold text-[#ea580c] dark:text-[#fb923c]">
-                        {pain.step}
-                      </span>
-                      <h3 className="text-base font-extrabold text-stone-900 md:text-sm lg:text-base dark:text-white">
-                        {pain.area}
-                      </h3>
-                    </div>
-
-                    {/* Antes: parches sueltos */}
-                    <div className="px-5 py-3 md:border-l md:border-stone-200/90 md:bg-[#faf7f2] md:px-6 md:py-6 dark:md:border-white/10 dark:md:bg-[#0d0d0e]">
-                      <span className="mb-1 block text-[11px] font-semibold text-stone-500 md:hidden dark:text-stone-400">
-                        Operando por partes:
-                      </span>
-                      <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                        {pain.fragmented}
-                      </p>
-                    </div>
-
-                    {/* Después: Foxmart conectado */}
-                    <div className="mx-4 mb-5 rounded-xl border border-stone-200/90 bg-[#f6efe6]/65 px-4 py-3.5 md:m-0 md:rounded-none md:border-0 md:border-l md:border-stone-200/90 md:bg-white md:px-6 md:py-6 dark:border-white/10 dark:bg-white/[0.05] dark:md:bg-[#181716]">
-                      <span className="mb-1 block text-[11px] font-bold text-[#ea580c] md:hidden dark:text-[#fb923c]">
-                        Con Foxmart:
-                      </span>
-                      <p className="flex items-start gap-2 text-sm font-bold text-stone-900 dark:text-white">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#f26419]"
-                          aria-hidden="true"
-                        />
-                        <span>{pain.outcomeTitle}</span>
-                      </p>
-                      <p className="mt-1 pl-6 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-                        {pain.outcomeDetail}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Pie del tablero */}
-              <div className="flex flex-col justify-between gap-2 border-t border-stone-200 bg-[#f5efe6]/75 px-5 py-3.5 text-xs text-stone-600 sm:flex-row sm:items-center sm:px-6 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-400">
-                <span>
-                  Reemplaza hojas de cálculo, libretas de cobro, catálogos en PDF
-                  y cajas desconectadas.
-                </span>
-                <a
-                  href="#capturas"
-                  className="font-bold text-[#ea580c] hover:underline dark:text-[#fb923c]"
-                >
-                  Ver pantallas reales en operación ↓
-                </a>
-              </div>
-            </div>
+            <OperationsLiveCompare />
           </div>
         </section>
 

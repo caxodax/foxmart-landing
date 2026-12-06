@@ -32,12 +32,21 @@ export interface IndustryItem {
   icon: IconName;
 }
 
+export interface FlowNode {
+  label: string;
+  tag: string;
+}
+
 export interface PainPoint {
   step: string;
-  area: string;
-  fragmented: string;
-  outcomeTitle: string;
-  outcomeDetail: string;
+  trigger: string;
+  hint: string;
+  brokenNodes: [FlowNode, FlowNode, FlowNode];
+  brokenStat: string;
+  brokenCaption: string;
+  syncedNodes: [FlowNode, FlowNode, FlowNode];
+  syncedStat: string;
+  syncedCaption: string;
 }
 
 export interface FaqItem {
@@ -49,39 +58,79 @@ export interface FaqItem {
 export const PAIN_POINTS: PainPoint[] = [
   {
     step: "01",
-    area: "Inventario y canales",
-    fragmented:
-      "Vendes en mostrador y por WhatsApp o web al mismo tiempo; terminas ofreciendo productos agotados o contando estantes a mano.",
-    outcomeTitle: "Un solo stock en tiempo real.",
-    outcomeDetail:
-      "Cada venta física, pedido online o traslado entre sucursales descuenta existencias al instante.",
+    trigger: "Entra una venta",
+    hint: "Mostrador + tienda online",
+    brokenNodes: [
+      { label: "Caja vende último par", tag: "Local" },
+      { label: "Excel sin actualizar", tag: "Desfase" },
+      { label: "Web lo vuelve a vender", tag: "Quiebre" },
+    ],
+    brokenStat: "45 min",
+    brokenCaption: "perdidos contando estantes a mano",
+    syncedNodes: [
+      { label: "Venta en caja (−1 ud)", tag: "Registrado" },
+      { label: "Stock central en vivo", tag: "18 uds" },
+      { label: "Web y sedes al día", tag: "Sincronizado" },
+    ],
+    syncedStat: "0.2 seg",
+    syncedCaption: "existencias exactas en cada canal",
   },
   {
     step: "02",
-    area: "Precios y divisas",
-    fragmented:
-      "Compras mercancía en una moneda y cobras en otra; rehacer listas a mano frena la fila y deja pérdidas por redondeo.",
-    outcomeTitle: "Conversión automática al cobrar.",
-    outcomeDetail:
-      "Cobras en moneda local, divisas o pagos mixtos con tasas al día y sin tocar calculadora.",
+    trigger: "Cambia la divisa",
+    hint: "Precios y cobros mixtos",
+    brokenNodes: [
+      { label: "Cambia tasa del día", tag: "Manual" },
+      { label: "Calculadora en caja", tag: "Fila lenta" },
+      { label: "Lista PDF desfasada", tag: "Pérdida" },
+    ],
+    brokenStat: "−8% margen",
+    brokenCaption: "fuga en redondeos y precios viejos",
+    syncedNodes: [
+      { label: "Tasa actualizada sola", tag: "Automático" },
+      { label: "Catálogo y caja al día", tag: "Exacto" },
+      { label: "Efectivo + pago local", tag: "Cuadrado" },
+    ],
+    syncedStat: "5 seg",
+    syncedCaption: "cobro multimoneda sin calculadora",
   },
   {
     step: "03",
-    area: "Pedidos y créditos",
-    fragmented:
-      "Pedidos dispersos en chats, comandas incompletas y cuentas por cobrar anotadas en hojas aparte que nadie cruza.",
-    outcomeTitle: "Flujo conectado de punta a punta.",
-    outcomeDetail:
-      "El pedido entra listo para preparar o despachar y cada crédito o abono queda ligado al cliente.",
+    trigger: "Pedido o crédito",
+    hint: "Entregas y cuentas claras",
+    brokenNodes: [
+      { label: "38 chats pendientes", tag: "Disperso" },
+      { label: "Pedido incompleto", tag: "Retraso" },
+      { label: "Abono en cuaderno", tag: "Olvidado" },
+    ],
+    brokenStat: "Caos diario",
+    brokenCaption: "pedidos sueltos y saldos sin cruzar",
+    syncedNodes: [
+      { label: "Pedido web directo", tag: "Completo" },
+      { label: "Cocina o ruta activa", tag: "En curso" },
+      { label: "Crédito en su ficha", tag: "Al día" },
+    ],
+    syncedStat: "0 pérdidas",
+    syncedCaption: "trazabilidad del pedido al cobro",
   },
   {
     step: "04",
-    area: "Cierres y margen",
-    fragmented:
-      "Horas cuadrando turnos por la noche y semanas adivinando qué tienda, vendedor o categoría realmente deja ganancia.",
-    outcomeTitle: "Arqueo rápido y utilidad clara.",
-    outcomeDetail:
-      "Cierras turno en minutos y consultas ventas, rotación y márgenes por sede desde tu teléfono.",
+    trigger: "Cierre de noche",
+    hint: "Arqueo y utilidad real",
+    brokenNodes: [
+      { label: "Facturas y vouchers", tag: "A mano" },
+      { label: "Cruzar hojas por sede", tag: "Descuadre" },
+      { label: "Utilidad a ciegas", tag: "Tarde" },
+    ],
+    brokenStat: "2+ horas",
+    brokenCaption: "cada noche cuadrando cuentas",
+    syncedNodes: [
+      { label: "Turno cerrado en caja", tag: "Verificado" },
+      { label: "Consolidado por sede", tag: "En vivo" },
+      { label: "Margen neto en celular", tag: "Claro" },
+    ],
+    syncedStat: "2 min",
+    syncedCaption: "cierre cuadrado desde donde estés",
   },
 ];
 

@@ -97,6 +97,20 @@ html.dark body {
   animation: valuePop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes stepProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-step-progress {
+  transform-origin: left;
+  animation: stepProgress 4800ms linear forwards;
+}
+
 :focus-visible {
   outline: 2px solid #f26419;
   outline-offset: 2px;
@@ -108,7 +122,8 @@ html.dark body {
   }
 
   .animate-panel-in,
-  .animate-value-pop {
+  .animate-value-pop,
+  .animate-step-progress {
     animation: none !important;
   }
 }
