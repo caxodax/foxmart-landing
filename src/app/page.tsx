@@ -1,4 +1,4 @@
-import { ExternalLink, MessageCircle } from "lucide-react";
+import { Check, ExternalLink, MessageCircle } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcase";
@@ -209,18 +209,48 @@ export default function HomePage() {
         {/* 3. BLOQUE CARBÓN (#141416) — Capturas Reales en Producción */}
         <section
           id="capturas"
-          className="scroll-mt-20 bg-[#141416] py-20 text-white sm:py-24 dark:border-y dark:border-white/10 dark:bg-[#0d0d0e]"
+          className="relative scroll-mt-20 overflow-hidden bg-[#141416] py-20 text-white sm:py-24 dark:border-y dark:border-white/10 dark:bg-[#0d0d0e]"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
-                Así opera Foxmart hoy en negocios reales.
-              </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-stone-300">
-                Pantallas reales de comercios activos. Pulsa ampliar para
-                revisar el menú digital, los modificadores de cocina y el
-                rastreo de pedidos.
-              </p>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(242,100,25,0.14),transparent_65%)]"
+          />
+
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Comercios reales en producción
+                </div>
+                <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
+                  Así vende un negocio real cuando conecta todo en Foxmart.
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-300 sm:text-base">
+                  Explora tiendas activas hoy: cómo compran tus clientes desde
+                  el teléfono, cómo sube cada orden y cómo evitas colapsar tu
+                  WhatsApp.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 lg:shrink-0">
+                {[
+                  "0% comisión por venta",
+                  "Tu propia marca y dominio",
+                  "Multimoneda en vivo",
+                ].map((chip) => (
+                  <span
+                    key={chip}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-stone-200 sm:px-3 sm:py-1.5 sm:text-xs"
+                  >
+                    <Check
+                      className="h-3.5 w-3.5 text-emerald-400"
+                      aria-hidden="true"
+                    />
+                    {chip}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="mt-9">
