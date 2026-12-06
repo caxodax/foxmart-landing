@@ -271,11 +271,6 @@ export const ADDON_MODULES: ModuleItem[] = [
   },
 ];
 
-export const ALL_SHOWCASE_MODULES: ModuleItem[] = [
-  ...CORE_MODULES,
-  ...ADDON_MODULES,
-];
-
 export const ONBOARDING_STEPS = [
   {
     step: "01",

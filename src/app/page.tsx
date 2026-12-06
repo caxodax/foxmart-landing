@@ -1,7 +1,6 @@
-import { Check, ExternalLink, MessageCircle } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
-import { InteractiveModuleShowcase } from "@/components/InteractiveModuleShowcase";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
@@ -74,12 +73,6 @@ export default function HomePage() {
               className="transition hover:text-stone-950 dark:hover:text-white"
             >
               Capturas
-            </a>
-            <a
-              href="#modulos"
-              className="transition hover:text-stone-950 dark:hover:text-white"
-            >
-              Módulos
             </a>
             <a
               href="#industrias"
@@ -206,51 +199,26 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. BLOQUE CARBÓN (#141416) — Capturas Reales en Producción */}
+        {/* 3. CREMA ARENA (#F2EAE0) — Doble Vitrina Real en Producción */}
         <section
           id="capturas"
-          className="relative scroll-mt-20 overflow-hidden bg-[#141416] py-20 text-white sm:py-24 dark:border-y dark:border-white/10 dark:bg-[#0d0d0e]"
+          className="scroll-mt-20 border-t border-stone-200/90 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(242,100,25,0.14),transparent_65%)]"
-          />
-
-          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-              <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Comercios reales en producción
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-2xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+                  Negocios reales vendiendo hoy
                 </div>
-                <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
-                  Así vende un negocio real cuando conecta todo en Foxmart.
+                <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
+                  Dos rubros distintos, la misma fluidez para vender.
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-300 sm:text-base">
-                  Explora tiendas activas hoy: cómo compran tus clientes desde
-                  el teléfono, cómo sube cada orden y cómo evitas colapsar tu
-                  WhatsApp.
-                </p>
               </div>
-
-              <div className="flex flex-wrap gap-2 lg:shrink-0">
-                {[
-                  "0% comisión por venta",
-                  "Tu propia marca y dominio",
-                  "Multimoneda en vivo",
-                ].map((chip) => (
-                  <span
-                    key={chip}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-stone-200 sm:px-3 sm:py-1.5 sm:text-xs"
-                  >
-                    <Check
-                      className="h-3.5 w-3.5 text-emerald-400"
-                      aria-hidden="true"
-                    />
-                    {chip}
-                  </span>
-                ))}
-              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+                Toca cualquier pantalla para ampliar cómo compran y rastrean sus
+                pedidos los clientes reales en Foxmart.
+              </p>
             </div>
 
             <div className="mt-9">
@@ -259,30 +227,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. CREMA ARENA (#F2EAE0) — Módulos del Sistema */}
-        <section
-          id="modulos"
-          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                Empiezas con la base y activas módulos cuando tu operación los pida.
-              </h2>
-              <p className="mt-2.5 text-base text-stone-700 dark:text-stone-300">
-                Selecciona cada área para ver cómo resuelve el trabajo diario de
-                tu equipo.
-              </p>
-            </div>
-
-            <InteractiveModuleShowcase />
-          </div>
-        </section>
-
-        {/* 5. BLANCO PURO (#FFFFFF) — Rubros y Puesta en Marcha */}
+        {/* 4. BLANCO PURO (#FFFFFF) — Rubros y Puesta en Marcha */}
         <section
           id="industrias"
-          className="scroll-mt-20 border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
+          className="scroll-mt-20 border-t border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
@@ -293,7 +241,7 @@ export default function HomePage() {
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.title}
-                  className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#f7f2ea] p-6 transition hover:border-[#f26419]/50 hover:shadow-md dark:border-white/10 dark:bg-[#141416] dark:hover:border-[#f26419]/50"
+                  className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#f7f2ea] p-6 transition hover:border-[#f26419]/50 hover:shadow-md dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-[#f26419]/50"
                 >
                   <div>
                     <div className="flex items-center gap-3">
@@ -366,20 +314,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. CREMA ARENA (#F2EAE0) — Cotizador Modular Interactivo */}
+        {/* 5. CREMA ARENA (#F2EAE0) — Cotizador Modular Interactivo */}
         <section
           id="cotizar"
-          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
+          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ModuleQuoteBuilder />
           </div>
         </section>
 
-        {/* 7. BLANCO PURO (#FFFFFF) — Preguntas Frecuentes */}
+        {/* 6. BLANCO PURO (#FFFFFF) — Preguntas Frecuentes */}
         <section
           id="faq"
-          className="scroll-mt-20 bg-white py-16 sm:py-20 dark:bg-[#0d0d0e]"
+          className="scroll-mt-20 bg-white py-16 sm:py-20 dark:bg-[#141416]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -401,7 +349,7 @@ export default function HomePage() {
       </main>
 
       {/* FOOTER CREMA ARENA (#F2EAE0) */}
-      <footer className="border-t border-stone-300/80 bg-[#f2eae0] py-10 text-xs text-stone-700 dark:border-white/10 dark:bg-[#141416] dark:text-stone-400">
+      <footer className="border-t border-stone-300/80 bg-[#f2eae0] py-10 text-xs text-stone-700 dark:border-white/10 dark:bg-[#0d0d0e] dark:text-stone-400">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
             <img
@@ -450,10 +398,10 @@ export default function HomePage() {
               Capturas
             </a>
             <a
-              href="#modulos"
+              href="#industrias"
               className="hover:text-stone-950 dark:hover:text-white"
             >
-              Módulos
+              Rubros
             </a>
             <a
               href="#cotizar"
