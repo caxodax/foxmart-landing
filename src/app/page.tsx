@@ -161,13 +161,13 @@ export default function HomePage() {
             </div>
 
             {/* Franja de 4 pilares universales */}
-            <div className="mt-12 grid gap-6 border-t border-stone-300/80 pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 dark:border-white/10">
+            <div className="mt-10 grid gap-6 border-t border-stone-300/80 pt-6 sm:grid-cols-2 lg:mt-11 lg:grid-cols-4 dark:border-white/10">
               {PROOF_COLUMNS.map((col) => (
                 <div
                   key={col.title}
-                  className="border-l-2 border-[#f26419] pl-4"
+                  className="pillar-hover group border-l-2 border-[#f26419] py-2.5 pr-3 pl-4 transition-colors duration-300 hover:bg-stone-900/[0.025] dark:hover:bg-white/[0.03]"
                 >
-                  <h2 className="text-sm font-bold text-stone-900 dark:text-white">
+                  <h2 className="text-sm font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
                     {col.title}
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-stone-700 dark:text-stone-400">

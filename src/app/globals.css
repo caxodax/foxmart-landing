@@ -111,6 +111,43 @@ html.dark body {
   animation: stepProgress 4800ms linear forwards;
 }
 
+.pillar-hover {
+  position: relative;
+}
+
+.pillar-hover::before,
+.pillar-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ea580c, #f26419, #fb923c);
+  transform: scaleX(0);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+html.dark .pillar-hover::before,
+html.dark .pillar-hover::after {
+  background: linear-gradient(90deg, #f26419, #fb923c, #fdba74);
+}
+
+.pillar-hover::before {
+  top: 0;
+  transform-origin: left;
+}
+
+.pillar-hover::after {
+  bottom: 0;
+  transform-origin: right;
+}
+
+.pillar-hover:hover::before,
+.pillar-hover:hover::after {
+  transform: scaleX(1);
+}
+
 :focus-visible {
   outline: 2px solid #f26419;
   outline-offset: 2px;
@@ -125,5 +162,10 @@ html.dark body {
   .animate-value-pop,
   .animate-step-progress {
     animation: none !important;
+  }
+
+  .pillar-hover::before,
+  .pillar-hover::after {
+    transition: none !important;
   }
 }
