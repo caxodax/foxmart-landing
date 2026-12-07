@@ -165,12 +165,12 @@ export default function HomePage() {
               {PROOF_COLUMNS.map((col) => (
                 <div
                   key={col.title}
-                  className="pillar-hover group border-l-2 border-[#f26419] py-2.5 pr-3 pl-4 transition-colors duration-300 hover:bg-stone-900/[0.025] dark:hover:bg-white/[0.03]"
+                  className="pillar-hover group border-l-2 border-[#f26419] py-2.5 pr-3 pl-4 transition-colors duration-300 hover:bg-stone-900/[0.025]"
                 >
-                  <h2 className="text-sm font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
+                  <h2 className="relative z-10 text-sm font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
                     {col.title}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-700 dark:text-stone-400">
+                  <p className="relative z-10 mt-1 text-xs leading-relaxed text-stone-700 transition-colors duration-300 dark:text-stone-400 dark:group-hover:text-stone-200">
                     {col.detail}
                   </p>
                 </div>
