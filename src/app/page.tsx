@@ -170,7 +170,7 @@ export default function HomePage() {
                   <h2 className="relative z-10 text-sm font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
                     {col.title}
                   </h2>
-                  <p className="relative z-10 mt-1 text-xs leading-relaxed text-stone-700 transition-colors duration-300 dark:text-stone-400 dark:group-hover:text-stone-200">
+                  <p className="relative z-10 mt-1 text-xs leading-relaxed text-stone-700 transition-colors duration-300 dark:text-white">
                     {col.detail}
                   </p>
                 </div>
