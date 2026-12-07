@@ -17,23 +17,23 @@ export type IconName =
   | "file-text"
   | "globe";
 
+export type BranchTier = "1" | "2-5" | "6+";
+
 export interface ModuleItem {
   id: string;
-  tabLabel: string;
   name: string;
   tagline: string;
-  description: string;
-  highlights: string[];
   icon: IconName;
-  badge: string;
 }
 
-export interface IndustryItem {
+export interface IndustryPreset {
+  id: "retail" | "food" | "distribution";
+  shortLabel: string;
   title: string;
-  subtitle: string;
-  description: string;
-  recommendedModules: string[];
-  ctaLabel: string;
+  summary: string;
+  defaultBranches: BranchTier;
+  defaultAddons: string[];
+  includedTags: string[];
   icon: IconName;
 }
 
@@ -145,32 +145,38 @@ export const PAIN_POINTS: PainPoint[] = [
   },
 ];
 
-export const INDUSTRIES: IndustryItem[] = [
+export const INDUSTRY_PRESETS: IndustryPreset[] = [
   {
-    title: "Tiendas y Retail",
-    subtitle: "Físico + Online sincronizado",
-    description:
-      "Cobra rápido en mostrador y vende 24/7 desde tu propia tienda online (accesible como app desde el celular), sin pagar comisiones por pedido.",
-    recommendedModules: ["Punto de Venta", "Tienda Online y App", "Inventario"],
-    ctaLabel: "Cotizar para mi tienda",
+    id: "retail",
+    shortLabel: "Tienda / Retail",
+    title: "Tiendas, Retail y Showroom",
+    summary:
+      "Cobra rápido en mostrador y vende 24/7 desde tu propia tienda online con stock sincronizado y 0% comisión.",
+    defaultBranches: "1",
+    defaultAddons: [],
+    includedTags: ["1 sede", "Núcleo base completo"],
     icon: "shopping-bag",
   },
   {
+    id: "food",
+    shortLabel: "Restaurante / Café",
     title: "Restaurantes, Cafés y Delivery",
-    subtitle: "Cocina, combos y entregas",
-    description:
-      "Envía comandas directo a pantalla de cocina en vivo, arma combos con modificadores por plato y divide cuentas por mesero.",
-    recommendedModules: ["Cocina en vivo", "Punto de Venta", "Delivery"],
-    ctaLabel: "Cotizar para mi restaurante",
+    summary:
+      "Menú con extras y modificadores, pantalla de cocina en vivo y entregas rastreadas puerta a puerta.",
+    defaultBranches: "1",
+    defaultAddons: ["food-service", "delivery"],
+    includedTags: ["1 sede", "+ Cocina en vivo", "+ Delivery"],
     icon: "utensils",
   },
   {
+    id: "distribution",
+    shortLabel: "Distribuidora / Sedes",
     title: "Distribuidoras y Multi-sucursal",
-    subtitle: "Control total entre sedes",
-    description:
-      "Administra múltiples sucursales, transfiere mercancía entre tiendas, controla cuentas por cobrar/pagar y mide comisiones de vendedores.",
-    recommendedModules: ["Multi-sucursal", "Créditos y Proveedores", "Vendedores"],
-    ctaLabel: "Cotizar para mi empresa",
+    summary:
+      "Control de varias sedes, traslados de mercancía, cuentas por cobrar/pagar y comisiones de vendedores.",
+    defaultBranches: "2-5",
+    defaultAddons: ["credit-payables"],
+    includedTags: ["2–5 sedes", "+ Créditos y Nómina"],
     icon: "building",
   },
 ];
@@ -178,47 +184,20 @@ export const INDUSTRIES: IndustryItem[] = [
 export const CORE_MODULES: ModuleItem[] = [
   {
     id: "storefront",
-    tabLabel: "Tienda y App",
-    badge: "Núcleo incluido",
     name: "Tienda Online + App en el celular",
     tagline: "Tu propio canal de ventas sin comisiones",
-    description:
-      "Catálogo web rápido que tus clientes guardan como una app en su teléfono sin complicaciones, con variantes, carrito, seguimiento de pedidos y métodos de pago locales.",
-    highlights: [
-      "Pagos por transferencia, QR, tarjeta o contraentrega configurables",
-      "Rastreo en vivo del estado del pedido para el cliente",
-      "Se instala directo desde el navegador sin depender de tiendas de apps",
-    ],
     icon: "smartphone",
   },
   {
     id: "pos",
-    tabLabel: "Caja y Turnos",
-    badge: "Núcleo incluido",
     name: "Punto de Venta (Caja) y Turnos",
     tagline: "Cobro ágil en mostrador sin filas",
-    description:
-      "Interfaz diseñada para cobrar en segundos con apertura y cierre de turnos, pagos combinados en una o varias monedas y descuento inmediato de stock.",
-    highlights: [
-      "Control estricto de apertura, arqueo y cierre de caja",
-      "Cobro combinado (efectivo, tarjeta, transferencia, divisa)",
-      "Descuento automático de inventario por variante",
-    ],
     icon: "store",
   },
   {
     id: "inventory",
-    tabLabel: "Inventario",
-    badge: "Núcleo incluido",
     name: "Inventario y Multi-sucursal",
     tagline: "Stock real por cada sede",
-    description:
-      "Controla productos, categorías, alertas de inventario bajo y transferencias entre tus sucursales o almacenes desde un solo panel.",
-    highlights: [
-      "Alertas tempranas antes de quedarte sin stock",
-      "Transferencias auditadas entre sucursales y bodegas",
-      "Precios y multimoneda sincronizados en todo el catálogo",
-    ],
     icon: "boxes",
   },
 ];
@@ -226,47 +205,20 @@ export const CORE_MODULES: ModuleItem[] = [
 export const ADDON_MODULES: ModuleItem[] = [
   {
     id: "food-service",
-    tabLabel: "Cocina en vivo",
-    badge: "Módulo activable",
     name: "Cocina en vivo y Comandas",
     tagline: "Para restaurantes, cafés y comida rápida",
-    description:
-      "Pantalla de cocina con tickets en vivo, recuperación de órdenes, personalización de platos y combos por receta y división de cuentas.",
-    highlights: [
-      "Pantalla de comandas en tiempo real para cocina y barra",
-      "Modificadores, combos y recetas por plato",
-      "División de cuentas por mesero y validación de orden",
-    ],
     icon: "utensils",
   },
   {
     id: "delivery",
-    tabLabel: "Delivery",
-    badge: "Módulo activable",
     name: "Delivery y Flota Propia",
     tagline: "Entregas rastreadas de puerta a puerta",
-    description:
-      "Asigna repartidores propios, controla pedidos en ruta y mantén informado al cliente desde que sale de tienda hasta que recibe.",
-    highlights: [
-      "Asignación y control de repartidores propios",
-      "Estados en ruta, entregado y confirmación",
-      "Seguimiento en tiempo real para tu cliente",
-    ],
     icon: "truck",
   },
   {
     id: "credit-payables",
-    tabLabel: "Créditos y Nómina",
-    badge: "Módulo activable",
     name: "Créditos, Proveedores y Nómina",
     tagline: "Control financiero y de equipo en multimoneda",
-    description:
-      "Administra ventas a crédito y abonos de clientes, deudas con proveedores, comisiones de vendedores y recibos de nómina en un solo lugar.",
-    highlights: [
-      "Cuentas por cobrar y abonos en bolívares o divisas",
-      "Control de pagos pendientes a proveedores",
-      "Comisiones por vendedor y recibos de nómina",
-    ],
     icon: "wallet",
   },
 ];
@@ -275,23 +227,23 @@ export const ONBOARDING_STEPS = [
   {
     step: "01",
     timeframe: "Día 1",
-    title: "Diagnóstico rápido",
+    title: "Diagnóstico operativo",
     description:
-      "Revisamos cómo vendes hoy y seleccionamos únicamente los módulos que tu operación necesita.",
+      "Revisamos cómo vendes hoy y activamos únicamente los módulos que tu negocio necesita.",
   },
   {
     step: "02",
-    timeframe: "24–48 horas",
-    title: "Configuración y carga",
+    timeframe: "24–48 h",
+    title: "Catálogo, moneda y marca",
     description:
-      "Adaptamos tu catálogo, sucursales, tasas, métodos de pago y dominio propio.",
+      "Cargamos tus productos, sucursales, tasas de cambio, pagos locales y dominio propio.",
   },
   {
     step: "03",
-    timeframe: "En producción",
-    title: "Arranque con tu equipo",
+    timeframe: "Día 3",
+    title: "Equipo vendiendo en vivo",
     description:
-      "Capacitamos a tu personal y sales a vender en físico y online en días, no en meses.",
+      "Capacitamos a tus cajeros y sales a cobrar en físico y online sin frenar tu operación.",
   },
 ];
 

@@ -2,16 +2,11 @@ import { ExternalLink, MessageCircle } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
-import { ModuleIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
 import { OperationsLiveCompare } from "@/components/OperationsLiveCompare";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
-import {
-  INDUSTRIES,
-  ONBOARDING_STEPS,
-} from "@/data/modules";
 
 const DEMO_WHATSAPP_URL = buildWhatsappUrl(
   "Hola, quiero solicitar una demo en vivo de Foxmart para mi negocio.",
@@ -227,102 +222,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. BLANCO PURO (#FFFFFF) — Rubros y Puesta en Marcha */}
-        <section
-          id="industrias"
-          className="scroll-mt-20 border-t border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-              Adaptado a cómo vende cada rubro
-            </h2>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {INDUSTRIES.map((ind) => (
-                <div
-                  key={ind.title}
-                  className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#f7f2ea] p-6 transition hover:border-[#f26419]/50 hover:shadow-md dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-[#f26419]/50"
-                >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25">
-                        <ModuleIcon name={ind.icon} className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="text-base font-bold text-stone-900 dark:text-white">
-                          {ind.title}
-                        </h3>
-                        <p className="text-xs font-medium text-[#ea580c] dark:text-[#fb923c]">
-                          {ind.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                      {ind.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-stone-300/70 pt-4 dark:border-white/10">
-                    <p className="text-xs text-stone-500 dark:text-stone-400">
-                      Incluye: {ind.recommendedModules.join(", ")}
-                    </p>
-                    <a
-                      href={buildWhatsappUrl(
-                        `Hola, quiero cotizar Foxmart para mi negocio (${ind.title}).`,
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2.5 inline-block text-sm font-bold text-[#ea580c] underline-offset-4 hover:underline dark:text-[#fb923c]"
-                    >
-                      {ind.ctaLabel}
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Puesta en marcha 01 - 02 - 03 */}
-            <div className="mt-16 border-t border-stone-200 pt-14 dark:border-white/10">
-              <h3 className="text-xl font-bold text-stone-900 dark:text-white">
-                Puesta en marcha en días, no en meses
-              </h3>
-
-              <div className="mt-6 grid gap-6 md:grid-cols-3">
-                {ONBOARDING_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="border-t-2 border-[#f26419] pt-4"
-                  >
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-mono-num text-sm font-extrabold text-[#ea580c] dark:text-[#fb923c]">
-                        {item.step}
-                      </span>
-                      <span className="rounded bg-[#f7f2ea] px-2.5 py-0.5 text-xs font-semibold text-[#ea580c] dark:bg-[#f26419]/15 dark:text-[#fb923c]">
-                        {item.timeframe}
-                      </span>
-                    </div>
-                    <h4 className="mt-2 text-base font-bold text-stone-900 dark:text-white">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. CREMA ARENA (#F2EAE0) — Cotizador Modular Interactivo */}
-        <section
-          id="cotizar"
-          className="scroll-mt-20 border-b border-stone-300/70 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ModuleQuoteBuilder />
-          </div>
-        </section>
+        {/* 4 y 5. BLANCO (#FFFFFF) + CREMA ARENA (#F2EAE0) — Rubros interactivos conectados al Cotizador */}
+        <ModuleQuoteBuilder />
 
         {/* 6. BLANCO PURO (#FFFFFF) — Preguntas Frecuentes */}
         <section
