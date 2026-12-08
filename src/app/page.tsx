@@ -96,7 +96,7 @@ export default function HomePage() {
               href={DEMO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-2 text-xs font-bold text-white shadow-sm shadow-[#16A34A]/25 transition hover:bg-[#15803D] sm:px-4 sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#f26419] px-3 py-2 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] sm:px-4 sm:text-sm"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               Solicitar demo
@@ -133,7 +133,7 @@ export default function HomePage() {
                     href={DEMO_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#16A34A]/25 transition hover:bg-[#15803D] active:scale-[0.99]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
                   >
                     <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                     Solicitar demo en vivo

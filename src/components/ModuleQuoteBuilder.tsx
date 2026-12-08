@@ -239,7 +239,7 @@ export function ModuleQuoteBuilder() {
                         className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all duration-150 active:scale-[0.99] ${
                           active
                             ? "border-[#f26419] bg-orange-50/70 shadow-sm dark:bg-[#f26419]/15"
-                            : "border-stone-200 bg-[#faf8f5]/60 hover:border-stone-300 hover:bg-white dark:border-white/12 dark:bg-white/[0.02] dark:hover:border-white/25"
+                            : "border-stone-200 bg-[#faf8f5]/60 hover:border-stone-300 hover:bg-white dark:border-white/12 dark:bg-white/[0.02] dark:hover:border-white/25 dark:hover:bg-white/[0.06]"
                         }`}
                       >
                         <div className="flex items-center gap-3.5">
@@ -302,7 +302,7 @@ export function ModuleQuoteBuilder() {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="Ej. Café Central / Tienda Nova"
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419]"
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419] dark:focus:bg-[#19191d]"
                     />
                   </div>
                   <div>
@@ -319,7 +319,7 @@ export function ModuleQuoteBuilder() {
                       value={countryCurrency}
                       onChange={(e) => setCountryCurrency(e.target.value)}
                       placeholder="Ej. Colombia · COP / USD"
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419]"
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419] dark:focus:bg-[#19191d]"
                     />
                   </div>
                 </div>
