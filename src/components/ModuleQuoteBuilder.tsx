@@ -76,8 +76,6 @@ export function ModuleQuoteBuilder() {
   );
 
   const quoteMessage = quoteLines.join("\n");
-  const demoMessage =
-    "Hola, quiero solicitar una demo en vivo de Foxmart para mi negocio.";
 
   return (
     <>
@@ -394,7 +392,7 @@ export function ModuleQuoteBuilder() {
                   )}
                 </div>
 
-                <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                <div className="mt-6 border-t border-white/10 pt-5">
                   <a
                     href={buildWhatsappUrl(quoteMessage)}
                     target="_blank"
@@ -403,15 +401,6 @@ export function ModuleQuoteBuilder() {
                   >
                     <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                     Enviar cotización por WhatsApp
-                  </a>
-                  <a
-                    href={buildWhatsappUrl(demoMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-stone-100 transition hover:border-[#25D366]/50 hover:bg-[#16A34A]/15 hover:text-white"
-                  >
-                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
-                    Solo agendar demo de 15 min
                   </a>
                 </div>
               </div>
