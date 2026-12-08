@@ -5,48 +5,54 @@ import { Check, MessageCircle } from "lucide-react";
 import {
   ADDON_MODULES,
   CORE_MODULES,
-  INDUSTRY_PRESETS,
-  ONBOARDING_STEPS,
+  PHONE_SHOWCASE_SLIDES,
   type BranchTier,
-  type IndustryPreset,
+  type PhoneSlide,
 } from "@/data/modules";
 import { buildWhatsappUrl } from "@/config/site";
 import { ModuleIcon } from "./ModuleIcon";
+import { PhoneShowcaseMockup } from "./PhoneShowcaseMockup";
 
 export function ModuleQuoteBuilder() {
-  const [activePresetId, setActivePresetId] = useState<
-    IndustryPreset["id"] | null
-  >(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [appliedProfileLabel, setAppliedProfileLabel] = useState<string | null>(
+    null,
+  );
   const [branches, setBranches] = useState<BranchTier>("1");
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [businessName, setBusinessName] = useState("");
   const [countryCurrency, setCountryCurrency] = useState("");
 
-  const applyPreset = (preset: IndustryPreset, scrollToQuote: boolean) => {
-    setActivePresetId(preset.id);
-    setBranches(preset.defaultBranches);
-    setSelectedAddons([...preset.defaultAddons]);
-    if (scrollToQuote) {
-      document
-        .getElementById("cotizar")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const activeSlide = PHONE_SHOWCASE_SLIDES[activeSlideIndex];
+
+  const applySlideToQuote = (slide: PhoneSlide) => {
+    setAppliedProfileLabel(slide.presetLabel);
+    setBranches(slide.defaultBranches);
+    setSelectedAddons([...slide.defaultAddons]);
+    document
+      .getElementById("cotizar")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const selectBranches = (option: BranchTier) => {
     setBranches(option);
-    setActivePresetId(null);
+    setAppliedProfileLabel(null);
   };
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
-    setActivePresetId(null);
+    setAppliedProfileLabel(null);
   };
 
-  const activePreset =
-    INDUSTRY_PRESETS.find((preset) => preset.id === activePresetId) ?? null;
+  const prevSlide = () =>
+    setActiveSlideIndex(
+      (i) => (i - 1 + PHONE_SHOWCASE_SLIDES.length) % PHONE_SHOWCASE_SLIDES.length,
+    );
+  const nextSlide = () =>
+    setActiveSlideIndex((i) => (i + 1) % PHONE_SHOWCASE_SLIDES.length);
+
   const selectedModules = ADDON_MODULES.filter((m) =>
     selectedAddons.includes(m.id),
   );
@@ -58,7 +64,7 @@ export function ModuleQuoteBuilder() {
   const quoteLines = ["Hola, quiero cotizar Foxmart y agendar una demo."];
   if (cleanName) quoteLines.push(`• Negocio: ${cleanName}`);
   if (cleanRegion) quoteLines.push(`• País / moneda: ${cleanRegion}`);
-  if (activePreset) quoteLines.push(`• Rubro: ${activePreset.title}`);
+  if (appliedProfileLabel) quoteLines.push(`• Perfil: ${appliedProfileLabel}`);
   quoteLines.push(`• Sucursales: ${branches}`);
   quoteLines.push(
     "• Núcleo base: Tienda Online y App + Punto de Venta + Inventario + Multimoneda",
@@ -75,119 +81,98 @@ export function ModuleQuoteBuilder() {
 
   return (
     <>
-      {/* 4. BLANCO PURO (#FFFFFF) — Rubros interactivos + Riel de arranque */}
+      {/* 4. BLANCO PURO (#FFFFFF) — Vitrina móvil interactiva por rubros */}
       <section
         id="industrias"
         className="scroll-mt-20 border-t border-b border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
-          {/* Izquierda: Promesa + Riel vertical de 3 días */}
-          <div className="lg:col-span-5">
-            <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-              Se adapta a tu rubro y arranca en días.
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          {/* Izquierda: Lista interactiva de 5 vistas + CTA contextual al cotizador */}
+          <div className="min-w-0 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#faf7f2] px-3 py-1 text-xs font-semibold text-[#ea580c] dark:border-[#f26419]/30 dark:bg-[#0d0d0e] dark:text-[#fb923c]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+              Foxmart en tu teléfono
+            </div>
+
+            <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
+              Un solo sistema. Adaptado a cómo vende cada negocio.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              Toca el perfil más cercano a tu negocio para precargar los módulos
-              sugeridos en el cotizador de abajo.
+              Explora cada vista dentro del teléfono para ver cómo opera Foxmart
+              en distintos rubros y en tu día a día.
             </p>
 
-            <div className="relative mt-7 space-y-5 pl-6">
-              <span
-                aria-hidden="true"
-                className="absolute top-2 bottom-2 left-[6px] border-l border-stone-300 dark:border-white/15"
-              />
-              {ONBOARDING_STEPS.map((item) => (
-                <div key={item.step} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1.5 -left-6 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#f26419] dark:border-[#141416]"
-                  />
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-num rounded bg-[#f7f1e8] px-2 py-0.5 text-[11px] font-bold text-[#ea580c] dark:bg-[#f26419]/20 dark:text-[#fb923c]">
-                      {item.timeframe}
+            <div className="mt-6 space-y-2">
+              {PHONE_SHOWCASE_SLIDES.map((slide, idx) => {
+                const active = idx === activeSlideIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlideIndex(idx)}
+                    aria-pressed={active}
+                    className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
+                      active
+                        ? "border-[#f26419] bg-[#fdf6ef] shadow-xs dark:border-[#f26419]/70 dark:bg-[#1b1613]"
+                        : "border-stone-200/80 bg-[#faf8f4] hover:border-stone-300 hover:bg-white dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-white/25 dark:hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
+                        active
+                          ? "bg-[#f26419] text-white shadow-xs shadow-[#f26419]/25"
+                          : "bg-stone-200/75 text-stone-700 dark:bg-white/10 dark:text-stone-300"
+                      }`}
+                    >
+                      <ModuleIcon name={slide.icon} className="h-4 w-4" />
                     </span>
-                    <h3 className="text-sm font-bold text-stone-900 dark:text-white">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-300">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-stone-900 sm:text-sm dark:text-white">
+                          {slide.title}
+                        </span>
+                        <span
+                          className={`font-mono-num shrink-0 text-[11px] font-bold ${
+                            active
+                              ? "text-[#ea580c] dark:text-[#fb923c]"
+                              : "text-stone-400 dark:text-stone-500"
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">
+                        {slide.shortDesc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => applySlideToQuote(activeSlide)}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#f26419] px-5 py-2.5 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+              >
+                Cotizar este perfil ↓
+              </button>
+              <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                Arranque en 24–48 h · Sin comisiones por venta.
+              </span>
             </div>
           </div>
 
-          {/* Derecha: 3 perfiles horizontales interactivos que precargan el cotizador */}
-          <div className="space-y-3 lg:col-span-7">
-            {INDUSTRY_PRESETS.map((preset) => {
-              const active = activePresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => applyPreset(preset, true)}
-                  aria-pressed={active}
-                  className={`w-full rounded-2xl border p-5 text-left transition ${
-                    active
-                      ? "border-[#f26419] bg-[#fdf6ef] shadow-sm dark:border-[#f26419]/70 dark:bg-[#1b1613]"
-                      : "border-stone-200/90 bg-[#faf7f2] hover:border-[#f26419]/50 hover:bg-white dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-white/25"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
-                          active
-                            ? "bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25"
-                            : "bg-stone-200/80 text-stone-800 dark:bg-white/10 dark:text-stone-200"
-                        }`}
-                      >
-                        <ModuleIcon name={preset.icon} className="h-5 w-5" />
-                      </span>
-                      <h3 className="text-base font-extrabold text-stone-900 dark:text-white">
-                        {preset.title}
-                      </h3>
-                    </div>
-
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                        active
-                          ? "bg-[#f26419]/15 text-[#ea580c] dark:bg-[#f26419]/25 dark:text-[#fdba74]"
-                          : "bg-white text-stone-700 shadow-2xs dark:bg-white/10 dark:text-stone-200"
-                      }`}
-                    >
-                      {active ? (
-                        <>
-                          <Check
-                            className="h-3.5 w-3.5 stroke-[2.5]"
-                            aria-hidden="true"
-                          />
-                          <span>Cargado abajo</span>
-                        </>
-                      ) : (
-                        <span>Precargar ↓</span>
-                      )}
-                    </span>
-                  </div>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                    {preset.summary}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {preset.includedTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono-num rounded-md border border-stone-200/90 bg-white px-2 py-0.5 text-[11px] font-semibold text-stone-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-stone-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </button>
-              );
-            })}
+          {/* Derecha: Smartphone interactivo con flechas y 5 vistas */}
+          <div className="min-w-0 lg:col-span-6">
+            <PhoneShowcaseMockup
+              activeIndex={activeSlideIndex}
+              onSelect={setActiveSlideIndex}
+              onPrev={prevSlide}
+              onNext={nextSlide}
+            />
           </div>
         </div>
       </section>
@@ -205,32 +190,16 @@ export function ModuleQuoteBuilder() {
                 Arma tu configuración en 30 segundos
               </h2>
               <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">
-                El núcleo base siempre viene incluido. Parte de un perfil o
-                ajusta cada módulo a tu medida.
+                El núcleo base siempre viene incluido. Suma únicamente los
+                módulos que tu operación necesite hoy.
               </p>
 
-              {/* Atajos rápidos por rubro */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {INDUSTRY_PRESETS.map((preset) => {
-                  const active = activePresetId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => applyPreset(preset, false)}
-                      aria-pressed={active}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
-                        active
-                          ? "border-[#f26419] bg-[#f26419] text-white shadow-xs"
-                          : "border-stone-200 bg-[#faf8f5] text-stone-700 hover:border-stone-300 hover:text-stone-950 dark:border-white/12 dark:bg-white/[0.04] dark:text-stone-200 dark:hover:border-white/25"
-                      }`}
-                    >
-                      <ModuleIcon name={preset.icon} className="h-3.5 w-3.5" />
-                      <span>{preset.shortLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              {appliedProfileLabel && (
+                <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-500/30 dark:text-emerald-300">
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Base cargada: {appliedProfileLabel}</span>
+                </div>
+              )}
 
               {/* Paso 1: Sedes */}
               <div className="mt-6">
@@ -372,8 +341,8 @@ export function ModuleQuoteBuilder() {
                     </p>
                     <p className="mt-0.5 truncate text-xs text-stone-400">
                       {cleanRegion ||
-                        (activePreset
-                          ? `Perfil: ${activePreset.shortLabel}`
+                        (appliedProfileLabel
+                          ? `Perfil: ${appliedProfileLabel}`
                           : "Adaptado a tu operación actual")}
                     </p>
                   </div>

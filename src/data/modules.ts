@@ -26,15 +26,23 @@ export interface ModuleItem {
   icon: IconName;
 }
 
-export interface IndustryPreset {
-  id: "retail" | "food" | "distribution";
-  shortLabel: string;
+export type PhoneSlideId =
+  | "analytics"
+  | "retail"
+  | "food"
+  | "distribution"
+  | "tracker";
+
+export interface PhoneSlide {
+  id: PhoneSlideId;
+  icon: IconName;
   title: string;
-  summary: string;
+  shortDesc: string;
+  caption: string;
+  activeTab: "Ventas" | "Catálogo" | "Pedidos" | "Resumen";
+  presetLabel: string;
   defaultBranches: BranchTier;
   defaultAddons: string[];
-  includedTags: string[];
-  icon: IconName;
 }
 
 export interface FlowNode {
@@ -145,39 +153,67 @@ export const PAIN_POINTS: PainPoint[] = [
   },
 ];
 
-export const INDUSTRY_PRESETS: IndustryPreset[] = [
+export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
-    id: "retail",
-    shortLabel: "Tienda / Retail",
-    title: "Tiendas, Retail y Showroom",
-    summary:
-      "Cobra rápido en mostrador y vende 24/7 desde tu propia tienda online con stock sincronizado y 0% comisión.",
+    id: "analytics",
+    icon: "bar-chart",
+    title: "Ventas por hora y canales",
+    shortDesc: "Gráfica del día, canal más rentable y cierre desde tu celular.",
+    caption:
+      "Miras en qué hora y en qué canal se movió tu caja sin abrir Excel.",
+    activeTab: "Resumen",
+    presetLabel: "Control y reportes",
     defaultBranches: "1",
     defaultAddons: [],
-    includedTags: ["1 sede", "Núcleo base completo"],
+  },
+  {
+    id: "retail",
     icon: "shopping-bag",
+    title: "Ropa, calzado y variantes",
+    shortDesc: "Selector de tallas y colores con stock real por sucursal.",
+    caption:
+      "Vendes por talla, color o referencia con precio multimoneda al día.",
+    activeTab: "Catálogo",
+    presetLabel: "Tienda / Retail",
+    defaultBranches: "1",
+    defaultAddons: [],
   },
   {
     id: "food",
-    shortLabel: "Restaurante / Café",
-    title: "Restaurantes, Cafés y Delivery",
-    summary:
-      "Menú con extras y modificadores, pantalla de cocina en vivo y entregas rastreadas puerta a puerta.",
+    icon: "utensils",
+    title: "Restaurantes, cafés y cocina",
+    shortDesc: "Comandas por mesa o delivery con extras y notas a cocina.",
+    caption:
+      "Envías platos personalizados directo a cocina y cobras sin filas.",
+    activeTab: "Ventas",
+    presetLabel: "Restaurante / Café",
     defaultBranches: "1",
     defaultAddons: ["food-service", "delivery"],
-    includedTags: ["1 sede", "+ Cocina en vivo", "+ Delivery"],
-    icon: "utensils",
   },
   {
     id: "distribution",
-    shortLabel: "Distribuidora / Sedes",
-    title: "Distribuidoras y Multi-sucursal",
-    summary:
-      "Control de varias sedes, traslados de mercancía, cuentas por cobrar/pagar y comisiones de vendedores.",
+    icon: "building",
+    title: "Distribuidoras, sedes y créditos",
+    shortDesc: "Traslados entre tiendas, saldos de clientes y abonos en vivo.",
+    caption:
+      "Controlas varias sedes, cuentas por cobrar y abonos en un solo panel.",
+    activeTab: "Resumen",
+    presetLabel: "Distribuidora / Sedes",
     defaultBranches: "2-5",
     defaultAddons: ["credit-payables"],
-    includedTags: ["2–5 sedes", "+ Créditos y Nómina"],
-    icon: "building",
+  },
+  {
+    id: "tracker",
+    icon: "truck",
+    title: "Tienda propia y rastreo en vivo",
+    shortDesc:
+      "Pedidos sin comisiones y seguimiento de entrega sin saturar tu chat.",
+    caption:
+      "Tu comprador revisa el avance de su envío directo desde el teléfono.",
+    activeTab: "Pedidos",
+    presetLabel: "Tienda + Delivery",
+    defaultBranches: "1",
+    defaultAddons: ["delivery"],
   },
 ];
 
@@ -220,30 +256,6 @@ export const ADDON_MODULES: ModuleItem[] = [
     name: "Créditos, Proveedores y Nómina",
     tagline: "Control financiero y de equipo en multimoneda",
     icon: "wallet",
-  },
-];
-
-export const ONBOARDING_STEPS = [
-  {
-    step: "01",
-    timeframe: "Día 1",
-    title: "Diagnóstico operativo",
-    description:
-      "Revisamos cómo vendes hoy y activamos únicamente los módulos que tu negocio necesita.",
-  },
-  {
-    step: "02",
-    timeframe: "24–48 h",
-    title: "Catálogo, moneda y marca",
-    description:
-      "Cargamos tus productos, sucursales, tasas de cambio, pagos locales y dominio propio.",
-  },
-  {
-    step: "03",
-    timeframe: "Día 3",
-    title: "Equipo vendiendo en vivo",
-    description:
-      "Capacitamos a tus cajeros y sales a cobrar en físico y online sin frenar tu operación.",
   },
 ];
 
