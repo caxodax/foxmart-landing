@@ -157,8 +157,8 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
     id: "analytics",
     icon: "bar-chart",
-    title: "Ventas por hora y canales",
-    shortDesc: "Gráfica del día, canal más rentable y cierre desde tu celular.",
+    title: "Ventas por hora y cierre",
+    shortDesc: "Gráfica del día, canal más rentable y arqueo en vivo desde tu celular.",
     caption:
       "Miras en qué hora y en qué canal se movió tu caja sin abrir Excel.",
     activeTab: "Resumen",
@@ -169,8 +169,8 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
     id: "retail",
     icon: "shopping-bag",
-    title: "Ropa, calzado y variantes",
-    shortDesc: "Selector de tallas y colores con stock real por sucursal.",
+    title: "Caja y stock por variantes",
+    shortDesc: "Descuenta tallas y colores al cobrar con inventario real por sucursal.",
     caption:
       "Vendes por talla, color o referencia con precio multimoneda al día.",
     activeTab: "Catálogo",
@@ -181,8 +181,8 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
     id: "food",
     icon: "utensils",
-    title: "Restaurantes, cafés y cocina",
-    shortDesc: "Comandas por mesa o delivery con extras y notas a cocina.",
+    title: "Comandas y pantalla de cocina",
+    shortDesc: "Recibe mesas y pedidos con extras directo en cocina sin papel ni filas.",
     caption:
       "Envías platos personalizados directo a cocina y cobras sin filas.",
     activeTab: "Ventas",
@@ -193,8 +193,8 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
     id: "distribution",
     icon: "building",
-    title: "Distribuidoras, sedes y créditos",
-    shortDesc: "Traslados entre tiendas, saldos de clientes y abonos en vivo.",
+    title: "Multi-sucursal, traslados y créditos",
+    shortDesc: "Mueve mercancía entre sedes y controla cuentas por cobrar al centavo.",
     caption:
       "Controlas varias sedes, cuentas por cobrar y abonos en un solo panel.",
     activeTab: "Resumen",
@@ -205,11 +205,11 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   {
     id: "tracker",
     icon: "truck",
-    title: "Tienda propia y rastreo en vivo",
+    title: "Despacho y entregas en vivo",
     shortDesc:
-      "Pedidos sin comisiones y seguimiento de entrega sin saturar tu chat.",
+      "Asigna repartidores propios, confirma salidas y avisa al cliente sin saturar tu chat.",
     caption:
-      "Tu comprador revisa el avance de su envío directo desde el teléfono.",
+      "Controlas cada entrega desde que sale de tienda hasta la puerta del cliente.",
     activeTab: "Pedidos",
     presetLabel: "Tienda + Delivery",
     defaultBranches: "1",

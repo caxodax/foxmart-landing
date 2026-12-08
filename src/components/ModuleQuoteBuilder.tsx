@@ -91,15 +91,15 @@ export function ModuleQuoteBuilder() {
           <div className="min-w-0 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#faf7f2] px-3 py-1 text-xs font-semibold text-[#ea580c] dark:border-[#f26419]/30 dark:bg-[#0d0d0e] dark:text-[#fb923c]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
-              Foxmart en tu teléfono
+              Lo que controlas tú y tu equipo
             </div>
 
             <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-              Un solo sistema. Adaptado a cómo vende cada negocio.
+              Por dentro: tu caja, tus sedes y tus ganancias en el teléfono.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              Explora cada vista dentro del teléfono para ver cómo opera Foxmart
-              en distintos rubros y en tu día a día.
+              Mientras tus clientes compran arriba, tú supervisas ventas por
+              hora, stock, cocina, créditos y entregas en tiempo real.
             </p>
 
             <div className="mt-6 space-y-2">

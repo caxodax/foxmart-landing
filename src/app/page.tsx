@@ -67,13 +67,13 @@ export default function HomePage() {
               href="#capturas"
               className="transition hover:text-stone-950 dark:hover:text-white"
             >
-              Capturas
+              Tu tienda
             </a>
             <a
               href="#industrias"
               className="transition hover:text-stone-950 dark:hover:text-white"
             >
-              Rubros
+              Control móvil
             </a>
             <a
               href="#cotizar"
@@ -174,7 +174,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. BLANCO PURO (#FFFFFF) — Comparador visual en vivo: Parches vs. Foxmart */}
+        {/* 2. BLANCO PURO (#FFFFFF) — Comparador visual en vivo: Excel/WhatsApp vs. Foxmart */}
         <section
           id="problema"
           className="scroll-mt-20 border-t border-stone-200 bg-white py-16 sm:py-24 dark:border-white/10 dark:bg-[#141416]"
@@ -182,11 +182,11 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
               <h2 className="max-w-xl text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                Lo que cambia cuando dejas de operar con parches sueltos.
+                Lo que cambia cuando dejas atrás Excel, WhatsApp y sistemas aislados.
               </h2>
               <p className="max-w-xs text-sm text-stone-600 dark:text-stone-400">
-                Mira qué ocurre en tu operación diaria antes y después de
-                conectar todo.
+                Compara tu operación diaria entre herramientas sueltas y una
+                sola plataforma hecha para vender.
               </p>
             </div>
 
@@ -194,7 +194,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. CREMA ARENA (#F2EAE0) — Doble Vitrina Real en Producción */}
+        {/* 3. CREMA ARENA (#F2EAE0) — Lo que ve tu cliente al comprarte */}
         <section
           id="capturas"
           className="scroll-mt-20 border-t border-stone-200/90 bg-[#f2eae0] py-16 sm:py-24 dark:border-white/10 dark:bg-[#0d0d0e]"
@@ -204,15 +204,16 @@ export default function HomePage() {
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-2xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
-                  Negocios reales vendiendo hoy
+                  Lo que ve tu cliente
                 </div>
                 <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                  Dos rubros distintos, la misma fluidez para vender.
+                  Tu propia tienda online: así te compran sin comisiones.
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-                Toca cualquier pantalla para ampliar cómo compran y rastrean sus
-                pedidos los clientes reales en Foxmart.
+                Capturas reales en producción. Tus compradores eligen,
+                personalizan y consultan su pedido solos desde cualquier
+                pantalla.
               </p>
             </div>
 
@@ -296,13 +297,13 @@ export default function HomePage() {
               href="#capturas"
               className="hover:text-stone-950 dark:hover:text-white"
             >
-              Capturas
+              Tu tienda
             </a>
             <a
               href="#industrias"
               className="hover:text-stone-950 dark:hover:text-white"
             >
-              Rubros
+              Control móvil
             </a>
             <a
               href="#cotizar"

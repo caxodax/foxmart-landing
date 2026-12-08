@@ -146,22 +146,22 @@ export function OperationsLiveCompare() {
         </a>
       </div>
 
-      {/* Escenario visual enfrentado: ✕ Parches sueltos vs. ✓ Foxmart conectado */}
+      {/* Escenario visual enfrentado: ✕ Herramientas sueltas vs. ✓ Foxmart conectado */}
       <div
         key={current.step}
         className="animate-panel-in grid gap-4 sm:grid-cols-2 lg:col-span-8"
       >
-        {/* TARJETA IZQUIERDA: Parches sueltos (✕) */}
+        {/* TARJETA IZQUIERDA: Excel, WhatsApp y otros medios (✕) */}
         <div className="flex flex-col justify-between rounded-2xl border border-stone-300/90 bg-[#faf7f3] p-5 sm:p-6 dark:border-white/10 dark:bg-[#0d0d0e]">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-stone-200/90 pb-3.5 dark:border-white/10">
-              <span className="inline-flex items-center gap-2 text-xs font-bold text-stone-800 dark:text-stone-200">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:bg-rose-500/25 dark:text-rose-400">
+              <span className="inline-flex min-w-0 items-center gap-2 text-xs font-bold text-stone-800 dark:text-stone-200">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-600 dark:bg-rose-500/25 dark:text-rose-400">
                   <X className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                 </span>
-                Con parches sueltos
+                <span className="truncate">Excel, WhatsApp y otros</span>
               </span>
-              <span className="font-mono-num rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+              <span className="font-mono-num shrink-0 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
                 Desconectado
               </span>
             </div>
@@ -211,67 +211,105 @@ export function OperationsLiveCompare() {
           </div>
         </div>
 
-        {/* TARJETA DERECHA: Todo conectado en Foxmart (✓ + sombreado esmeralda interno) */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-900 bg-[#141416] p-5 text-white shadow-[0_20px_50px_rgba(28,25,23,0.16)] sm:p-6 dark:border-emerald-500/25 dark:bg-[#151817] dark:shadow-none">
-          {/* Sombreado verde interno sutil de aprobación (sin halo neón externo) */}
+        {/* TARJETA DERECHA: Todo conectado en Foxmart por Foxbyte */}
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#f26419]/40 bg-gradient-to-br from-[#231914] via-[#171615] to-[#0f1d18] p-5 text-white shadow-[0_22px_55px_rgba(242,100,25,0.14),0_8px_24px_rgba(28,25,23,0.18)] sm:p-6 dark:border-[#f26419]/50 dark:from-[#261a14] dark:via-[#181716] dark:to-[#10201a] dark:shadow-[0_18px_45px_rgba(242,100,25,0.12)]">
+          {/* Cinta superior con energía de marca Foxmart -> Éxito operativo */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f26419] via-[#fb923c] to-emerald-400"
+          />
+
+          {/* Iluminación dual interna: calidez Foxbyte arriba-izquierda + aprobación esmeralda abajo-derecha */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.15),transparent_65%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(242,100,25,0.24),transparent_58%),radial-gradient(ellipse_at_92%_100%,rgba(16,185,129,0.22),transparent_60%)]"
           />
 
           <div className="relative z-10">
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-              <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-stone-950 shadow-[0_0_12px_rgba(16,185,129,0.45)]">
-                  <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <img
+                  src="/foxmart-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-6 w-6 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(242,100,25,0.4)]"
+                />
+                <div className="min-w-0 leading-tight">
+                  <span className="block truncate text-xs font-extrabold tracking-tight text-white">
+                    Foxmart
+                  </span>
+                  <span className="block truncate text-[10px] font-semibold text-[#fdba74]">
+                    por Foxbyte
+                  </span>
+                </div>
+              </div>
+              <span className="font-mono-num inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/18 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+                <span className="relative flex h-2 w-2">
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-                Conectado en Foxmart
-              </span>
-              <span className="font-mono-num inline-flex items-center gap-1.5 rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Sincronizado
+                En vivo
               </span>
             </div>
 
-            {/* Cadena conectada con íconos alusivos y checks verdes de aprobación */}
+            {/* Cadena conectada con flujo naranja -> ámbar -> esmeralda */}
             <div className="relative mt-4 space-y-2.5">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-5 bottom-5 left-[26px] z-0 border-l-2 border-emerald-500/55"
+                className="pointer-events-none absolute top-6 bottom-6 left-[26px] z-0 w-[2px] bg-gradient-to-b from-[#f26419] via-[#fb923c] to-emerald-400"
               />
-              {current.syncedNodes.map((node) => (
-                <div
-                  key={node.label}
-                  className="relative z-10 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#1d201f] px-3 py-2.5"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
-                      <ModuleIcon name={node.icon} className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="text-xs font-semibold text-white">
-                      {node.label}
+              {current.syncedNodes.map((node, i) => {
+                const iconTone =
+                  i === 0
+                    ? "bg-[#3b1e12] text-[#fb923c] ring-1 ring-[#f26419]/45"
+                    : i === 1
+                      ? "bg-[#312314] text-[#fdba74] ring-1 ring-amber-400/35"
+                      : "bg-[#112c22] text-emerald-300 ring-1 ring-emerald-400/40";
+                return (
+                  <div
+                    key={node.label}
+                    style={{ animationDelay: `${i * 75}ms` }}
+                    className="animate-panel-in relative z-10 flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-[#1f1c1a] px-3 py-2.5 transition hover:border-[#f26419]/45 hover:bg-[#26211e]"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${iconTone}`}
+                      >
+                        <ModuleIcon name={node.icon} className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="text-xs font-semibold text-white">
+                        {node.label}
+                      </span>
+                    </div>
+                    <span className="font-mono-num inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-400/30 bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-200">
+                      <Check
+                        className="h-2.5 w-2.5 stroke-[2.5]"
+                        aria-hidden="true"
+                      />
+                      {node.tag}
                     </span>
                   </div>
-                  <span className="font-mono-num inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
-                    <Check
-                      className="h-2.5 w-2.5 stroke-[2.5]"
-                      aria-hidden="true"
-                    />
-                    {node.tag}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
-          {/* Bloque inferior con sombreado esmeralda interno de aprobación */}
-          <div className="relative z-10 mt-5 rounded-xl border border-emerald-500/35 bg-emerald-500/[0.12] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(52,211,153,0.18)]">
-            <p className="font-mono-num text-2xl font-extrabold tracking-tight text-emerald-300 sm:text-3xl">
-              {current.syncedStat}
-            </p>
-            <p className="mt-0.5 text-xs font-medium text-emerald-50/90">
-              {current.syncedCaption}
-            </p>
+          {/* Bloque inferior con energía de marca + verificación en vivo */}
+          <div className="relative z-10 mt-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-400/40 bg-gradient-to-r from-emerald-500/[0.18] via-emerald-500/[0.13] to-[#f26419]/[0.12] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(110,231,183,0.28)]">
+            <div>
+              <p className="font-mono-num animate-value-pop text-2xl font-extrabold tracking-tight text-emerald-200 sm:text-3xl">
+                {current.syncedStat}
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-white/90">
+                {current.syncedCaption}
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-400/35"
+            >
+              <Check className="h-4 w-4 stroke-[2.8]" />
+            </span>
           </div>
         </div>
       </div>

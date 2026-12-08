@@ -63,10 +63,10 @@ const SHOWCASES: ShowcaseConfig[] = [
     id: "food",
     icon: "utensils",
     merchant: "Macha Tex-Mex",
-    rubro: "Comida y delivery",
+    rubro: "Pedido online directo",
     pill: "0% comisión",
     headline:
-      "El cliente elige, suma extras y envía su nota directo a cocina.",
+      "Tu cliente arma su pedido, suma extras y envía notas directo a cocina.",
     detail:
       "Pedidos listos para preparar con conversión automática de moneda, sin intermediarios ni comisiones.",
     ctaLabel: "Cotizar mi restaurante →",
@@ -84,10 +84,10 @@ const SHOWCASES: ShowcaseConfig[] = [
     id: "retail",
     icon: "store",
     merchant: "Home Deluxe",
-    rubro: "Tiendas y retail",
-    pill: "Catálogo 24/7",
+    rubro: "Catálogo y rastreo 24/7",
+    pill: "Autogestión",
     headline:
-      "Tu sucursal abierta día y noche con rastreo sin saturar tu chat.",
+      "Compras a cualquier hora con stock real y seguimiento sin saturar tu chat.",
     detail:
       "Existencias reales conectadas con tu mostrador y autogestión de envíos para tu comprador.",
     ctaLabel: "Cotizar mi tienda →",

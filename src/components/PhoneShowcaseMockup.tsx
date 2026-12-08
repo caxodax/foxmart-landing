@@ -381,10 +381,10 @@ function PhoneScreenContent({ id }: { id: PhoneSlideId }) {
     <div className="space-y-2.5">
       <div className="flex items-center justify-between rounded-2xl border border-stone-200/90 bg-white px-3.5 py-2.5 shadow-2xs">
         <span className="font-mono-num text-[11px] font-bold text-stone-900">
-          tu-negocio.com
+          Despacho y flota
         </span>
-        <span className="rounded-full bg-[#f26419]/12 px-2 py-0.5 text-[10px] font-bold text-[#ea580c]">
-          0% comisión
+        <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+          3 en ruta
         </span>
       </div>
 
