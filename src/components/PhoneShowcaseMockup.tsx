@@ -555,7 +555,7 @@ export function PhoneShowcaseMockup({
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <span className="font-mono-num text-xs font-bold text-stone-500 dark:text-stone-400">
+          <span className="font-mono-num text-xs font-bold text-stone-700 dark:text-stone-300">
             0{activeIndex + 1} / 0{PHONE_SHOWCASE_SLIDES.length}
           </span>
           <button
@@ -568,10 +568,10 @@ export function PhoneShowcaseMockup({
           </button>
         </div>
 
-        <p className="mt-1 text-sm font-extrabold text-stone-900 dark:text-white">
+        <p className="mt-1 text-base font-extrabold text-stone-900 dark:text-white">
           {current.title}
         </p>
-        <p className="mt-0.5 max-w-xs text-xs text-stone-600 dark:text-stone-400">
+        <p className="mt-1 max-w-sm text-sm leading-relaxed text-stone-800 dark:text-stone-200">
           {current.caption}
         </p>
 

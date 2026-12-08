@@ -47,7 +47,7 @@ export default function HomePage() {
               <span className="block text-base font-extrabold tracking-tight text-stone-900 dark:text-white">
                 {SITE_CONFIG.brandName}
               </span>
-              <span className="block text-[11px] text-stone-500 dark:text-stone-400">
+              <span className="block text-xs font-medium text-stone-700 dark:text-stone-300">
                 por {SITE_CONFIG.parentCompany}
               </span>
             </div>
@@ -55,7 +55,7 @@ export default function HomePage() {
 
           <nav
             aria-label="Secciones principales"
-            className="hidden items-center gap-6 text-sm font-medium text-stone-600 lg:flex dark:text-stone-300"
+            className="hidden items-center gap-6 text-sm font-medium text-stone-800 lg:flex dark:text-stone-200"
           >
             <a
               href="#problema"
@@ -106,7 +106,7 @@ export default function HomePage() {
 
       <main>
         {/* 1. HERO SPLIT 50/50 SOBRE CREMA ARENA (#F2EAE0) */}
-        <section className="bg-[#f2eae0] py-12 sm:py-16 lg:py-20 dark:bg-[#0d0d0e]">
+        <section className="bg-[#f2eae0] py-12 sm:py-14 lg:py-16 dark:bg-[#0d0d0e]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Columna izquierda: Promesa global clara */}
@@ -120,7 +120,7 @@ export default function HomePage() {
                   Tu tienda física, tu tienda online y tu inventario en un solo sistema.
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-700 sm:text-lg dark:text-stone-300">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-800 sm:text-lg dark:text-stone-200">
                   Cobra en caja, vende por internet sin comisiones y controla
                   múltiples sucursales desde una plataforma que se adapta a tu
                   rubro, tu moneda y tu país.
@@ -144,7 +144,7 @@ export default function HomePage() {
                   </a>
                 </div>
 
-                <p className="mt-3 text-xs font-medium text-stone-600 dark:text-stone-400">
+                <p className="mt-3.5 text-sm font-semibold text-stone-800 sm:text-[15px] dark:text-stone-200">
                   Demostración de 15 minutos con ejemplos reales de tu negocio.
                 </p>
               </div>
@@ -156,16 +156,16 @@ export default function HomePage() {
             </div>
 
             {/* Franja de 4 pilares universales */}
-            <div className="mt-10 grid gap-6 border-t border-stone-300/80 pt-6 sm:grid-cols-2 lg:mt-11 lg:grid-cols-4 dark:border-white/10">
+            <div className="mt-8 grid gap-6 border-t border-stone-300/80 pt-5 sm:grid-cols-2 lg:mt-9 lg:grid-cols-4 dark:border-white/10">
               {PROOF_COLUMNS.map((col) => (
                 <div
                   key={col.title}
                   className="pillar-hover group border-l-2 border-[#f26419] py-2.5 pr-3 pl-4 transition-colors duration-300 hover:bg-stone-900/[0.025]"
                 >
-                  <h2 className="relative z-10 text-sm font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
+                  <h2 className="relative z-10 text-[15px] font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
                     {col.title}
                   </h2>
-                  <p className="relative z-10 mt-1 text-xs leading-relaxed text-stone-700 transition-colors duration-300 dark:text-white">
+                  <p className="relative z-10 mt-1 text-sm leading-relaxed text-stone-800 transition-colors duration-300 dark:text-white">
                     {col.detail}
                   </p>
                 </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
               <h2 className="max-w-xl text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
                 Lo que cambia cuando dejas atrás Excel, WhatsApp y sistemas aislados.
               </h2>
-              <p className="max-w-xs text-sm text-stone-600 dark:text-stone-400">
+              <p className="max-w-sm text-[15px] font-medium leading-relaxed text-stone-800 dark:text-stone-200">
                 Compara tu operación diaria entre herramientas sueltas y una
                 sola plataforma hecha para vender.
               </p>
@@ -210,7 +210,7 @@ export default function HomePage() {
                   Tu propia tienda online: así te compran sin comisiones.
                 </h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+              <p className="max-w-md text-[15px] font-medium leading-relaxed text-stone-800 dark:text-stone-200">
                 Capturas reales en producción. Tus compradores eligen,
                 personalizan y consultan su pedido solos desde cualquier
                 pantalla.
@@ -237,7 +237,7 @@ export default function HomePage() {
                 <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-3xl dark:text-white">
                   Preguntas frecuentes antes de empezar.
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-3 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
                   ¿Tienes una duda específica sobre tu país, moneda o rubro?
                   Escríbenos directo y te respondemos con ejemplos reales.
                 </p>
@@ -251,7 +251,7 @@ export default function HomePage() {
       </main>
 
       {/* FOOTER CREMA ARENA (#F2EAE0) */}
-      <footer className="border-t border-stone-300/80 bg-[#f2eae0] py-10 text-xs text-stone-700 dark:border-white/10 dark:bg-[#0d0d0e] dark:text-stone-400">
+      <footer className="border-t border-stone-300/80 bg-[#f2eae0] py-10 text-sm text-stone-800 dark:border-white/10 dark:bg-[#0d0d0e] dark:text-stone-200">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
             <img

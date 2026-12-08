@@ -38,7 +38,7 @@ export function OperationsLiveCompare() {
       {/* Riel izquierdo: 4 momentos del día con íconos alusivos y barra de progreso */}
       <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-[#f6efe6] p-3 sm:p-4 lg:col-span-4 dark:border-white/10 dark:bg-[#0d0d0e]">
         <div className="mb-2.5 flex items-center justify-between px-2 pt-1">
-          <span className="text-xs font-bold text-stone-700 dark:text-stone-300">
+          <span className="text-xs font-bold text-stone-800 dark:text-stone-200">
             Elige un momento del día
           </span>
           <button
@@ -119,7 +119,7 @@ export function OperationsLiveCompare() {
                       {item.step}
                     </span>
                   </div>
-                  <p className="mt-0.5 hidden truncate text-xs text-stone-500 sm:block dark:text-stone-400">
+                  <p className="mt-0.5 hidden truncate text-[13px] font-medium text-stone-700 sm:block dark:text-stone-300">
                     {item.hint}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export function OperationsLiveCompare() {
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-600 dark:bg-white/10 dark:text-stone-300">
                       <ModuleIcon name={node.icon} className="h-3.5 w-3.5" />
                     </span>
-                    <span className="text-xs font-semibold text-stone-700 dark:text-stone-300">
+                    <span className="text-[13px] font-semibold text-stone-800 dark:text-stone-200">
                       {node.label}
                     </span>
                   </div>
@@ -217,7 +217,7 @@ export function OperationsLiveCompare() {
             <p className="font-mono-num text-2xl font-extrabold tracking-tight text-stone-900 transition-colors duration-300 group-hover:text-rose-700 sm:text-3xl dark:text-white dark:group-hover:text-rose-300">
               {current.brokenStat}
             </p>
-            <p className="mt-0.5 text-xs font-medium text-stone-600 dark:text-stone-300">
+            <p className="mt-1 min-h-10 text-sm font-medium leading-snug text-stone-800 dark:text-stone-200">
               {current.brokenCaption}
             </p>
           </div>
@@ -258,7 +258,7 @@ export function OperationsLiveCompare() {
                   <span className="block truncate text-xs font-extrabold tracking-tight text-white">
                     Foxmart
                   </span>
-                  <span className="block truncate text-[10px] font-medium text-stone-400">
+                  <span className="block truncate text-[11px] font-medium text-stone-300">
                     por Foxbyte
                   </span>
                 </div>
@@ -288,7 +288,7 @@ export function OperationsLiveCompare() {
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2a1a12] text-[#fb923c] ring-1 ring-[#f26419]/35 transition-all duration-300 group-hover:bg-[#102920] group-hover:text-emerald-300 group-hover:ring-emerald-400/45">
                       <ModuleIcon name={node.icon} className="h-3.5 w-3.5" />
                     </span>
-                    <span className="text-xs font-semibold text-white">
+                    <span className="text-[13px] font-semibold text-white">
                       {node.label}
                     </span>
                   </div>
@@ -310,7 +310,7 @@ export function OperationsLiveCompare() {
               <p className="font-mono-num animate-value-pop text-2xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-emerald-200 sm:text-3xl">
                 {current.syncedStat}
               </p>
-              <p className="mt-0.5 text-xs font-medium text-stone-200">
+              <p className="mt-1 min-h-10 text-sm font-medium leading-snug text-stone-100">
                 {current.syncedCaption}
               </p>
             </div>

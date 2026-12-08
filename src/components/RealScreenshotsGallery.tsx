@@ -155,7 +155,7 @@ export function RealScreenshotsGallery() {
                     <p className="truncate text-sm font-extrabold text-stone-900 dark:text-white">
                       {item.merchant}
                     </p>
-                    <p className="truncate text-xs text-stone-500 dark:text-stone-400">
+                    <p className="truncate text-[13px] font-medium text-stone-700 dark:text-stone-300">
                       {item.rubro}
                     </p>
                   </div>
@@ -201,7 +201,7 @@ export function RealScreenshotsGallery() {
               <h3 className="mt-5 text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl dark:text-white">
                 {item.headline}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              <p className="mt-2 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
                 {item.detail}
               </p>
             </div>
@@ -254,7 +254,7 @@ export function RealScreenshotsGallery() {
                 <p className="truncate text-sm font-bold text-white">
                   {activeShot.title}
                 </p>
-                <p className="truncate text-xs text-stone-400">
+                <p className="truncate text-sm text-stone-300">
                   {activeShot.subtitle}
                 </p>
               </div>

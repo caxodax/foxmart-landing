@@ -97,7 +97,7 @@ export function ModuleQuoteBuilder() {
             <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
               Por dentro: tu caja, tus sedes y tus ganancias en el teléfono.
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
               Mientras tus clientes compran arriba, tú supervisas ventas por
               hora, stock, cocina, créditos y entregas en tiempo real.
             </p>
@@ -129,20 +129,20 @@ export function ModuleQuoteBuilder() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold text-stone-900 sm:text-sm dark:text-white">
+                        <span className="text-sm font-extrabold text-stone-900 sm:text-[15px] dark:text-white">
                           {slide.title}
                         </span>
                         <span
                           className={`font-mono-num shrink-0 text-[11px] font-bold ${
                             active
                               ? "text-[#ea580c] dark:text-[#fb923c]"
-                              : "text-stone-400 dark:text-stone-500"
+                              : "text-stone-500 dark:text-stone-400"
                           }`}
                         >
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">
+                      <p className="mt-0.5 text-[13px] leading-snug text-stone-800 dark:text-stone-200">
                         {slide.shortDesc}
                       </p>
                     </div>
@@ -159,7 +159,7 @@ export function ModuleQuoteBuilder() {
               >
                 Cotizar este perfil ↓
               </button>
-              <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+              <span className="text-sm font-medium text-stone-800 dark:text-stone-200">
                 Arranque en 24–48 h · Sin comisiones por venta.
               </span>
             </div>
@@ -189,7 +189,7 @@ export function ModuleQuoteBuilder() {
               <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
                 Arma tu configuración en 30 segundos
               </h2>
-              <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">
+              <p className="mt-2 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
                 El núcleo base siempre viene incluido. Suma únicamente los
                 módulos que tu operación necesite hoy.
               </p>
@@ -203,7 +203,7 @@ export function ModuleQuoteBuilder() {
 
               {/* Paso 1: Sedes */}
               <div className="mt-6">
-                <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                <p className="text-sm font-bold text-stone-800 dark:text-stone-200">
                   1. Cantidad de sucursales
                 </p>
                 <div className="mt-2 inline-flex rounded-xl border border-stone-200 bg-stone-100/80 p-1 dark:border-white/15 dark:bg-[#0d0d0e]">
@@ -215,7 +215,7 @@ export function ModuleQuoteBuilder() {
                       className={`font-mono-num rounded-lg px-4 py-1.5 text-xs font-bold transition ${
                         branches === option
                           ? "bg-[#f26419] text-white shadow-sm"
-                          : "text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white"
+                          : "text-stone-700 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white"
                       }`}
                     >
                       {option === "1" ? "1 sede" : `${option} sedes`}
@@ -226,7 +226,7 @@ export function ModuleQuoteBuilder() {
 
               {/* Paso 2: Módulos opcionales */}
               <div className="mt-6">
-                <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                <p className="text-sm font-bold text-stone-800 dark:text-stone-200">
                   2. Módulos adicionales (toca para incluir)
                 </p>
                 <div className="mt-2.5 space-y-2.5">
@@ -261,7 +261,7 @@ export function ModuleQuoteBuilder() {
                             <span className="block text-sm font-bold text-stone-900 dark:text-white">
                               {addon.name}
                             </span>
-                            <p className="text-xs text-stone-600 dark:text-stone-400">
+                            <p className="mt-0.5 text-sm text-stone-800 dark:text-stone-200">
                               {addon.tagline}
                             </p>
                           </div>
@@ -286,14 +286,14 @@ export function ModuleQuoteBuilder() {
 
               {/* Paso 3: Datos opcionales para personalizar el mensaje */}
               <div className="mt-6 border-t border-stone-200/80 pt-5 dark:border-white/10">
-                <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                <p className="text-sm font-bold text-stone-800 dark:text-stone-200">
                   3. Personaliza tu envío (opcional)
                 </p>
                 <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="quote-business"
-                      className="block text-[11px] font-semibold text-stone-600 dark:text-stone-400"
+                      className="block text-xs font-semibold text-stone-800 dark:text-stone-200"
                     >
                       Nombre de tu negocio
                     </label>
@@ -304,13 +304,13 @@ export function ModuleQuoteBuilder() {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="Ej. Café Central / Tienda Nova"
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-xs font-medium text-stone-900 placeholder:text-stone-400 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-500 dark:focus:border-[#f26419]"
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="quote-region"
-                      className="block text-[11px] font-semibold text-stone-600 dark:text-stone-400"
+                      className="block text-xs font-semibold text-stone-800 dark:text-stone-200"
                     >
                       País o moneda
                     </label>
@@ -321,7 +321,7 @@ export function ModuleQuoteBuilder() {
                       value={countryCurrency}
                       onChange={(e) => setCountryCurrency(e.target.value)}
                       placeholder="Ej. Colombia · COP / USD"
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-xs font-medium text-stone-900 placeholder:text-stone-400 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-500 dark:focus:border-[#f26419]"
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-500 focus:border-[#f26419] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0d0d0e] dark:text-white dark:placeholder:text-stone-400 dark:focus:border-[#f26419]"
                     />
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export function ModuleQuoteBuilder() {
                         ? `Resumen para ${cleanName}`
                         : "Resumen de tu plan"}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-stone-400">
+                    <p className="mt-0.5 truncate text-xs text-stone-300">
                       {cleanRegion ||
                         (appliedProfileLabel
                           ? `Perfil: ${appliedProfileLabel}`
@@ -352,10 +352,10 @@ export function ModuleQuoteBuilder() {
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-[11px] font-semibold text-stone-400">
+                  <p className="text-xs font-semibold text-stone-300">
                     Núcleo base incluido
                   </p>
-                  <ul className="mt-2 space-y-1.5 text-xs text-stone-200">
+                  <ul className="mt-2 space-y-1.5 text-sm text-stone-100">
                     {CORE_MODULES.map((mod) => (
                       <li key={mod.id} className="flex items-center gap-2">
                         <Check
@@ -369,15 +369,15 @@ export function ModuleQuoteBuilder() {
                 </div>
 
                 <div className="mt-5 border-t border-dashed border-white/15 pt-4">
-                  <p className="text-[11px] font-semibold text-stone-400">
+                  <p className="text-xs font-semibold text-stone-300">
                     Módulos adicionales ({selectedModules.length})
                   </p>
                   {selectedModules.length === 0 ? (
-                    <p className="mt-1.5 text-xs text-stone-400">
+                    <p className="mt-1.5 text-sm text-stone-300">
                       Ninguno seleccionado (arrancas solo con el núcleo base).
                     </p>
                   ) : (
-                    <ul className="mt-2 space-y-1.5 text-xs text-white">
+                    <ul className="mt-2 space-y-1.5 text-sm text-white">
                       {selectedModules.map((mod) => (
                         <li
                           key={mod.id}
@@ -408,7 +408,7 @@ export function ModuleQuoteBuilder() {
                     href={buildWhatsappUrl(demoMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-stone-200 transition hover:bg-white/10 hover:text-white"
+                    className="flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-stone-100 transition hover:bg-white/10 hover:text-white"
                   >
                     Solo agendar demo de 15 min
                   </a>

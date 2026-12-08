@@ -46,7 +46,7 @@ export function FaqAccordion() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pr-6 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                <p className="pr-6 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
                   {faq.answer}
                 </p>
               </div>
