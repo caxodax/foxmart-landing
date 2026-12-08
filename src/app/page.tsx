@@ -1,7 +1,8 @@
-import { ExternalLink, MessageCircle } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
+import { WhatsAppIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
 import { OperationsLiveCompare } from "@/components/OperationsLiveCompare";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
@@ -95,8 +96,9 @@ export default function HomePage() {
               href={DEMO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-[#f26419] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-2 text-xs font-bold text-white shadow-sm shadow-[#16A34A]/25 transition hover:bg-[#15803D] sm:px-4 sm:text-sm"
             >
+              <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               Solicitar demo
             </a>
             <MobileNavMenu />
@@ -131,9 +133,9 @@ export default function HomePage() {
                     href={DEMO_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#16A34A]/25 transition hover:bg-[#15803D] active:scale-[0.99]"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                     Solicitar demo en vivo
                   </a>
                   <a
@@ -315,8 +317,9 @@ export default function HomePage() {
               href={DEMO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-stone-900 hover:underline dark:text-white"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] hover:underline dark:text-[#25D366]"
             >
+              <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
               WhatsApp demo
             </a>
           </div>

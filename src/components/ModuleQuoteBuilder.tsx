@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, MessageCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   ADDON_MODULES,
   CORE_MODULES,
@@ -10,7 +10,7 @@ import {
   type PhoneSlide,
 } from "@/data/modules";
 import { buildWhatsappUrl } from "@/config/site";
-import { ModuleIcon } from "./ModuleIcon";
+import { ModuleIcon, WhatsAppIcon } from "./ModuleIcon";
 import { PhoneShowcaseMockup } from "./PhoneShowcaseMockup";
 
 export function ModuleQuoteBuilder() {
@@ -155,7 +155,7 @@ export function ModuleQuoteBuilder() {
               <button
                 type="button"
                 onClick={() => applySlideToQuote(activeSlide)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#f26419] px-5 py-2.5 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99] sm:text-[15px]"
               >
                 Cotizar este perfil ↓
               </button>
@@ -399,17 +399,18 @@ export function ModuleQuoteBuilder() {
                     href={buildWhatsappUrl(quoteMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#f26419] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/25 transition hover:bg-[#15803D] active:scale-[0.99]"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                     Enviar cotización por WhatsApp
                   </a>
                   <a
                     href={buildWhatsappUrl(demoMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-stone-100 transition hover:bg-white/10 hover:text-white"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-stone-100 transition hover:border-[#25D366]/50 hover:bg-[#16A34A]/15 hover:text-white"
                   >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                     Solo agendar demo de 15 min
                   </a>
                 </div>
