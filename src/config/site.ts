@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   brandName: "Foxmart",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://foxmart.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.foxbyte.dev/foxmart",
   parentCompany: "Foxbyte",
-  parentUrl: "https://foxbyte-chi.vercel.app/",
+  parentUrl: "https://www.foxbyte.dev/",
   whatsappNumber: "584228694464",
 } as const;
 

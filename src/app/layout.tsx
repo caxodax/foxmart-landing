@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
 const SITE_TITLE =
@@ -7,22 +8,25 @@ const SITE_DESCRIPTION =
   "Conecta tu tienda física, tienda online, inventario multi-sucursal, cocina, entregas y finanzas multimoneda en una sola plataforma modular. Un producto de Foxbyte.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://foxmart-landing.vercel.app"),
+  metadataBase: new URL(new URL(SITE_CONFIG.siteUrl).origin),
+  alternates: {
+    canonical: SITE_CONFIG.siteUrl,
+  },
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {
-    icon: "/foxmart-logo.png",
+    icon: "/foxmart/foxmart-logo.png",
   },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://foxmart-landing.vercel.app",
+    url: SITE_CONFIG.siteUrl,
     siteName: "Foxmart",
     locale: "es_VE",
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/foxmart/og-image.png",
         width: 1200,
         height: 630,
         alt: "Foxmart — Sistema Comercial Modular",
@@ -33,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/foxmart/og-image.png"],
   },
 };
 
@@ -47,14 +51,14 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/fonts/plus-jakarta-latin.woff2"
+          href="/foxmart/fonts/plus-jakarta-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href="/fonts/jetbrains-mono-latin.woff2"
+          href="/foxmart/fonts/jetbrains-mono-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

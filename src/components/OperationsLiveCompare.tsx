@@ -249,7 +249,7 @@ export function OperationsLiveCompare() {
             <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
               <div className="flex min-w-0 items-center gap-2.5">
                 <img
-                  src="/foxmart-logo.png"
+                  src="/foxmart/foxmart-logo.png"
                   alt=""
                   aria-hidden="true"
                   className="h-6 w-6 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(242,100,25,0.4)]"

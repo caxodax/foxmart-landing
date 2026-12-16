@@ -33,25 +33,25 @@ interface ShowcaseConfig {
 
 const LIGHTBOX_SHOTS: LightboxShot[] = [
   {
-    src: "/screenshots/storefront-food.webp",
+    src: "/foxmart/screenshots/storefront-food.webp",
     title: "Macha Tex-Mex · Menú digital directo",
     subtitle:
       "Precios sincronizados en divisa y moneda local, sin comisiones por pedido.",
   },
   {
-    src: "/screenshots/customizer-modal.webp",
+    src: "/foxmart/screenshots/customizer-modal.webp",
     title: "Macha Tex-Mex · Personalizador y notas a cocina",
     subtitle:
       "Coberturas obligatorias, extras pagados y notas directas para la comanda.",
   },
   {
-    src: "/screenshots/storefront-retail.webp",
+    src: "/foxmart/screenshots/storefront-retail.webp",
     title: "Home Deluxe · Catálogo comercial 24/7",
     subtitle:
       "Existencias reales conectadas con tu mostrador y buscador rápido por categoría.",
   },
   {
-    src: "/screenshots/order-tracker.webp",
+    src: "/foxmart/screenshots/order-tracker.webp",
     title: "Autogestión · Rastreo de pedido en vivo",
     subtitle:
       "El comprador consulta el estado con su número de orden o documento.",
@@ -70,11 +70,11 @@ const SHOWCASES: ShowcaseConfig[] = [
     detail:
       "Pedidos listos para preparar con conversión automática de moneda, sin intermediarios ni comisiones.",
     ctaLabel: "Cotizar mi restaurante →",
-    backImg: "/screenshots/storefront-food.webp",
+    backImg: "/foxmart/screenshots/storefront-food.webp",
     backAlt: "Menú digital de Macha Tex-Mex",
     backIndex: 0,
     backButtonLabel: "Ver menú",
-    floatImg: "/screenshots/customizer-card.webp",
+    floatImg: "/foxmart/screenshots/customizer-card.webp",
     floatAlt: "Personalizador de platos y notas a cocina",
     floatIndex: 1,
     floatWidthClass: "w-[43%]",
@@ -91,11 +91,11 @@ const SHOWCASES: ShowcaseConfig[] = [
     detail:
       "Existencias reales conectadas con tu mostrador y autogestión de envíos para tu comprador.",
     ctaLabel: "Cotizar mi tienda →",
-    backImg: "/screenshots/storefront-retail.webp",
+    backImg: "/foxmart/screenshots/storefront-retail.webp",
     backAlt: "Catálogo digital de Home Deluxe",
     backIndex: 2,
     backButtonLabel: "Ver catálogo",
-    floatImg: "/screenshots/tracker-card.webp",
+    floatImg: "/foxmart/screenshots/tracker-card.webp",
     floatAlt: "Consulta de rastreo de pedido en tiempo real",
     floatIndex: 3,
     floatWidthClass: "w-[54%]",

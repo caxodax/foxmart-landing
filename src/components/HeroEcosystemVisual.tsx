@@ -46,7 +46,7 @@ export function HeroEcosystemVisual() {
         <div className="border-b border-stone-200 bg-stone-100 p-2.5 dark:border-white/10 dark:bg-[#0d0d0e]">
           <div className="overflow-hidden rounded-xl border border-stone-200/80 bg-white dark:border-white/10">
             <img
-              src="/screenshots/storefront-retail.webp"
+              src="/foxmart/screenshots/storefront-retail.webp"
               alt="Vista real de catálogo digital y control de stock en Foxmart"
               decoding="async"
               className="aspect-[16/9] w-full object-cover object-top"

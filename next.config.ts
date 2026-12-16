@@ -1,9 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  basePath: "/foxmart",
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/foxmart",
+        basePath: false,
+        permanent: false,
+      },
+    ];
   },
 };
 

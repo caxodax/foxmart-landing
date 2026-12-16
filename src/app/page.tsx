@@ -40,7 +40,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
             <img
-              src="/foxmart-logo.png"
+              src="/foxmart/foxmart-logo.png"
               alt="Logo de Foxmart"
               className="h-9 w-9 shrink-0 object-contain"
             />
@@ -257,7 +257,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
             <img
-              src="/foxmart-logo.png"
+              src="/foxmart/foxmart-logo.png"
               alt="Logo de Foxmart"
               className="h-9 w-9 shrink-0 object-contain"
             />
