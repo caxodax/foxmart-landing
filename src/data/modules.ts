@@ -217,6 +217,82 @@ export const PHONE_SHOWCASE_SLIDES: PhoneSlide[] = [
   },
 ];
 
+export interface PricingPlan {
+  id: "STARTER" | "GROWTH" | "ENTERPRISE";
+  name: string;
+  tagline: string;
+  monthlyUsd: number;
+  yearlyUsd: number;
+  highlighted?: boolean;
+  limits: string[];
+  features: string[];
+  ctaLabel: string;
+}
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "STARTER",
+    name: "Emprende",
+    tagline: "Para 1 tienda o emprendimiento que vende en mostrador y online.",
+    monthlyUsd: 25,
+    yearlyUsd: 250,
+    limits: [
+      "1 sucursal · 1 caja POS",
+      "Hasta 3 usuarios",
+      "Hasta 500 productos",
+    ],
+    features: [
+      "Tienda online + App móvil (0% comisión)",
+      "Punto de Venta Offline real",
+      "Multimoneda automática y tasa BCV",
+      "Delivery y equipo de ventas",
+      "Libros SENIAT (SNAT/2026/00093) y Art. 177",
+    ],
+    ctaLabel: "Probar 7 días gratis",
+  },
+  {
+    id: "GROWTH",
+    name: "Comercio",
+    tagline: "Para negocios con crédito, compras, lotes, cocina KDS o dominio propio.",
+    monthlyUsd: 50,
+    yearlyUsd: 500,
+    highlighted: true,
+    limits: [
+      "Hasta 3 sucursales · 3 cajas POS",
+      "Hasta 8 usuarios",
+      "Hasta 3.000 productos",
+    ],
+    features: [
+      "Todo lo de Emprende",
+      "Cocina en vivo (KDS), mesas y agotados 86",
+      "Créditos CxC (apartados y BNPL/Cashea)",
+      "Proveedores CxP, lotes FIFO/FEFO y nómina",
+      "Citas/reservas y dominio propio",
+    ],
+    ctaLabel: "Probar 7 días gratis",
+  },
+  {
+    id: "ENTERPRISE",
+    name: "Cadena",
+    tagline: "Para cadenas multi-sucursal, distribuidoras y operación de alto volumen.",
+    monthlyUsd: 75,
+    yearlyUsd: 750,
+    limits: [
+      "Hasta 10 sucursales · 10 cajas POS",
+      "Hasta 25 usuarios",
+      "Hasta 10.000 productos (ilimitados bajo acuerdo)",
+    ],
+    features: [
+      "Todo lo de Comercio",
+      "Traslados 3D entre sedes y cuarentena",
+      "Múltiples bodegas y alto almacenamiento",
+      "Soporte prioritario y acompañamiento",
+      "Listo para operación a gran escala",
+    ],
+    ctaLabel: "Probar 7 días gratis",
+  },
+];
+
 export const CORE_MODULES: ModuleItem[] = [
   {
     id: "storefront",

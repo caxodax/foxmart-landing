@@ -1,10 +1,12 @@
 import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroEcosystemVisual } from "@/components/HeroEcosystemVisual";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { WhatsAppIcon } from "@/components/ModuleIcon";
 import { ModuleQuoteBuilder } from "@/components/ModuleQuoteBuilder";
 import { OperationsLiveCompare } from "@/components/OperationsLiveCompare";
+import { PricingSection } from "@/components/PricingSection";
 import { RealScreenshotsGallery } from "@/components/RealScreenshotsGallery";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE_CONFIG, buildWhatsappUrl } from "@/config/site";
@@ -82,6 +84,18 @@ export default function HomePage() {
             >
               Cotizar
             </a>
+            <a
+              href="#precios"
+              className="transition hover:text-stone-950 dark:hover:text-white"
+            >
+              Precios
+            </a>
+            <Link
+              href="/ve"
+              className="transition hover:text-stone-950 dark:hover:text-white"
+            >
+              Venezuela
+            </Link>
             <a
               href="#faq"
               className="transition hover:text-stone-950 dark:hover:text-white"
@@ -228,6 +242,9 @@ export default function HomePage() {
         {/* 4 y 5. BLANCO (#FFFFFF) + CREMA ARENA (#F2EAE0) — Rubros interactivos conectados al Cotizador */}
         <ModuleQuoteBuilder />
 
+        {/* 5.5. BLANCO (#FFFFFF) — Planes y Precios Públicos (7 días gratis) */}
+        <PricingSection context="global" />
+
         {/* 6. BLANCO PURO (#FFFFFF) — Preguntas Frecuentes */}
         <section
           id="faq"
@@ -313,6 +330,18 @@ export default function HomePage() {
             >
               Cotizar
             </a>
+            <a
+              href="#precios"
+              className="hover:text-stone-950 dark:hover:text-white"
+            >
+              Precios
+            </a>
+            <Link
+              href="/ve"
+              className="hover:text-stone-950 dark:hover:text-white"
+            >
+              Venezuela
+            </Link>
             <a
               href={DEMO_WHATSAPP_URL}
               target="_blank"
