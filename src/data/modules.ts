@@ -237,8 +237,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyUsd: 25,
     yearlyUsd: 250,
     limits: [
-      "1 sucursal · 1 caja POS",
-      "Hasta 3 usuarios",
+      "1 sucursal",
       "Hasta 500 productos",
     ],
     features: [
@@ -258,8 +257,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     yearlyUsd: 500,
     highlighted: true,
     limits: [
-      "Hasta 3 sucursales · 3 cajas POS",
-      "Hasta 8 usuarios",
+      "2 sucursales",
       "Hasta 3.000 productos",
     ],
     features: [
@@ -278,8 +276,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthlyUsd: 75,
     yearlyUsd: 750,
     limits: [
-      "Hasta 10 sucursales · 10 cajas POS",
-      "Hasta 25 usuarios",
+      "Hasta 4 cadenas",
       "Hasta 10.000 productos (ilimitados bajo acuerdo)",
     ],
     features: [
