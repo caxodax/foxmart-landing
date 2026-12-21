@@ -87,15 +87,14 @@ export function ModuleQuoteBuilder() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           {/* Izquierda: Lista interactiva de 5 vistas + CTA contextual al cotizador */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#faf7f2] px-3 py-1 text-xs font-semibold text-[#ea580c] dark:border-[#f26419]/30 dark:bg-[#0d0d0e] dark:text-[#fb923c]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+            <p className="text-xs font-medium text-[#c2410c] dark:text-[#fb923c]">
               Lo que controlas tú y tu equipo
-            </div>
+            </p>
 
-            <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-              Por dentro: tu caja, tus sedes y tus ganancias en el teléfono.
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl dark:text-white">
+              Por dentro: tu caja, tus sedes y tus ganancias en el teléfono
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
+            <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
               Mientras tus clientes compran arriba, tú supervisas ventas por
               hora, stock, cocina, créditos y entregas en tiempo real.
             </p>
@@ -116,9 +115,9 @@ export function ModuleQuoteBuilder() {
                     }`}
                   >
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                         active
-                          ? "bg-[#f26419] text-white shadow-xs shadow-[#f26419]/25"
+                          ? "bg-[#f26419] text-white"
                           : "bg-stone-200/75 text-stone-700 dark:bg-white/10 dark:text-stone-300"
                       }`}
                     >
@@ -127,11 +126,11 @@ export function ModuleQuoteBuilder() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-extrabold text-stone-900 sm:text-[15px] dark:text-white">
+                        <span className="text-sm font-semibold text-stone-900 dark:text-white">
                           {slide.title}
                         </span>
                         <span
-                          className={`font-mono-num shrink-0 text-[11px] font-bold ${
+                          className={`font-mono-num shrink-0 text-xs font-semibold ${
                             active
                               ? "text-[#ea580c] dark:text-[#fb923c]"
                               : "text-stone-500 dark:text-stone-400"
@@ -140,7 +139,7 @@ export function ModuleQuoteBuilder() {
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[13px] leading-snug text-stone-800 dark:text-stone-200">
+                      <p className="mt-0.5 text-xs leading-snug text-stone-700 sm:text-sm dark:text-stone-300">
                         {slide.shortDesc}
                       </p>
                     </div>
@@ -153,7 +152,7 @@ export function ModuleQuoteBuilder() {
               <button
                 type="button"
                 onClick={() => applySlideToQuote(activeSlide)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99] sm:text-[15px]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#f26419] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#ea580c] active:scale-[0.99]"
               >
                 Cotizar este perfil ↓
               </button>
@@ -184,10 +183,10 @@ export function ModuleQuoteBuilder() {
           <div className="grid items-start gap-6 lg:grid-cols-12">
             {/* Columna izquierda: Configuración */}
             <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 dark:border-white/12 dark:bg-[#141416]">
-              <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
                 Arma tu configuración en 30 segundos
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
+              <p className="mt-2 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                 El núcleo base siempre viene incluido. Suma únicamente los
                 módulos que tu operación necesite hoy.
               </p>
@@ -246,7 +245,7 @@ export function ModuleQuoteBuilder() {
                           <div
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
                               active
-                                ? "bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25"
+                                ? "bg-[#f26419] text-white"
                                 : "bg-stone-200/70 text-stone-700 dark:bg-white/10 dark:text-stone-300"
                             }`}
                           >
@@ -397,9 +396,9 @@ export function ModuleQuoteBuilder() {
                     href={buildWhatsappUrl(quoteMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#16A34A]/25 transition hover:bg-[#15803D] active:scale-[0.99]"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#16A34A] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D] active:scale-[0.99]"
                   >
-                    <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
                     Enviar cotización por WhatsApp
                   </a>
                 </div>

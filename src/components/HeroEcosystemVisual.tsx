@@ -13,14 +13,14 @@ const SYNC_EVENTS = [
     channel: "Inventario multi-sucursal",
     detail: "Existencias actualizadas en 3 sedes",
     badge: "En vivo",
-    accent: "text-[#ea580c] bg-[#f26419]/12 dark:text-[#fb923c] dark:bg-[#f26419]/20",
+    accent: "text-stone-700 bg-stone-100 dark:text-stone-300 dark:bg-white/10",
   },
   {
     icon: Globe,
     channel: "Caja y multimoneda",
     detail: "Cobro registrado en moneda base y local",
     badge: "Cuadrado",
-    accent: "text-stone-700 bg-stone-200/80 dark:text-stone-200 dark:bg-white/10",
+    accent: "text-stone-700 bg-stone-100 dark:text-stone-300 dark:bg-white/10",
   },
 ] as const;
 
@@ -28,16 +28,16 @@ export function HeroEcosystemVisual() {
   return (
     <div className="relative">
       {/* Marco principal blanco que contrasta limpio sobre el fondo Crema Arena */}
-      <div className="overflow-hidden rounded-2xl border border-stone-300/80 bg-white shadow-[0_24px_60px_rgba(28,25,23,0.12)] dark:border-white/12 dark:bg-[#141416] dark:shadow-none">
+      <div className="overflow-hidden rounded-2xl border border-stone-300/80 bg-white shadow-sm dark:border-white/10 dark:bg-[#141416] dark:shadow-none">
         {/* Barra superior de estado operativo */}
         <div className="flex items-center justify-between gap-2 border-b border-stone-200 bg-[#141416] px-4 py-2.5 text-xs text-white dark:border-white/10 dark:bg-[#0d0d0e]">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-            <span className="truncate font-semibold">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+            <span className="truncate font-medium">
               Panel conectado Foxmart
             </span>
           </div>
-          <span className="font-mono-num shrink-0 rounded bg-white/10 px-2 py-0.5 text-[11px] text-stone-200">
+          <span className="font-mono-num shrink-0 rounded bg-white/10 px-2 py-0.5 text-xs text-stone-200">
             Físico + Online
           </span>
         </div>
@@ -68,16 +68,16 @@ export function HeroEcosystemVisual() {
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-stone-900 sm:text-sm dark:text-white">
+                    <p className="text-xs font-semibold text-stone-900 sm:text-sm dark:text-white">
                       {item.channel}
                     </p>
-                    <p className="text-[13px] text-stone-700 dark:text-stone-200">
+                    <p className="text-xs text-stone-600 dark:text-stone-300">
                       {item.detail}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`font-mono-num shrink-0 rounded-md px-2 py-1 text-[11px] font-bold ${item.accent}`}
+                  className={`font-mono-num shrink-0 rounded-md px-2 py-1 text-xs font-medium ${item.accent}`}
                 >
                   {item.badge}
                 </span>
@@ -87,7 +87,7 @@ export function HeroEcosystemVisual() {
         </div>
 
         {/* Pie de confianza operativa */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-[#f8f4ee] px-4 py-2.5 text-xs font-semibold text-stone-800 sm:px-5 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-[#f8f4ee] px-4 py-2.5 text-xs font-medium text-stone-700 sm:px-5 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-300">
           <span className="inline-flex items-center gap-1.5">
             <Check
               className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"

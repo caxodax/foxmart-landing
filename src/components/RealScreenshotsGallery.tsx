@@ -142,20 +142,20 @@ export function RealScreenshotsGallery() {
         {SHOWCASES.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col justify-between rounded-3xl border border-stone-300/85 bg-white p-5 shadow-[0_18px_45px_rgba(28,25,23,0.07)] sm:p-6 dark:border-white/12 dark:bg-[#141416] dark:shadow-none"
+            className="flex flex-col justify-between rounded-2xl border border-stone-300/85 bg-white p-5 shadow-sm sm:p-6 dark:border-white/12 dark:bg-[#141416] dark:shadow-none"
           >
             <div>
               {/* Cabecera del comercio */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f26419] text-white shadow-xs shadow-[#f26419]/25">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f26419] text-white">
                     <ModuleIcon name={item.icon} className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold text-stone-900 dark:text-white">
+                    <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                       {item.merchant}
                     </p>
-                    <p className="truncate text-[13px] font-medium text-stone-700 dark:text-stone-300">
+                    <p className="truncate text-xs font-medium text-stone-600 dark:text-stone-300">
                       {item.rubro}
                     </p>
                   </div>
@@ -171,7 +171,7 @@ export function RealScreenshotsGallery() {
                   type="button"
                   onClick={() => setLightboxIndex(item.backIndex)}
                   aria-label={`${item.backButtonLabel}: ${item.merchant}`}
-                  className="group block w-[85%] overflow-hidden rounded-xl border border-stone-200/90 bg-white text-left shadow-md transition duration-300 hover:scale-[1.01] dark:border-white/10"
+                  className="group block w-[85%] overflow-hidden rounded-xl border border-stone-200/90 bg-white text-left shadow-sm transition-colors hover:border-stone-300 dark:border-white/10 dark:hover:border-white/25"
                 >
                   <img
                     src={item.backImg}
@@ -186,7 +186,7 @@ export function RealScreenshotsGallery() {
                   type="button"
                   onClick={() => setLightboxIndex(item.floatIndex)}
                   aria-label={`${item.floatButtonLabel}: ${item.merchant}`}
-                  className={`group absolute right-3 bottom-3 block overflow-hidden rounded-xl border border-stone-300/90 bg-white text-left shadow-[0_20px_45px_rgba(28,25,23,0.26)] ring-2 ring-white transition duration-300 hover:-translate-y-1 sm:right-4 sm:bottom-4 dark:border-white/15 dark:ring-[#141416] ${item.floatWidthClass}`}
+                  className={`group absolute right-3 bottom-3 block overflow-hidden rounded-xl border border-stone-300/90 bg-white text-left shadow-md ring-2 ring-white transition-colors hover:border-stone-400 sm:right-4 sm:bottom-4 dark:border-white/15 dark:ring-[#141416] ${item.floatWidthClass}`}
                 >
                   <img
                     src={item.floatImg}
@@ -198,10 +198,10 @@ export function RealScreenshotsGallery() {
                 </button>
               </div>
 
-              <h3 className="mt-5 text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl dark:text-white">
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-stone-900 sm:text-xl dark:text-white">
                 {item.headline}
               </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
+              <p className="mt-2 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                 {item.detail}
               </p>
             </div>

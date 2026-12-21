@@ -47,7 +47,7 @@ export default function HomePage() {
               className="h-9 w-9 shrink-0 object-contain"
             />
             <div className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight text-stone-900 dark:text-white">
+              <span className="block text-base font-semibold tracking-tight text-stone-900 dark:text-white">
                 {SITE_CONFIG.brandName}
               </span>
               <span className="block text-xs font-medium text-stone-700 dark:text-stone-300">
@@ -110,7 +110,7 @@ export default function HomePage() {
               href={DEMO_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#f26419] px-3 py-2 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] sm:px-4 sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#f26419] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ea580c] sm:px-4 sm:text-sm"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               Solicitar demo
@@ -127,16 +127,15 @@ export default function HomePage() {
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Columna izquierda: Promesa global clara */}
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+                <p className="text-xs font-medium text-[#c2410c] dark:text-[#fb923c]">
                   Plataforma comercial modular
-                </div>
+                </p>
 
-                <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-stone-900 sm:text-5xl sm:leading-[1.08] dark:text-white">
-                  Tu tienda física, tu tienda online y tu inventario en un solo sistema.
+                <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-900 sm:text-5xl sm:leading-[1.08] dark:text-white">
+                  Tu tienda física, tu tienda online y tu inventario en un solo sistema
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-800 sm:text-lg dark:text-stone-200">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-700 sm:text-lg dark:text-stone-300">
                   Cobra en caja, vende por internet sin comisiones y controla
                   múltiples sucursales desde una plataforma que se adapta a tu
                   rubro, tu moneda y tu país.
@@ -147,21 +146,21 @@ export default function HomePage() {
                     href={DEMO_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f26419] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c] active:scale-[0.99]"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#f26419] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#ea580c] active:scale-[0.99]"
                   >
-                    <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
                     Solicitar demo en vivo
                   </a>
                   <a
                     href="#cotizar"
-                    className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-semibold text-stone-900 shadow-xs transition hover:border-stone-400 hover:bg-stone-50 dark:border-white/20 dark:bg-[#141416] dark:text-white dark:hover:bg-white/10"
+                    className="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-6 py-3.5 text-sm font-medium text-stone-900 transition-colors hover:border-stone-400 hover:bg-stone-50 dark:border-white/15 dark:bg-[#141416] dark:text-white dark:hover:bg-white/10"
                   >
                     Armar mi cotización
                   </a>
                 </div>
 
-                <p className="mt-3.5 text-sm font-semibold text-stone-800 sm:text-[15px] dark:text-stone-200">
-                  Demostración de 15 minutos con ejemplos reales de tu negocio.
+                <p className="mt-3.5 text-sm font-medium text-stone-700 dark:text-stone-300">
+                  Demostración de 15 minutos con ejemplos reales de tu negocio
                 </p>
               </div>
 
@@ -178,10 +177,10 @@ export default function HomePage() {
                   key={col.title}
                   className="pillar-hover group border-l-2 border-[#f26419] py-2.5 pr-3 pl-4 transition-colors duration-300 hover:bg-stone-900/[0.025]"
                 >
-                  <h2 className="relative z-10 text-[15px] font-bold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
+                  <h2 className="relative z-10 text-sm font-semibold text-stone-900 transition-colors duration-300 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fdba74]">
                     {col.title}
                   </h2>
-                  <p className="relative z-10 mt-1 text-sm leading-relaxed text-stone-800 transition-colors duration-300 dark:text-white">
+                  <p className="relative z-10 mt-1 text-sm leading-relaxed text-stone-700 transition-colors duration-300 dark:text-stone-300">
                     {col.detail}
                   </p>
                 </div>
@@ -197,10 +196,10 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
-              <h2 className="max-w-xl text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                Lo que cambia cuando dejas atrás Excel, WhatsApp y sistemas aislados.
+              <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl dark:text-white">
+                Lo que cambia cuando dejas atrás Excel, WhatsApp y sistemas aislados
               </h2>
-              <p className="max-w-sm text-[15px] font-medium leading-relaxed text-stone-800 dark:text-stone-200">
+              <p className="max-w-sm text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                 Compara tu operación diaria entre herramientas sueltas y una
                 sola plataforma hecha para vender.
               </p>
@@ -218,15 +217,14 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-2xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+                <p className="text-xs font-medium text-[#c2410c] dark:text-[#fb923c]">
                   Lo que ve tu cliente
-                </div>
-                <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
-                  Tu propia tienda online: así te compran sin comisiones.
+                </p>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl dark:text-white">
+                  Tu propia tienda online: así te compran sin comisiones
                 </h2>
               </div>
-              <p className="max-w-md text-[15px] font-medium leading-relaxed text-stone-800 dark:text-stone-200">
+              <p className="max-w-md text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                 Capturas reales en producción. Tus compradores eligen,
                 personalizan y consultan su pedido solos desde cualquier
                 pantalla.
@@ -253,10 +251,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-4">
-                <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-3xl dark:text-white">
-                  Preguntas frecuentes antes de empezar.
+                <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
+                  Preguntas frecuentes antes de empezar
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
+                <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                   ¿Tienes una duda específica sobre tu país, moneda o rubro?
                   Escríbenos directo y te respondemos con ejemplos reales.
                 </p>

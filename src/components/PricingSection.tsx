@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ModuleIcon";
 import { buildWhatsappUrl } from "@/config/site";
 import { PRICING_PLANS } from "@/data/modules";
@@ -22,16 +22,15 @@ export function PricingSection({ context = "global" }: PricingSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-[#f2eae0] px-3 py-1 text-xs font-semibold text-[#ea580c] dark:border-[#f26419]/30 dark:bg-[#0d0d0e] dark:text-[#fb923c]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+            <p className="text-xs font-medium text-[#c2410c] dark:text-[#fb923c]">
               Precios claros · 7 días gratis sin tarjeta
-            </div>
-            <h2 className="mt-3.5 text-3xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-4xl dark:text-white">
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl dark:text-white">
               {context === "ve"
-                ? "Un plan para cada etapa de tu negocio en Venezuela."
-                : "Elige tu plan y empieza sin comisiones por venta."}
+                ? "Un plan para cada etapa de tu negocio en Venezuela"
+                : "Elige tu plan y empieza sin comisiones por venta"}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-stone-700 dark:text-stone-300">
+            <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
               Prueba Foxmart durante 7 días gratis. Al pagar anual ahorras 2 meses
               completos en cualquiera de los tres planes.
             </p>
@@ -64,7 +63,7 @@ export function PricingSection({ context = "global" }: PricingSectionProps) {
             >
               Anual
               <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
+                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                   isYearly
                     ? "bg-white/20 text-white"
                     : "bg-[#f26419]/15 text-[#ea580c] dark:text-[#fb923c]"
@@ -86,25 +85,20 @@ export function PricingSection({ context = "global" }: PricingSectionProps) {
             return (
               <div
                 key={plan.id}
-                className={`group relative flex flex-col rounded-2xl border p-6 sm:p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.015] hover:border-[#f26419] hover:ring-2 hover:ring-[#f26419]/25 hover:shadow-[0_20px_45px_-12px_rgba(242,100,25,0.25)] ${
+                className={`group relative flex flex-col rounded-2xl border p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 ${
                   plan.highlighted
-                    ? "border-[#f26419] bg-[#fffaf6] shadow-lg shadow-[#f26419]/10 dark:border-[#f26419]/70 dark:bg-[#1a1512] dark:hover:border-[#f26419]"
-                    : "border-stone-200 bg-[#f9f6f2] hover:bg-gradient-to-b hover:from-[#fffaf5] hover:to-[#fff3e8] dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-[#f26419]/80 dark:hover:from-[#1b1410] dark:hover:to-[#120e0c]"
+                    ? "border-[#f26419] bg-[#fffaf6] shadow-sm hover:border-[#ea580c] hover:bg-[#fff3e8] hover:shadow-md dark:border-[#f26419]/80 dark:bg-[#1a1512] dark:hover:border-[#fb923c] dark:hover:bg-[#291d16] dark:hover:shadow-[0_12px_30px_-10px_rgba(242,100,25,0.35)]"
+                    : "border-stone-200 bg-[#f9f6f2] hover:border-[#f26419]/70 hover:bg-[#fffaf5] hover:shadow-md dark:border-white/10 dark:bg-[#0d0d0e] dark:hover:border-[#f26419]/80 dark:hover:bg-[#1f1713] dark:hover:shadow-[0_12px_30px_-10px_rgba(242,100,25,0.25)]"
                 }`}
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-[#f26419]/0 via-[#f26419] to-[#fb923c]/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
                 {plan.highlighted && (
-                  <div className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#f26419] px-3 py-1 text-xs font-bold text-white shadow-sm">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="absolute -top-3 left-6 inline-flex items-center rounded-full bg-[#f26419] px-3 py-0.5 text-xs font-semibold text-white">
                     Recomendado
                   </div>
                 )}
 
                 <div>
-                  <h3 className="text-xl font-extrabold tracking-tight text-stone-900 transition-colors duration-200 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fb923c]">
+                  <h3 className="text-xl font-semibold tracking-tight text-stone-900 transition-colors duration-200 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fb923c]">
                     {plan.name}
                   </h3>
                   <p className="mt-1.5 min-h-[2.75rem] text-sm leading-relaxed text-stone-700 dark:text-stone-300">
@@ -113,10 +107,10 @@ export function PricingSection({ context = "global" }: PricingSectionProps) {
                 </div>
 
                 <div className="mt-5 flex items-baseline gap-1.5 border-b border-stone-200/80 pb-5 dark:border-white/10">
-                  <span className="text-4xl font-extrabold tracking-tight text-stone-900 transition-transform duration-300 group-hover:scale-105 group-hover:text-[#ea580c] dark:text-white dark:group-hover:text-[#fb923c]">
+                  <span className="font-mono-num text-4xl font-semibold tracking-tight text-stone-900 dark:text-white">
                     ${price}
                   </span>
-                  <span className="text-sm font-semibold text-stone-600 dark:text-stone-400">
+                  <span className="text-sm font-medium text-stone-600 dark:text-stone-400">
                     USD {periodLabel}
                   </span>
                 </div>
@@ -144,13 +138,13 @@ export function PricingSection({ context = "global" }: PricingSectionProps) {
                   href={ctaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
+                  className={`mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-200 ${
                     plan.highlighted
-                      ? "bg-[#f26419] text-white shadow-sm shadow-[#f26419]/25 hover:bg-[#ea580c] group-hover:shadow-md group-hover:shadow-[#f26419]/35"
-                      : "bg-stone-900 text-white group-hover:bg-[#f26419] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#f26419]/30 dark:bg-white dark:text-stone-900 dark:group-hover:bg-[#f26419] dark:group-hover:text-white"
+                      ? "bg-[#f26419] text-white group-hover:bg-[#ea580c]"
+                      : "bg-stone-900 text-white group-hover:bg-[#f26419] group-hover:text-white dark:bg-white dark:text-stone-900 dark:group-hover:bg-[#f26419] dark:group-hover:text-white"
                   }`}
                 >
-                  <WhatsAppIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   {plan.ctaLabel}
                 </a>
               </div>

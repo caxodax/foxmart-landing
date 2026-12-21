@@ -56,7 +56,7 @@ export default function VenezuelaLandingPage() {
               className="h-9 w-9 shrink-0 object-contain"
             />
             <div className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight text-stone-900 dark:text-white">
+              <span className="block text-base font-semibold tracking-tight text-stone-900 dark:text-white">
                 {SITE_CONFIG.brandName} Venezuela
               </span>
               <span className="block text-xs font-medium text-stone-700 dark:text-stone-300">
@@ -83,7 +83,7 @@ export default function VenezuelaLandingPage() {
               href={VE_TRIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#f26419] px-3 py-2 text-xs font-bold text-white shadow-sm shadow-[#f26419]/25 transition hover:bg-[#ea580c] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#f26419] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ea580c] sm:px-4 sm:text-sm"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               7 días gratis
@@ -104,12 +104,11 @@ export default function VenezuelaLandingPage() {
             </Link>
 
             <div className="mt-6 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-stone-300/80 bg-white px-3 py-1 text-xs font-semibold text-[#ea580c] shadow-xs dark:border-[#f26419]/30 dark:bg-[#141416] dark:text-[#fb923c]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f26419]" />
+              <p className="text-xs font-medium text-[#c2410c] dark:text-[#fb923c]">
                 Especial para comercios y PYMES en Venezuela
-              </div>
-              <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-stone-900 sm:text-5xl dark:text-white">
-                En la nube como los modernos, pero sigue cobrando aunque se caiga el internet.
+              </p>
+              <h1 className="mt-2 text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl dark:text-white">
+                En la nube como los modernos, pero sigue cobrando aunque se caiga el internet
               </h1>
               <p className="mt-5 text-base leading-relaxed text-stone-800 sm:text-lg dark:text-stone-200">
                 POS Offline real, tienda online propia sin comisiones, tasa BCV automática, IGTF 3% y libros
@@ -121,7 +120,7 @@ export default function VenezuelaLandingPage() {
                   href={VE_TRIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#f26419] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#f26419]/25 transition hover:bg-[#ea580c]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#f26419] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#ea580c]"
                 >
                   <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   Probar 7 días gratis sin tarjeta
@@ -166,7 +165,7 @@ export default function VenezuelaLandingPage() {
                 className="rounded-2xl border border-stone-200 bg-[#f9f6f2] p-6 dark:border-white/10 dark:bg-[#0d0d0e]"
               >
                 <Icon className="h-6 w-6 text-[#ea580c] dark:text-[#fb923c]" aria-hidden="true" />
-                <h2 className="mt-3 text-lg font-extrabold text-stone-900 dark:text-white">
+                <h2 className="mt-3 text-lg font-semibold text-stone-900 dark:text-white">
                   {title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
@@ -183,10 +182,10 @@ export default function VenezuelaLandingPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-4">
-                <h2 className="text-2xl font-extrabold tracking-[-0.025em] text-stone-900 sm:text-3xl dark:text-white">
+                <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-white">
                   Preguntas frecuentes
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-stone-800 dark:text-stone-200">
+                <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
                   ¿Dudas sobre facturación, retenciones o migración desde tu sistema actual?
                   Escríbenos y te orientamos paso a paso.
                 </p>
